@@ -439,6 +439,7 @@ const LESSONS = {
       { arabic: "رَجَعَ", german: "er kehrte zurück", categories: ["fiil", "mabni"] },
       { arabic: "القَاهِرَةُ", german: "Kairo", categories: ["ism"] },
       { arabic: "الآنَ", german: "jetzt", categories: ["ism", "mabni"] },
+      { arabic: "مَتَى", german: "wann", categories: ["ismistifham", "mabni"] },
       { arabic: "الِاخْتِبَارُ", german: "das Examen, die Prüfung", alt: { arabic: "اخْتِبَارٌ", german: "ein Examen, eine Prüfung" }, categories: ["ism"] },
       { arabic: "الدَّرْسُ", german: "die Lektion, die Unterrichtsstunde", alt: { arabic: "دَرْسٌ", german: "eine Lektion, eine Unterrichtsstunde" }, categories: ["ism"] },
     ],
