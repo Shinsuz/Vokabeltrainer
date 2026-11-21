@@ -523,6 +523,9 @@ html body.bb-trainer > main { display: block; position: relative; width: 100%; m
 /* ---------- Fortschritt ---------- */
 .progress-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; margin: 0 0 0.9rem; }
 .progress-label { order: -1; flex: 1 1 100%; font-size: 0.85rem; color: var(--text-dim); }
+.deck-breakdown { order: -1; flex: 1 1 100%; margin-top: -0.25rem; font-size: 0.78rem; color: var(--text-dim); line-height: 1.4; }
+.deck-breakdown b { color: var(--cream); font-weight: 700; }
+.deck-breakdown:empty { display: none; }
 .progress-track { flex: 1; height: 8px; background: rgba(255, 255, 255, 0.07); border-radius: 99px; overflow: hidden; }
 .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright)); border-radius: 99px; transition: width 0.35s ease; }
 
