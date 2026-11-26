@@ -315,6 +315,7 @@ const LESSONS = {
       { arabic: "تُجَّارٌ", german: "Händler (Plural von تَاجِرٌ)", categories: ["ism"] },
       { arabic: "أَقْلَامٌ", german: "Stifte (Plural von قَلَمٌ)", categories: ["ism"] },
       { arabic: "إِخْوَةٌ", german: "Brüder (Plural von أَخٌ) — vor allem für leibliche Brüder (Blutsverwandte)", categories: ["ism"] },
+      { arabic: "إِخْوَانٌ", german: "Brüder (Plural von أَخٌ) — im allgemeinen Gebrauch, z. B. als Anrede an Fremde: يَا إِخْوَانُ (Brüder!); für leibliche Brüder (Blutsverwandte) إِخْوَةٌ", categories: ["ism"] },
       { arabic: "فِتْيَةٌ", german: "Jungen, junge Männer (Plural von فَتًى)", categories: ["ism"] },
       { arabic: "أَسْمَاءُ", german: "Namen (Plural von اسْمٌ)", categories: ["ism"] },
       { arabic: "طِوَالٌ", german: "groß, lang (Plural von طَوِيلٌ)", categories: ["ism"] },
@@ -419,7 +420,7 @@ const LESSONS = {
       { arabic: "الْيُونَانُ", german: "Griechenland", categories: ["ism"] },
       { arabic: "الدِّينُ", german: "die Religion", alt: { arabic: "دِينٌ", german: "eine Religion" }, categories: ["ism"] },
       { arabic: "إِخْوَةٌ", german: "Brüder (Plural von أَخٌ) — vor allem für leibliche Brüder (Blutsverwandte)", categories: ["ism"] },
-      { arabic: "إِخْوَانٌ", german: "Brüder (Plural von أَخٌ) — im allgemeinen Gebrauch, z. B. als Anrede: يَا إِخْوَانُ (Brüder!); für leibliche Brüder eher إِخْوَةٌ", categories: ["ism"] },
+      { arabic: "إِخْوَانٌ", german: "Brüder (Plural von أَخٌ) — im allgemeinen Gebrauch, z. B. als Anrede an Fremde: يَا إِخْوَانُ (Brüder!); für leibliche Brüder (Blutsverwandte) إِخْوَةٌ", categories: ["ism"] },
     ],
 
     /* Lektion 15 */
