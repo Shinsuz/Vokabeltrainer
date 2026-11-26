@@ -1298,6 +1298,98 @@ const SATZANALYSE = {
       { words: [{text:"أَنْتِ", tags:{1:"Mubtada"}}, {text:"طَالِبَةٌ", tags:{1:"Khabar"}}], translation: "Du bist Studentin." },
       { words: [{text:"ذَهَبْنَا", tags:{1:"Fi'l"}}, {text:"وَرَجَعْنَا", tags:{1:"Fi'l"}}], translation: "Wir sind gegangen und zurückgekommen." }
     ]
+  },
+
+  "16": {
+    concepts: [
+      {
+        term: "عَاقِلٌ und غَيْرُ عَاقِلٍ",
+        explanation: "Substantive werden eingeteilt in vernunftbegabte (عَاقِلٌ: Menschen, auch Engel, Teufel u. Ä.) und nicht vernunftbegabte (غَيْرُ عَاقِلٍ: Sachen, Tiere, abstrakte Begriffe). Im Singular gibt es keinen Unterschied – im Plural aber schon."
+      },
+      {
+        term: "Plural von Vernunftbegabtem = Plural",
+        explanation: "Auf den Plural von Menschen weist man mit Plural-Wörtern hin (هَؤُلَاءِ, أُولَئِكَ, هُمْ): هَذَا طَالِبٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ."
+      },
+      {
+        term: "Plural von Nicht-Vernunftbegabtem = weiblicher Singular",
+        explanation: "Der Plural von Sachen und Tieren wird wie ein weiblicher Singular behandelt (هَذِهِ, تِلْكَ, هِيَ, Adjektiv mit ـة): هَذَا كِتَابٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ. Ebenso: هَذِهِ بُيُوتٌ، تِلْكَ سَيَّارَاتٌ."
+      },
+      {
+        term: "خَرَجُوا und خَرَجَتْ",
+        explanation: "Auch das Verb richtet sich danach: الطُّلَّابُ خَرَجُوا. (Die Studenten gingen hinaus – Plural.) Aber: الْكِلَابُ خَرَجَتْ. (Die Hunde gingen hinaus – weiblicher Singular.)"
+      },
+      {
+        term: "Gebrochener Plural: مَفَاعِلُ",
+        explanation: "Ein weiteres Muster des gebrochenen Plurals ist مَفَاعِلُ (1a2â3i4-u): مَسْجِدٌ ← مَسَاجِدُ, دَفْتَرٌ ← دَفَاتِرُ, مَكْتَبٌ ← مَكَاتِبُ, فُنْدُقٌ ← فَنَادِقُ. Diese Form hat kein Tanwîn."
+      }
+    ],
+    questions: [
+      {
+        type: "mc",
+        question: "Welches Hinweiswort passt? ___ كُتُبٌ (Bücher)",
+        choices: ["<span class='ar'>هَذَا</span>", "<span class='ar'>هَذِهِ</span>", "<span class='ar'>هَؤُلَاءِ</span>", "<span class='ar'>ذَلِكَ</span>"],
+        correct: "<span class='ar'>هَذِهِ</span>"
+      },
+      {
+        type: "mc",
+        question: "Welches Hinweiswort passt? ___ مُدَرِّسُونَ (Lehrer)",
+        choices: ["<span class='ar'>هَذَا</span>", "<span class='ar'>هَذِهِ</span>", "<span class='ar'>هَؤُلَاءِ</span>", "<span class='ar'>تِلْكَ</span>"],
+        correct: "<span class='ar'>هَؤُلَاءِ</span>"
+      },
+      {
+        type: "mc",
+        question: "Welches Hinweiswort (der Ferne) passt? ___ سَيَّارَاتٌ (Autos)",
+        choices: ["<span class='ar'>ذَلِكَ</span>", "<span class='ar'>تِلْكَ</span>", "<span class='ar'>أُولَئِكَ</span>", "<span class='ar'>هَؤُلَاءِ</span>"],
+        correct: "<span class='ar'>تِلْكَ</span>"
+      },
+      {
+        type: "mc",
+        question: "Die Hunde gingen hinaus: الْكِلَابُ ___",
+        choices: ["<span class='ar'>خَرَجَ</span>", "<span class='ar'>خَرَجَتْ</span>", "<span class='ar'>خَرَجُوا</span>", "<span class='ar'>خَرَجْنَ</span>"],
+        correct: "<span class='ar'>خَرَجَتْ</span>"
+      },
+      {
+        type: "tf",
+        statement: "Der Plural von Sachen und Tieren wird wie ein weiblicher Singular behandelt.",
+        correct: true
+      },
+      {
+        type: "mc",
+        question: "Wie heißt der Plural von <span class='ar'>فُنْدُقٌ</span> (Hotel)?",
+        choices: ["<span class='ar'>فُنْدُقَاتٌ</span>", "<span class='ar'>فَنَادِقُ</span>", "<span class='ar'>فَنَادِقٌ</span>", "<span class='ar'>أَفْنَادٌ</span>"],
+        correct: "<span class='ar'>فَنَادِقُ</span>"
+      },
+      {
+        type: "tf",
+        statement: "Das Pluralmuster <span class='ar'>مَفَاعِلُ</span> (z. B. <span class='ar'>مَسَاجِدُ</span>) hat kein Tanwîn.",
+        correct: true
+      }
+    ],
+    sentences: [
+      { words: [{text:"هَذَا", tags:{1:"Mubtada"}}, {text:"طَالِبٌ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"جَدِيدٌ", tags:{1:"Khabar",2:"Na't"}}], translation: "Dies ist ein neuer Student." },
+      { words: [{text:"هَؤُلَاءِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ","أُولَئِكَ"]}}, {text:"طُلَّابٌ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"جُدُدٌ", tags:{1:"Khabar",2:"Na't"}}], translation: "Dies sind neue Studenten." },
+      { words: [{text:"هُمْ", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمْ","هُنَّ"]}}, {text:"صِغَارٌ", tags:{1:"Khabar"}}], translation: "Sie sind klein (jung)." },
+      { words: [{text:"هَذَا", tags:{1:"Mubtada"}}, {text:"كِتَابٌ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"جَدِيدٌ", tags:{1:"Khabar",2:"Na't"}}], translation: "Dies ist ein neues Buch." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ","ذَلِكَ"]}}, {text:"كُتُبٌ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"جَدِيدَةٌ", tags:{1:"Khabar",2:"Na't"}, blank:{options:["جَدِيدٌ","جَدِيدَةٌ","جُدُدٌ"]}}], translation: "Dies sind neue Bücher." },
+      { words: [{text:"هِيَ", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمْ","هُنَّ"]}}, {text:"صَغِيرَةٌ", tags:{1:"Khabar"}, blank:{options:["صَغِيرٌ","صَغِيرَةٌ","صِغَارٌ"]}}], translation: "Sie sind klein." },
+      { words: [{text:"الطُّلَّابُ", tags:{1:"Mubtada"}}, {text:"خَرَجُوا", tags:{1:"Khabar"}, blank:{options:["خَرَجَ","خَرَجَتْ","خَرَجُوا"]}}], translation: "Die Studenten gingen hinaus." },
+      { words: [{text:"الْكِلَابُ", tags:{1:"Mubtada"}}, {text:"خَرَجَتْ", tags:{1:"Khabar"}, blank:{options:["خَرَجَ","خَرَجَتْ","خَرَجُوا"]}}], translation: "Die Hunde gingen hinaus." },
+      { words: [{text:"لِمَنْ", tags:{1:"Khabar"}}, {text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"الْأَقْلَامُ", tags:{1:"Mubtada"}}], translation: "Wem gehören diese Stifte?" },
+      { words: [{text:"هِيَ", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمْ"]}}, {text:"لِي", tags:{1:"Khabar"}}], translation: "Sie gehören mir." },
+      { words: [{text:"هِيَ", tags:{1:"Mubtada"}}, {text:"جَمِيلَةٌ", tags:{1:"Khabar"}, blank:{options:["جَمِيلٌ","جَمِيلَةٌ","جَمِيلُونَ"]}}, {text:"جِدًّا", tags:{}}], translation: "Sie sind sehr schön." },
+      { words: [{text:"أَيْنَ", tags:{1:"Khabar"}}, {text:"دَفَاتِرُكُمْ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"يَا", tags:{}}, {text:"إِخْوَانُ", tags:{}}], translation: "Wo sind eure Hefte, Brüder?" },
+      { words: [{text:"هِيَ", tags:{1:"Mubtada"}}, {text:"هُنَا", tags:{1:"Khabar"}}, {text:"عَلَى", tags:{2:"Harful Jarr"}}, {text:"هَذَا", tags:{2:"Majrur"}}, {text:"الْمَكْتَبِ", tags:{2:"Majrur"}}], translation: "Sie sind hier auf diesem Tisch." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"بُيُوتٌ", tags:{1:"Khabar"}}], translation: "Dies sind Häuser." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"أَنْهَارٌ", tags:{1:"Khabar"}}], translation: "Dies sind Flüsse." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"فَنَادِقُ", tags:{1:"Khabar"}}], translation: "Dies sind Hotels." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"طَائِرَاتٌ", tags:{1:"Khabar"}}], translation: "Dies sind Flugzeuge." },
+      { words: [{text:"هَؤُلَاءِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"مُدَرِّسُونَ", tags:{1:"Khabar"}}], translation: "Dies sind Lehrer." },
+      { words: [{text:"أُولَئِكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"طُلَّابٌ", tags:{1:"Khabar"}}], translation: "Jene sind Studenten." },
+      { words: [{text:"أُولَئِكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"طَالِبَاتٌ", tags:{1:"Khabar"}}], translation: "Jene sind Studentinnen." },
+      { words: [{text:"تِلْكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"بُيُوتٌ", tags:{1:"Khabar"}}], translation: "Jene sind Häuser." },
+      { words: [{text:"تِلْكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"سَيَّارَاتٌ", tags:{1:"Khabar"}}], translation: "Jene sind Autos." },
+      { words: [{text:"تِلْكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"نُجُومٌ", tags:{1:"Khabar"}}], translation: "Jene sind Sterne." }
+    ]
   }
 
 };
@@ -1318,5 +1410,6 @@ const SATZANALYSE_LABELS = {
   "12": "Lektion 12",
   "13": "Lektion 13",
   "14": "Lektion 14",
-  "15": "Lektion 15"
+  "15": "Lektion 15",
+  "16": "Lektion 16"
 };

@@ -1,14 +1,14 @@
 const LESSONS = {
 
   1: [
-    { arabic: "بَيْتٌ", german: "ein Haus", alt: { arabic: "الْبَيْتُ", german: "das Haus" }, categories: ["ism"] },
-    { arabic: "مَسْجِدٌ", german: "eine Moschee", alt: { arabic: "الْمَسْجِدُ", german: "die Moschee" }, categories: ["ism"] },
-    { arabic: "بَابٌ", german: "eine Tür", alt: { arabic: "الْبَابُ", german: "die Tür" }, categories: ["ism"] },
+    { arabic: "بَيْتٌ", german: "ein Haus", plural: "بُيُوتٌ", pluralBook: true, alt: { arabic: "الْبَيْتُ", german: "das Haus" }, categories: ["ism"] },
+    { arabic: "مَسْجِدٌ", german: "eine Moschee", plural: "مَسَاجِدُ", pluralBook: true, alt: { arabic: "الْمَسْجِدُ", german: "die Moschee" }, categories: ["ism"] },
+    { arabic: "بَابٌ", german: "eine Tür", plural: "أَبْوَابٌ", pluralBook: true, alt: { arabic: "الْبَابُ", german: "die Tür" }, categories: ["ism"] },
     { arabic: "كِتَابٌ", german: "ein Buch", plural: "كُتُبٌ", pluralBook: true, alt: { arabic: "الْكِتَابُ", german: "das Buch" }, categories: ["ism"] },
     { arabic: "قَلَمٌ", german: "ein Stift", plural: "أَقْلَامٌ", pluralBook: true, alt: { arabic: "الْقَلَمُ", german: "der Stift" }, categories: ["ism"] },
     { arabic: "مِفْتَاحٌ", german: "ein Schlüssel", alt: { arabic: "الْمِفْتَاحُ", german: "der Schlüssel" }, categories: ["ism"] },
-    { arabic: "مَكْتَبٌ", german: "ein Schreibtisch, ein Burö (nach Lektion 7)", alt: { arabic: "الْمَكْتَبُ", german: "der Schreibtisch, das Büro" }, categories: ["ism"] },
-    { arabic: "سَرِيرٌ", german: "ein Bett", alt: { arabic: "السَّرِيرُ", german: "das Bett" }, categories: ["ism"] },
+    { arabic: "مَكْتَبٌ", german: "ein Schreibtisch, ein Burö (nach Lektion 7)", plural: "مَكَاتِبُ", pluralBook: true, alt: { arabic: "الْمَكْتَبُ", german: "der Schreibtisch, das Büro" }, categories: ["ism"] },
+    { arabic: "سَرِيرٌ", german: "ein Bett", plural: "سُرُرٌ", pluralBook: true, alt: { arabic: "السَّرِيرُ", german: "das Bett" }, categories: ["ism"] },
     { arabic: "كُرْسِيٌّ", german: "ein Stuhl", alt: { arabic: "الْكُرْسِيُّ", german: "der Stuhl" }, categories: ["ism"] },
     { arabic: "نَجْمٌ", german: "ein Stern", plural: "نُجُومٌ", pluralBook: true, alt: { arabic: "النَّجْمُ", german: "der Stern" }, categories: ["ism"] },
     { arabic: "قَمِيصٌ", german: "ein Hemd", alt: { arabic: "الْقَمِيصُ", german: "das Hemd" }, categories: ["ism"] },
@@ -20,9 +20,9 @@ const LESSONS = {
     { arabic: "طَالِبٌ", german: "ein Student", plural: "طُلَّابٌ", pluralBook: true, alt: { arabic: "الطَّالِبُ", german: "der Student" }, categories: ["ism"] },
     { arabic: "رَجُلٌ", german: "ein Mann", plural: "رِجَالٌ", pluralBook: true, alt: { arabic: "الرَّجُلُ", german: "der Mann" }, categories: ["ism"] },
     { arabic: "تَاجِرٌ", german: "ein Händler", plural: "تُجَّارٌ", pluralBook: true, alt: { arabic: "التَّاجِرُ", german: "der Händler" }, categories: ["ism"] },
-    { arabic: "كَلْبٌ", german: "ein Hund", alt: { arabic: "الْكَلْبُ", german: "der Hund" }, categories: ["ism"] },
+    { arabic: "كَلْبٌ", german: "ein Hund", plural: "كِلَابٌ", pluralBook: true, alt: { arabic: "الْكَلْبُ", german: "der Hund" }, categories: ["ism"] },
     { arabic: "قِطٌّ", german: "ein Kater", alt: { arabic: "الْقِطُّ", german: "der Kater" }, categories: ["ism"] },
-    { arabic: "حِمَارٌ", german: "ein Esel", alt: { arabic: "الْحِمَارُ", german: "der Esel" }, categories: ["ism"] },
+    { arabic: "حِمَارٌ", german: "ein Esel", plural: "حُمُرٌ", pluralBook: true, alt: { arabic: "الْحِمَارُ", german: "der Esel" }, categories: ["ism"] },
     { arabic: "حِصَانٌ", german: "ein Pferd", alt: { arabic: "الْحِصَانُ", german: "das Pferd" }, categories: ["ism"] },
     { arabic: "جَمَلٌ", german: "ein Kamel", alt: { arabic: "الْجَمَلُ", german: "das Kamel" }, categories: ["ism"] },
     { arabic: "دِيكٌ", german: "ein Hahn", alt: { arabic: "الدِّيكُ", german: "der Hahn" }, categories: ["ism"] },
@@ -69,7 +69,7 @@ const LESSONS = {
     { arabic: "المهندس", german: "der Ingenieur", categories: ["ism"] },
     { arabic: "مُفْتاحٌ", german: "offen", categories: ["ism"] },
     { arabic: "لذيذٌ", german: "lecker", categories: ["ism"] },
-    { arabic: "سَاعَةٌ ", german: "eine Uhr", alt: { arabic: "السَّاعَةُ", german: "die Uhr" }, categories: ["ism"] },
+    { arabic: "سَاعَةٌ ", german: "eine Uhr", plural: "سَاعَاتٌ", pluralBook: true, alt: { arabic: "السَّاعَةُ", german: "die Uhr" }, categories: ["ism"] },
     { arabic: "تُفَّاحَةٌ ", german: "ein Apfel", categories: ["ism"] },
     { arabic: "التُّفَّاحَةُ ", german: "der Apfel", categories: ["ism"] },
 
@@ -96,7 +96,7 @@ const LESSONS = {
     { arabic: "الْجَامِعَةُ", german: "die Universität", alt: { arabic: "جَامِعَةٌ", german: "eine Universität" }, categories: ["ism"] },
     { arabic: "الْمُدِيرُ", german: "der Direktor", alt: { arabic: "مُدِيرٌ", german: "ein Direktor" }, categories: ["ism"] },
     { arabic: "ذَهَبَ", german: "Er ist gegangen", plural: "ذَهَبُوا", pluralBook: true, pluralType: "pronomen", categories: ["fiil", "mabni"] },
-    { arabic: "خَرَجَ", german: "Er ist hinaus gegangen", categories: ["fiil", "mabni"] }
+    { arabic: "خَرَجَ", german: "Er ist hinaus gegangen", plural: "خَرَجُوا", pluralBook: true, pluralType: "pronomen", categories: ["fiil", "mabni"] }
   ],
 
   5: [
@@ -105,7 +105,7 @@ const LESSONS = {
     { arabic: "الْعَمُّ", german: "der Onkel (Bruder des Vaters)", plural: "الْأَعْمَامُ", categories: ["ism"] },
     { arabic: "الِابْنُ", german: "der Sohn", categories: ["ism"] },
     { arabic: "الشَّارِعُ", german: "die Straße", alt: { arabic: "شَارِعٌ", german: "eine Straße" }, categories: ["ism"] },
-    { arabic: "السَّيَّارَةُ", german: "das Auto", alt: { arabic: "سَيَّارَةٌ", german: "ein Auto" }, categories: ["ism"] },
+    { arabic: "السَّيَّارَةُ", german: "das Auto", plural: "السَّيَّارَاتُ", pluralBook: true, alt: { arabic: "سَيَّارَةٌ", german: "ein Auto" }, categories: ["ism"] },
     { arabic: "الْكَعْبَةُ", german: "die Kaaba", categories: ["ism"] },
     { arabic: "هُنَا", german: "hier", categories: ["ismishara", "mabni"] },
     { arabic: "الْخَالُ", german: "der Onkel (Bruder der Mutter)", plural: "الْأَخْوَالُ", alt: { arabic: "خَالٌ", german: "ein Onkel (Bruder der Mutter)" }, categories: ["ism"] },
@@ -442,7 +442,26 @@ const LESSONS = {
       { arabic: "الآنَ", german: "jetzt", categories: ["ism", "mabni"] },
       { arabic: "مَتَى", german: "wann", categories: ["ismistifham", "mabni"] },
       { arabic: "الِاخْتِبَارُ", german: "das Examen, die Prüfung", alt: { arabic: "اخْتِبَارٌ", german: "ein Examen, eine Prüfung" }, categories: ["ism"] },
-      { arabic: "الدَّرْسُ", german: "die Lektion, die Unterrichtsstunde", alt: { arabic: "دَرْسٌ", german: "eine Lektion, eine Unterrichtsstunde" }, categories: ["ism"] },
+      { arabic: "الدَّرْسُ", german: "die Lektion, die Unterrichtsstunde", plural: "الدُّرُوسُ", alt: { arabic: "دَرْسٌ", german: "eine Lektion, eine Unterrichtsstunde" }, categories: ["ism"] },
+    ],
+
+    "16": [
+      /* ---- Grammatik: vernunftbegabt / nicht vernunftbegabt ---- */
+      { arabic: "عَاقِلٌ", german: "vernunftbegabt, rational (Menschen, auch Engel u. Ä.) — ihr Plural wird als Plural behandelt: هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ.", categories: ["ism"] },
+      { arabic: "غَيْرُ عَاقِلٍ", german: "nicht vernunftbegabt, irrational (Sachen, Tiere, Begriffe) — ihr Plural wird wie weiblicher Singular behandelt: هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ.", categories: ["ism"] },
+      { arabic: "خَرَجَ", german: "Er ist hinaus gegangen", plural: "خَرَجُوا", pluralBook: true, pluralType: "pronomen", categories: ["fiil", "mabni"] },
+      { arabic: "خَرَجُوا", german: "sie gingen hinaus (m. Pl., vernunftbegabt: الطُّلَّابُ خَرَجُوا — die Studenten gingen hinaus)", categories: ["fiil", "mabni"] },
+      { arabic: "خَرَجَتْ", german: "sie ging hinaus (f. s.; auch für den Plural von Nicht-Vernunftbegabtem: الْكِلَابُ خَرَجَتْ — die Hunde gingen hinaus)", categories: ["fiil", "mabni"] },
+
+      /* ---- Grammatik: gebrochener Plural nach dem Muster مَفَاعِلُ (ohne Tanwîn) ---- */
+      { arabic: "مَسْجِدٌ", german: "eine Moschee", plural: "مَسَاجِدُ", pluralBook: true, alt: { arabic: "الْمَسْجِدُ", german: "die Moschee" }, categories: ["ism"] },
+      { arabic: "الدَّفْتَرُ", german: "das Heft", plural: "الدَّفَاتِرُ", alt: { arabic: "دَفْتَرٌ", german: "ein Heft" }, categories: ["ism"] },
+
+      /* ---- Wörter ---- */
+      { arabic: "نَهْرٌ", german: "ein Fluss", plural: "أَنْهَارٌ", alt: { arabic: "النَّهْرُ", german: "der Fluss" }, categories: ["ism"] },
+      { arabic: "بَحْرٌ", german: "ein Meer", plural: "بِحَارٌ", alt: { arabic: "الْبَحْرُ", german: "das Meer" }, categories: ["ism"] },
+      { arabic: "فُنْدُقٌ", german: "ein Hotel", plural: "فَنَادِقُ", alt: { arabic: "الْفُنْدُقُ", german: "das Hotel" }, categories: ["ism"] },
+      { arabic: "طَائِرَةٌ", german: "ein Flugzeug", plural: "طَائِرَاتٌ", alt: { arabic: "الطَّائِرَةُ", german: "das Flugzeug" }, categories: ["ism"] },
     ],
 
   Grammatik: [
@@ -563,12 +582,12 @@ function getPluralType(word){
 }
 
 /* ---------- Plurale aus dem Buch vs. Ergänzungen ----------
-   Als "aus dem Buch" gelten alle Plurale der Lektionen 12–15 (dort wird der Plural
+   Als "aus dem Buch" gelten alle Plurale der Lektionen 12–16 (dort wird der Plural
    im Buch behandelt) sowie Einträge mit pluralBook: true.
    Selbst ergänzte Plurale (nicht aus dem Buch) wurden am 15.11.2026 entfernt.
    Neue Plurale zu Lektion 1–11 daher nur mit pluralBook: true eintragen, wenn sie
    im Buch/vom Lehrer kommen — sonst werden sie als "nicht aus dem Buch" markiert. */
-const BOOK_PLURAL_LESSONS = ["12", "13", "14", "15"];
+const BOOK_PLURAL_LESSONS = ["12", "13", "14", "15", "16"];
 const BOOK_PLURAL_WORDS = new Set(
   Object.entries(LESSONS).flatMap(([key, words]) =>
     words.filter(w => w.plural && (w.pluralBook || BOOK_PLURAL_LESSONS.includes(String(key))))
