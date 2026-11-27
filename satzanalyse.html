@@ -47,6 +47,8 @@
 .rule-actions,.rs-actions{display:flex;gap:.6rem;width:100%;max-width:560px;justify-content:center;flex-wrap:wrap}
 .rule-actions .next-btn,.rs-actions .next-btn{flex:1;min-width:180px;margin:0}
 .rl-list{list-style:none;margin:0;padding:0}
+.rule-src{margin-top:.6rem;padding-top:.5rem;border-top:1px dashed var(--line-strong);font-size:.8rem;color:var(--gold);font-weight:600;letter-spacing:.01em}
+.rule-src.erg{color:var(--text-dim);font-weight:500;font-style:italic}
 .rl-item{padding:.7rem .2rem;border-bottom:1px solid var(--line)}
 .rl-item:last-child{border-bottom:0}
 .rl-term{font-weight:700;color:var(--cream);margin-bottom:.25rem}
@@ -661,6 +663,12 @@ function startRuleCards(key){
   nextCard();
   try{ document.getElementById("round-bar").scrollIntoView({ block: "start", behavior: "smooth" }); }catch(e){}
 }
+/* Fundstelle einer Regel im deutschen Madina-Buch 1 (Feld "quelle" in main.js) */
+function ruleSrcHtml(c){
+  if(c.quelle === undefined) return "";
+  if(c.quelle === null) return `<div class="rule-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div>`;
+  return `<div class="rule-src"><span aria-hidden="true">📖</span> Madina-Buch 1 (deutsch) · ${escHtml(c.quelle)}</div>`;
+}
 function lessonConcepts(key){ return (SATZANALYSE[key] && SATZANALYSE[key].concepts) || []; }
 function renderRuleIntro(){
   const cs = lessonConcepts(introState.key);
@@ -673,6 +681,7 @@ function renderRuleIntro(){
     <div class="rule-card">
       <div class="rule-term">${arInline(c.term)}</div>
       <div class="rule-expl">${arInline(c.explanation)}</div>
+      ${ruleSrcHtml(c)}
     </div>
     <div class="rule-dots" aria-hidden="true">${dots}</div>
     <div class="rule-actions">
@@ -696,7 +705,7 @@ function renderRuleIntro(){
    openRules({ only: [...] }) → nur bestimmte Regeln, z. B. die zu den Fehlern einer Runde
                               (only = [{ key, idx }], hervorgehoben) */
 function ruleItemHtml(c, mark){
-  return `<li class="rl-item${mark ? " rl-mark" : ""}"><div class="rl-term">${arInline(c.term)}</div><div class="rl-expl">${arInline(c.explanation)}</div></li>`;
+  return `<li class="rl-item${mark ? " rl-mark" : ""}"><div class="rl-term">${arInline(c.term)}</div><div class="rl-expl">${arInline(c.explanation)}</div>${ruleSrcHtml(c)}</li>`;
 }
 function openRules(opts){
   opts = (opts && opts.only) ? opts : {};

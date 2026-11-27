@@ -2,7 +2,8 @@
    Lektionen wie in Shins eigener Übersicht nummeriert.
 
    Jede Lektion hat:
-     - concepts: [{ term, explanation }]   -> Karteikarten-Modus (aktuell ungenutzt,
+     - concepts: [{ term, explanation, quelle }]   quelle = Fundstelle im deutschen
+       Madina-Buch 1 (PDF-Seite = gedruckte Seite), null = Ergänzung, steht so nicht im Buch   -> Karteikarten-Modus (aktuell ungenutzt,
        da satzanalyse.html nur noch den Satzbau-Modus zeigt; Inhalt bleibt als
        Referenz/Backup erhalten)
      - questions: [...]                    -> ungenutzt, siehe oben
@@ -54,11 +55,13 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Tanwîn",
-        explanation: "Der n-Laut am Ende eines Substantivs (Tanwîn, z. B. بَيْتٌ) entspricht dem deutschen unbestimmten Artikel 'ein/eine'. Ein eigenes Wort dafür gibt es im Arabischen nicht."
+        explanation: "Der n-Laut am Ende eines Substantivs (Tanwîn, z. B. بَيْتٌ) entspricht dem deutschen unbestimmten Artikel 'ein/eine'. Ein eigenes Wort dafür gibt es im Arabischen nicht.",
+        quelle: "Lektion 1, Punkt 3, S. 6"
       },
       {
         term: "Fragepartikel أَ",
-        explanation: "Wird أَ vor einen Aussagesatz gesetzt, wird daraus eine Ja/Nein-Frage: هَذَا بَيْتٌ. (Dies ist ein Haus.) → أَهَذَا بَيْتٌ؟ (Ist dies ein Haus?)"
+        explanation: "Wird أَ vor einen Aussagesatz gesetzt, wird daraus eine Ja/Nein-Frage: هَذَا بَيْتٌ. (Dies ist ein Haus.) → أَهَذَا بَيْتٌ؟ (Ist dies ein Haus?)",
+        quelle: "Lektion 1, Punkt 4, S. 6"
       }
     ],
     questions: [
@@ -94,15 +97,18 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Bestimmter Artikel ال",
-        explanation: "Wird 'al' vor ein Substantiv gestellt, entspricht es dem deutschen 'der/die/das'. Das Tanwîn (unbestimmter Artikel) entfällt dann: بَيْتٌ (ein Haus) → الْبَيْتُ (das Haus)."
+        explanation: "Wird 'al' vor ein Substantiv gestellt, entspricht es dem deutschen 'der/die/das'. Das Tanwîn (unbestimmter Artikel) entfällt dann: بَيْتٌ (ein Haus) → الْبَيْتُ (das Haus).",
+        quelle: "Lektion 3, S. 9"
       },
       {
         term: "Hamzatu l-wasl",
-        explanation: "Das 'a' von 'al' wird nur ausgesprochen, wenn kein Wort davorsteht. Nach وَ ('und') entfällt es: وَالْبَيْتُ wird 'wa l-baitu' ausgesprochen, nicht 'wa al-baitu'."
+        explanation: "Das 'a' von 'al' wird nur ausgesprochen, wenn kein Wort davorsteht. Nach وَ ('und') entfällt es: وَالْبَيْتُ wird 'wa l-baitu' ausgesprochen, nicht 'wa al-baitu'.",
+        quelle: "Lektion 3, S. 9–10"
       },
       {
         term: "Adjektive ohne Tanwîn-Regel",
-        explanation: "Adjektive wie مَفْتُوحٌ ('offen') oder مَكْسُورٌ ('kaputt') folgen der Tanwîn-Regel nicht wie normale Substantive – sie behalten ihr eigenes Muster unabhängig vom Artikel des Substantivs, das sie beschreiben."
+        explanation: "Adjektive wie مَفْتُوحٌ ('offen') oder مَكْسُورٌ ('kaputt') folgen der Tanwîn-Regel nicht wie normale Substantive – sie behalten ihr eigenes Muster unabhängig vom Artikel des Substantivs, das sie beschreiben.",
+        quelle: "Lektion 3, Merke, S. 10"
       }
     ],
     questions: [
@@ -137,15 +143,18 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Sonnenbuchstaben",
-        explanation: "Vor den 14 Sonnenbuchstaben (z. B. ت ن ر س) wird das 'l' von 'al' an den folgenden Buchstaben assimiliert. Geschrieben bleibt 'al' stehen, aber ausgesprochen wird nur der doppelte Buchstabe: الشَّمْسُ = ash-shamsu."
+        explanation: "Vor den 14 Sonnenbuchstaben (z. B. ت ن ر س) wird das 'l' von 'al' an den folgenden Buchstaben assimiliert. Geschrieben bleibt 'al' stehen, aber ausgesprochen wird nur der doppelte Buchstabe: الشَّمْسُ = ash-shamsu.",
+        quelle: "Lektion 3, S. 9"
       },
       {
         term: "Mondbuchstaben",
-        explanation: "Vor den 14 Mondbuchstaben (z. B. ب و م ك) findet keine Assimilation statt. الْقَمَرُ wird ganz normal al-qamaru ausgesprochen."
+        explanation: "Vor den 14 Mondbuchstaben (z. B. ب و م ك) findet keine Assimilation statt. الْقَمَرُ wird ganz normal al-qamaru ausgesprochen.",
+        quelle: "Lektion 3, S. 9"
       },
       {
         term: "Erkennungszeichen Shadda",
-        explanation: "Bei Sonnenbuchstaben zeigt ein Shadda auf dem ersten Buchstaben des Wortes die Assimilation an, auch wenn 'al' im Schriftbild unverändert bleibt."
+        explanation: "Bei Sonnenbuchstaben zeigt ein Shadda auf dem ersten Buchstaben des Wortes die Assimilation an, auch wenn 'al' im Schriftbild unverändert bleibt.",
+        quelle: "Lektion 3, S. 9"
       }
     ],
     questions: [
@@ -182,15 +191,18 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Nominativ (marfû')",
-        explanation: "Die normale Endung eines Substantivs ist '-u' (Damma). Das ist der Nominativ, z. B. الْبَيْتُ جَدِيدٌ (Das Haus ist neu)."
+        explanation: "Die normale Endung eines Substantivs ist '-u' (Damma). Das ist der Nominativ, z. B. الْبَيْتُ جَدِيدٌ (Das Haus ist neu).",
+        quelle: "Lektion 4, Punkt 1, S. 13"
       },
       {
         term: "Genitiv nach Präposition (majrûr)",
-        explanation: "Nach einer Präposition ändert sich die Endung zu '-i' (Kasra), z. B. فِي الْبَيْتِ (in dem Haus), عَلَى الْمَكْتَبِ (auf dem Schreibtisch)."
+        explanation: "Nach einer Präposition ändert sich die Endung zu '-i' (Kasra), z. B. فِي الْبَيْتِ (in dem Haus), عَلَى الْمَكْتَبِ (auf dem Schreibtisch).",
+        quelle: "Lektion 4, Punkt 1, S. 13"
       },
       {
         term: "هُوَ / هِيَ",
-        explanation: "هُوَ ('er/es') steht für männliche, هِيَ ('sie/es') für weibliche Substantive – egal ob Mensch, Tier oder Sache."
+        explanation: "هُوَ ('er/es') steht für männliche, هِيَ ('sie/es') für weibliche Substantive – egal ob Mensch, Tier oder Sache.",
+        quelle: "Lektion 4, Punkt 2, S. 14"
       }
     ],
     questions: [
@@ -225,15 +237,18 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Mudâf",
-        explanation: "Das erste Wort einer Idafa-Konstruktion (das Besitztum) steht ohne jeden Artikel – weder bestimmt noch unbestimmt, z. B. كِتَابُ بِلَالٍ (Bilâls Buch)."
+        explanation: "Das erste Wort einer Idafa-Konstruktion (das Besitztum) steht ohne jeden Artikel – weder bestimmt noch unbestimmt, z. B. كِتَابُ بِلَالٍ (Bilâls Buch).",
+        quelle: "Lektion 5, Merke a), S. 18"
       },
       {
         term: "Mudâf ilaihi",
-        explanation: "Das zweite Wort (der Besitzer) steht im Genitiv – entweder mit Tanwîn oder mit bestimmtem Artikel, z. B. بَيْتُ الْإِمَامِ (das Haus des Imâms)."
+        explanation: "Das zweite Wort (der Besitzer) steht im Genitiv – entweder mit Tanwîn oder mit bestimmtem Artikel, z. B. بَيْتُ الْإِمَامِ (das Haus des Imâms).",
+        quelle: "Lektion 5, Punkt 1 und Merke b), S. 18"
       },
       {
-        term: "لِمَنْ – wessen",
-        explanation: "لِمَنْ ('wessen') hat keine Genitivendung, da es undeklinierbar ist – es verändert sich nie."
+        term: "مَنْ – undeklinierbar",
+        explanation: "In كِتَابُ مَنْ؟ ('Wessen Buch?') hat مَنْ keine Genitivendung, da es undeklinierbar ist – es verändert sich nie, egal welche Funktion es im Satz hat.",
+        quelle: "Lektion 5, Merke c), S. 18"
       }
     ],
     questions: [
@@ -267,15 +282,18 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Feminine Endung ة",
-        explanation: "Substantive werden feminin gemacht, indem am Ende ein ة angehängt wird. Der letzte Buchstabe davor bekommt ein Fatha: مُدَرِّسٌ → مُدَرِّسَةٌ."
+        explanation: "Substantive werden feminin gemacht, indem am Ende ein ة angehängt wird. Der letzte Buchstabe davor bekommt ein Fatha: مُدَرِّسٌ → مُدَرِّسَةٌ.",
+        quelle: "Lektion 6, Punkt 2, S. 22"
       },
       {
         term: "Eigene weibliche Formen",
-        explanation: "Manche Wörter haben eine eigene, unabhängige weibliche Form statt der ة-Endung, z. B. أَخٌ (Bruder) / أُخْتٌ (Schwester), ابْنٌ (Sohn) / بِنْتٌ (Tochter)."
+        explanation: "Manche Wörter haben eine eigene, unabhängige weibliche Form statt der ة-Endung, z. B. أَخٌ (Bruder) / أُخْتٌ (Schwester), ابْنٌ (Sohn) / بِنْتٌ (Tochter).",
+        quelle: "Lektion 6, Punkt 2, S. 22"
       },
       {
         term: "هَذِهِ",
-        explanation: "هَذِهِ ist die weibliche Form von هَذَا. Ausgesprochen 'hâdhihi', wobei das Alif in der Schrift entfällt."
+        explanation: "هَذِهِ ist die weibliche Form von هَذَا. Ausgesprochen 'hâdhihi', wobei das Alif in der Schrift entfällt.",
+        quelle: "Lektion 6, Punkt 1, S. 22"
       }
     ],
     questions: [
@@ -310,7 +328,8 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "تِلْكَ",
-        explanation: "تِلْكَ ('jene/das dort') ist die weibliche Form von ذَلِكَ ('jener/das dort', maskulin)."
+        explanation: "تِلْكَ ('jene/das dort') ist die weibliche Form von ذَلِكَ ('jener/das dort', maskulin).",
+        quelle: "Lektion 7, S. 26"
       }
     ],
     questions: [
@@ -344,11 +363,13 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Demonstrativ + bestimmtes Substantiv",
-        explanation: "هَذَا الْكِتَابُ bedeutet nur 'dies Buch' – noch kein vollständiger Satz. Erst mit einem Prädikat wird daraus ein Satz: هَذَا الْكِتَابُ جَدِيدٌ (Dies Buch ist neu)."
+        explanation: "هَذَا الْكِتَابُ bedeutet nur 'dies Buch' – noch kein vollständiger Satz. Erst mit einem Prädikat wird daraus ein Satz: هَذَا الْكِتَابُ جَدِيدٌ (Dies Buch ist neu).",
+        quelle: "Lektion 8, Punkt 1, S. 27"
       },
       {
         term: "Langes Alif ohne Endung",
-        explanation: "An Substantive, die auf ein langes 'â' enden (z. B. أَمْرِيكَا), wird keine Fallendung angehängt – sie bleiben in jedem Fall unverändert."
+        explanation: "An Substantive, die auf ein langes 'â' enden (z. B. أَمْرِيكَا), wird keine Fallendung angehängt – sie bleiben in jedem Fall unverändert.",
+        quelle: "Lektion 8, Punkt 2, S. 27–28"
       }
     ],
     questions: [
@@ -383,19 +404,23 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Adjektiv nach dem Substantiv",
-        explanation: "Im Arabischen steht das Adjektiv (نعت) NACH dem Substantiv (منعوت), das es näher bestimmt – anders als im Deutschen: بَيْتٌ جَدِيدٌ (ein neues Haus)."
+        explanation: "Im Arabischen steht das Adjektiv (نعت) NACH dem Substantiv (منعوت), das es näher bestimmt – anders als im Deutschen: بَيْتٌ جَدِيدٌ (ein neues Haus).",
+        quelle: "Lektion 9 Teil A, Punkt 1, S. 30"
       },
       {
         term: "Übereinstimmung im Geschlecht",
-        explanation: "Das Adjektiv stimmt im Geschlecht mit dem Substantiv überein: وَلَدٌ صَغِيرٌ (ein kleiner Junge) / بِنْتٌ صَغِيرَةٌ (ein kleines Mädchen)."
+        explanation: "Das Adjektiv stimmt im Geschlecht mit dem Substantiv überein: وَلَدٌ صَغِيرٌ (ein kleiner Junge) / بِنْتٌ صَغِيرَةٌ (ein kleines Mädchen).",
+        quelle: "Lektion 9 Teil A, Punkt 1, S. 30"
       },
       {
         term: "Übereinstimmung in Bestimmtheit",
-        explanation: "Ist das Substantiv bestimmt (mit ال), muss auch das Adjektiv bestimmt sein: الْمُدَرِّسُ الْجَدِيدُ (der neue Lehrer)."
+        explanation: "Ist das Substantiv bestimmt (mit ال), muss auch das Adjektiv bestimmt sein: الْمُدَرِّسُ الْجَدِيدُ (der neue Lehrer).",
+        quelle: "Lektion 9 Teil A, Punkt 1, S. 30"
       },
       {
         term: "Übereinstimmung im Fall",
-        explanation: "Das Adjektiv steht immer im gleichen grammatikalischen Fall (Nominativ/Genitiv/Akkusativ) wie das Substantiv, das es beschreibt."
+        explanation: "Das Adjektiv steht immer im gleichen grammatikalischen Fall (Nominativ/Genitiv/Akkusativ) wie das Substantiv, das es beschreibt.",
+        quelle: "Lektion 9 Teil A, Punkt 1, S. 30"
       }
     ],
     questions: [
@@ -436,23 +461,28 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "الَّذِي / الَّتِي — Relativpronomen",
-        explanation: "الَّذِي ('der, welcher') wird für ein einzelnes männliches Substantiv verwendet, الَّتِي ('die, welche') für ein einzelnes weibliches. Das Bezugswort davor muss bestimmt sein (mit ال)."
+        explanation: "الَّذِي ('der, welcher') wird für ein einzelnes männliches Substantiv verwendet, الَّتِي ('die, welche') für ein einzelnes weibliches. Das Bezugswort davor muss bestimmt sein (mit ال).",
+        quelle: "Lektion 9 Teil B, Punkt 2, S. 33"
       },
       {
         term: "Relativsatz als erweiterte Beschreibung",
-        explanation: "Ein Relativsatz mit الَّذِي/الَّتِي funktioniert wie ein ausführliches Adjektiv: Bezugswort + Relativpronomen + Beschreibung bilden zusammen den Mubtada (oder Teil des Khabar), z. B. الْبَيْتُ الَّذِي أَمَامَ الْمَسْجِدِ (das Haus, das vor der Moschee ist)."
+        explanation: "Ein Relativsatz mit الَّذِي/الَّتِي funktioniert wie ein ausführliches Adjektiv: Bezugswort + Relativpronomen + Beschreibung bilden zusammen den Mubtada (oder Teil des Khabar), z. B. الْبَيْتُ الَّذِي أَمَامَ الْمَسْجِدِ (das Haus, das vor der Moschee ist).",
+        quelle: "Lektion 9 Teil B, Punkt 2, S. 33 – Satzanalyse ergänzt"
       },
       {
         term: "Relativsatz = Na't, Bezugswort = Man'ut",
-        explanation: "Grammatikalisch fungiert der gesamte Relativsatz (الَّذِي + Beschreibung) wie ein Na't (Adjektiv) zum Bezugswort davor, das dann Man'ut ist – genau wie bei einem einfachen Adjektiv, nur ausführlicher. Das Relativpronomen selbst ist der Kopf dieses Na't-Satzes."
+        explanation: "Grammatikalisch fungiert der gesamte Relativsatz (الَّذِي + Beschreibung) wie ein Na't (Adjektiv) zum Bezugswort davor, das dann Man'ut ist – genau wie bei einem einfachen Adjektiv, nur ausführlicher. Das Relativpronomen selbst ist der Kopf dieses Na't-Satzes.",
+        quelle: "Lektion 9 Teil B, Punkt 2, S. 33 – Satzanalyse ergänzt"
       },
       {
         term: "لـ + ال",
-        explanation: "Wird die Präposition لـ ('gehören zu') mit einem Wort verbunden, das den Artikel ال trägt, entfällt das Alif von ال in der Schrift: لِلْإِمَامِ statt لِالْإِمَامِ."
+        explanation: "Wird die Präposition لـ ('gehören zu') mit einem Wort verbunden, das den Artikel ال trägt, entfällt das Alif von ال in der Schrift: لِلْإِمَامِ statt لِالْإِمَامِ.",
+        quelle: "Lektion 9 Teil B, Punkt 3, S. 33"
       },
       {
         term: "عِنْدَ — 'bei, mit'",
-        explanation: "عِنْدَ bedeutet 'bei' oder 'mit'. Das folgende Substantiv steht im Genitiv (Kasra): الْمُدَرِّسُ عِنْدَ الْمُدِيرِ (Der Lehrer ist beim Direktor)."
+        explanation: "عِنْدَ bedeutet 'bei' oder 'mit'. Das folgende Substantiv steht im Genitiv (Kasra): الْمُدَرِّسُ عِنْدَ الْمُدِيرِ (Der Lehrer ist beim Direktor).",
+        quelle: "Lektion 9 Teil B, Punkt 4, S. 33"
       }
     ],
     questions: [
@@ -492,35 +522,43 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Possessivsuffixe",
-        explanation: "Die besitzanzeigenden Fürwörter كَ (dein, mask.), هُ (sein), هَا (ihr) und ي (mein) sind keine eigenständigen Wörter, sondern werden als Suffix an das Substantiv angehängt: كِتَابُكَ (dein Buch), كِتَابُهُ (sein Buch), كِتَابُهَا (ihr Buch), كِتَابِي (mein Buch, aus kitābu-i entstanden)."
+        explanation: "Die besitzanzeigenden Fürwörter كَ (dein, mask.), هُ (sein), هَا (ihr) und ي (mein) sind keine eigenständigen Wörter, sondern werden als Suffix an das Substantiv angehängt: كِتَابُكَ (dein Buch), كِتَابُهُ (sein Buch), كِتَابُهَا (ihr Buch), كِتَابِي (mein Buch, aus kitābu-i entstanden).",
+        quelle: "Lektion 10, Punkt 1, S. 35"
       },
       {
         term: "Eingeschobenes و bei أَب und أَخ",
-        explanation: "Werden أَبٌ (Vater) oder أَخٌ (Bruder) zum Mudâf (z. B. mit einem Possessivsuffix oder einem folgenden Substantiv), wird ein zusätzliches و eingeschoben: أَخُوكَ (dein Bruder, nicht أَخْكَ), أَبُوهُ (sein Vater, nicht أَبْهُ), أَبُو مُحَمَّدٍ (Muhammads Vater). Bei 'mein' (ي) entfällt dieses و: أَخِي, أَبِي."
+        explanation: "Werden أَبٌ (Vater) oder أَخٌ (Bruder) zum Mudâf (z. B. mit einem Possessivsuffix oder einem folgenden Substantiv), wird ein zusätzliches و eingeschoben: أَخُوكَ (dein Bruder, nicht أَخْكَ), أَبُوهُ (sein Vater, nicht أَبْهُ), أَبُو مُحَمَّدٍ (Muhammads Vater). Bei 'mein' (ي) entfällt dieses و: أَخِي, أَبِي.",
+        quelle: "Lektion 10, Punkt 2, S. 35"
       },
       {
         term: "عِنْدَ für Besitz",
-        explanation: "عِنْدَ bedeutet wörtlich 'bei', wird aber auch benutzt, um Besitz auszudrücken, vor allem bei Dingen, die trennbar sind: عِنْدِي قَلَمٌ (Ich habe einen Stift, wörtlich: Bei mir ist ein Stift)."
+        explanation: "عِنْدَ bedeutet wörtlich 'bei', wird aber auch benutzt, um Besitz auszudrücken, vor allem bei Dingen, die trennbar sind: عِنْدِي قَلَمٌ (Ich habe einen Stift, wörtlich: Bei mir ist ein Stift).",
+        quelle: "Lektion 10, Punkt 3, S. 36"
       },
       {
         term: "لِ + Pronomen — Fatha außer bei 'mir'",
-        explanation: "Die Präposition لِ ('gehören') bekommt vor einem Pronomen ein Fatha: لَكَ (gehört dir), لَهُ (gehört ihm), لَهَا (gehört ihr). Ausnahme: لِي (gehört mir) bekommt ein Kasra. لِ wird für Dinge benutzt, die untrennbar sind — Verwandtschaftsverhältnisse und Körperteile: لِي أَخٌ (ich habe einen Bruder), لِي فَمٌ (ich habe einen Mund). عِنْدِي أَخٌ wäre hier falsch."
+        explanation: "Die Präposition لِ ('gehören') bekommt vor einem Pronomen ein Fatha: لَكَ (gehört dir), لَهُ (gehört ihm), لَهَا (gehört ihr). Ausnahme: لِي (gehört mir) bekommt ein Kasra. لِ wird für Dinge benutzt, die untrennbar sind — Verwandtschaftsverhältnisse und Körperteile: لِي أَخٌ (ich habe einen Bruder), لِي فَمٌ (ich habe einen Mund). عِنْدِي أَخٌ wäre hier falsch.",
+        quelle: "Lektion 10, Punkt 4, S. 36"
       },
       {
         term: "عِنْدَ vs. مَعَ",
-        explanation: "الْمُدَرِّسُ عِنْدَ الْمُدِيرِ bedeutet, dass der Lehrer zum Büro des Direktors gegangen ist und dort mit ihm zusammen ist — ein fester Ort. الْمُدَرِّسُ مَعَ الْمُدِيرِ legt den Ort nicht fest, die beiden können irgendwo zusammengekommen sein. Das Substantiv nach مَعَ steht wie nach عِنْدَ im Kasra."
+        explanation: "الْمُدَرِّسُ عِنْدَ الْمُدِيرِ bedeutet, dass der Lehrer zum Büro des Direktors gegangen ist und dort mit ihm zusammen ist — ein fester Ort. الْمُدَرِّسُ مَعَ الْمُدِيرِ legt den Ort nicht fest, die beiden können irgendwo zusammengekommen sein. Das Substantiv nach مَعَ steht wie nach عِنْدَ im Kasra.",
+        quelle: "Lektion 10, Punkt 7, S. 37"
       },
       {
         term: "بِ — zusammengeschriebene Präposition",
-        explanation: "Die Präposition بِ bedeutet 'an/in' und wird mit dem folgenden Wort zusammengeschrieben, z. B. بِالْجَامِعَةِ (an der Universität)."
+        explanation: "Die Präposition بِ bedeutet 'an/in' und wird mit dem folgenden Wort zusammengeschrieben, z. B. بِالْجَامِعَةِ (an der Universität).",
+        quelle: "Lektion 10, Punkt 8, S. 37"
       },
       {
         term: "مَا als Verneinungspartikel",
-        explanation: "مَا bedeutet normalerweise 'was', wird aber auch als Verneinungspartikel gebraucht: مَا عِنْدِي سَيَّارَةٌ (Ich habe kein Auto)."
+        explanation: "مَا bedeutet normalerweise 'was', wird aber auch als Verneinungspartikel gebraucht: مَا عِنْدِي سَيَّارَةٌ (Ich habe kein Auto).",
+        quelle: "Lektion 10, Punkt 9, S. 38"
       },
       {
         term: "Eigennamen ohne Tanwîn",
-        explanation: "Weibliche Eigennamen (مَرْيَمُ، آمِنَةُ) sowie männliche Eigennamen mit ة-Endung (حَمْزَةُ، أُسَامَةُ، مُعَاوِيَةُ) haben kein Tanwîn."
+        explanation: "Weibliche Eigennamen (مَرْيَمُ، آمِنَةُ) sowie männliche Eigennamen mit ة-Endung (حَمْزَةُ، أُسَامَةُ، مُعَاوِيَةُ) haben kein Tanwîn.",
+        quelle: "Lektion 10, Punkt 6, S. 37"
       }
     ],
     questions: [
@@ -575,31 +613,38 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Mu'rab (معرب) — veränderliche Endung",
-        explanation: "Ein Wort ist mu'rab, wenn sich seine Endung je nach Funktion im Satz ändert: الْوَلَدُ (marfû', Endung -u), الْوَلَدَ (mansûb, Endung -a), الْوَلَدِ (majrûr, Endung -i). Die meisten Substantive sind mu'rab."
+        explanation: "Ein Wort ist mu'rab, wenn sich seine Endung je nach Funktion im Satz ändert: الْوَلَدُ (marfû', Endung -u), الْوَلَدَ (mansûb, Endung -a), الْوَلَدِ (majrûr, Endung -i). Die meisten Substantive sind mu'rab.",
+        quelle: null
       },
       {
         term: "Mabnī (مبني) — unveränderliche Endung",
-        explanation: "Ein Wort ist mabnī, wenn seine Endung sich nie ändert, egal welche Funktion es im Satz hat. Dazu gehören: Personalpronomen (هُوَ، هِيَ، أَنَا، أَنْتَ), Demonstrativpronomen (هَذَا، هَذِهِ، ذَلِكَ، تِلْكَ), Relativpronomen (الَّذِي، الَّتِي), Fragewörter (أَيْنَ، مَاذَا), Präpositionen und andere Partikel (فِي، عَلَى، مِنْ، إِلَى) sowie Verben in der Vergangenheit (ذَهَبَ)."
+        explanation: "Ein Wort ist mabnī, wenn seine Endung sich nie ändert, egal welche Funktion es im Satz hat. Dazu gehören: Personalpronomen (هُوَ، هِيَ، أَنَا، أَنْتَ), Demonstrativpronomen (هَذَا، هَذِهِ، ذَلِكَ، تِلْكَ), Relativpronomen (الَّذِي، الَّتِي), Fragewörter (أَيْنَ، مَاذَا), Präpositionen und andere Partikel (فِي، عَلَى، مِنْ، إِلَى) sowie Verben in der Vergangenheit (ذَهَبَ).",
+        quelle: null
       },
       {
         term: "Mahall (محل) — der Platz eines mabnī-Wortes",
-        explanation: "Ein mabnī-Wort ändert seine Endung nicht, hat im Satz aber trotzdem eine Funktion. Man sagt, es steht 'fī maḥalli raf'' (في محل رفع), 'jarr' (جر) oder 'naṣb' (نصب) — kurz: mahallan marfû', mahallan majrûr oder mahallan mansûb. Beispiel: هَذَا كِتَابٌ — هَذَا ist mabnī, steht aber an der Stelle des Mubtada (mahallan marfû'). كِتَابٌ ist mu'rab und wirklich marfû'."
+        explanation: "Ein mabnī-Wort ändert seine Endung nicht, hat im Satz aber trotzdem eine Funktion. Man sagt, es steht 'fī maḥalli raf'' (في محل رفع), 'jarr' (جر) oder 'naṣb' (نصب) — kurz: mahallan marfû', mahallan majrûr oder mahallan mansûb. Beispiel: هَذَا كِتَابٌ — هَذَا ist mabnī, steht aber an der Stelle des Mubtada (mahallan marfû'). كِتَابٌ ist mu'rab und wirklich marfû'.",
+        quelle: null
       },
       {
         term: "Angehängte Pronomen: mabnī mit Mahall",
-        explanation: "Die Suffixe كَ، هُ، هَا، ي sind mabnī. Für die Analyse trennt man sie vom Wort ab. Ihr Mahall hängt von der Stelle ab: nach einem Nomen (Mudaf ilaihi) oder nach einer Präposition mahallan majrûr — كِتَابُهُ، لَهُ، فِيهَا; als Objekt eines Verbs mahallan mansûb — أُحِبُّهُ; als Endung am Verb (Subjekt) mahallan marfû' — ذَهَبْتُ (ذَهَبْ + تُ)."
+        explanation: "Die Suffixe كَ، هُ، هَا، ي sind mabnī. Für die Analyse trennt man sie vom Wort ab. Ihr Mahall hängt von der Stelle ab: nach einem Nomen (Mudaf ilaihi) oder nach einer Präposition mahallan majrûr — كِتَابُهُ، لَهُ، فِيهَا; als Objekt eines Verbs mahallan mansûb — أُحِبُّهُ; als Endung am Verb (Subjekt) mahallan marfû' — ذَهَبْتُ (ذَهَبْ + تُ).",
+        quelle: null
       },
       {
         term: "Partikel haben keinen Mahall",
-        explanation: "Präpositionen wie فِي، عَلَى، مِنْ، إِلَى sind mabnī, haben aber keinen Platz im Satz (لَا مَحَلَّ لَهَا مِنَ الإِعْرَابِ) — sie stehen nur zwischen den Wörtern. Ebenso hat ein Verb in der Vergangenheit hier keinen eigenen Mahall. Deshalb werden sie auf Ebene 2 nicht abgefragt."
+        explanation: "Präpositionen wie فِي، عَلَى، مِنْ، إِلَى sind mabnī, haben aber keinen Platz im Satz (لَا مَحَلَّ لَهَا مِنَ الإِعْرَابِ) — sie stehen nur zwischen den Wörtern. Ebenso hat ein Verb in der Vergangenheit hier keinen eigenen Mahall. Deshalb werden sie auf Ebene 2 nicht abgefragt.",
+        quelle: null
       },
       {
         term: "Das Objekt eines Verbs ist mansûb",
-        explanation: "Das Objekt eines Verbs (Satzaussage nach einem Vollverb) steht im Akkusativ und bekommt eine a-Endung (Fatha): أُحِبُّ الْمُدَرِّسَ (Ich mag den Lehrer). Ist das Objekt ein mabnī-Pronomen, ändert sich nichts am Wort — es steht dann mahallan mansûb: أُحِبُّهُ (Ich mag ihn)."
+        explanation: "Das Objekt eines Verbs (Satzaussage nach einem Vollverb) steht im Akkusativ und bekommt eine a-Endung (Fatha): أُحِبُّ الْمُدَرِّسَ (Ich mag den Lehrer). Ist das Objekt ein mabnī-Pronomen, ändert sich nichts am Wort — es steht dann mahallan mansûb: أُحِبُّهُ (Ich mag ihn).",
+        quelle: "Lektion 11, Punkt 3, S. 39"
       },
       {
         term: "So gehst du vor",
-        explanation: "Ebene 1: Ändert sich die Endung des Wortes je nach Funktion (mu'rab) oder nie (mabnī)? Ebene 2: Welche Funktion hat das Wort — bei mu'rab-Wörtern marfû', majrûr oder mansûb, bei mabnī-Wörtern mahallan marfû', majrûr oder mansûb (Partikel und Vergangenheitsverben haben keinen Mahall)."
+        explanation: "Ebene 1: Ändert sich die Endung des Wortes je nach Funktion (mu'rab) oder nie (mabnī)? Ebene 2: Welche Funktion hat das Wort — bei mu'rab-Wörtern marfû', majrûr oder mansûb, bei mabnī-Wörtern mahallan marfû', majrûr oder mansûb (Partikel und Vergangenheitsverben haben keinen Mahall).",
+        quelle: null
       }
     ],
     questions: [
@@ -663,31 +708,38 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "أَنْتِ — du (feminin)",
-        explanation: "أَنْتَ ist 'du' für die zweite Person Singular maskulin (bereits bekannt). أَنْتِ ist 'du' für die zweite Person Singular feminin, z. B. مِنْ أَيْنَ أَنْتِ يَا آمِنَةُ؟ (Woher kommst du, Aminah?)."
+        explanation: "أَنْتَ ist 'du' für die zweite Person Singular maskulin (bereits bekannt). أَنْتِ ist 'du' für die zweite Person Singular feminin, z. B. مِنْ أَيْنَ أَنْتِ يَا آمِنَةُ؟ (Woher kommst du, Aminah?).",
+        quelle: "Lektion 12, Punkt 1, S. 41"
       },
       {
         term: "Possessivsuffix ك: männlich vs. feminin",
-        explanation: "Die besitzanzeigende Endung 'dein' wird bei männlich Angesprochenen mit Fatha geschrieben (كَ, z. B. بَيْتُكَ), bei weiblich Angesprochenen mit Kasra (كِ, z. B. بَيْتُكِ). Ohne Vokalzeichen sehen beide Formen im Schriftbild gleich aus (ك) — nur die Aussprache unterscheidet sie."
+        explanation: "Die besitzanzeigende Endung 'dein' wird bei männlich Angesprochenen mit Fatha geschrieben (كَ, z. B. بَيْتُكَ), bei weiblich Angesprochenen mit Kasra (كِ, z. B. بَيْتُكِ). Ohne Vokalzeichen sehen beide Formen im Schriftbild gleich aus (ك) — nur die Aussprache unterscheidet sie.",
+        quelle: "Lektion 12, Punkt 1–2, S. 41"
       },
       {
         term: "ذَهَبَتْ — sie ging",
-        explanation: "Neben ذَهَبَ (er ging), ذَهَبْتُ (ich ging) und ذَهَبْتَ (du gingst) lernen wir jetzt ذَهَبَتْ — die dritte Person Singular feminin der Vergangenheit."
+        explanation: "Neben ذَهَبَ (er ging), ذَهَبْتُ (ich ging) und ذَهَبْتَ (du gingst) lernen wir jetzt ذَهَبَتْ — die dritte Person Singular feminin der Vergangenheit.",
+        quelle: "Lektion 12, Punkt 2, S. 41"
       },
       {
         term: "Sukûn wird zu Kasra vor ال",
-        explanation: "Der letzte Buchstabe von ذَهَبَتْ (das ت) trägt normalerweise ein Sukûn. Folgt darauf ein Wort mit bestimmtem Artikel ال, wird das Sukûn zu einem Kasra: ذَهَبَتِ الْبِنْتُ (Das Mädchen ging)."
+        explanation: "Der letzte Buchstabe von ذَهَبَتْ (das ت) trägt normalerweise ein Sukûn. Folgt darauf ein Wort mit bestimmtem Artikel ال, wird das Sukûn zu einem Kasra: ذَهَبَتِ الْبِنْتُ (Das Mädchen ging).",
+        quelle: "Lektion 12, Punkt 2, S. 41"
       },
       {
         term: "Wegfall des Pronomens bei genanntem Subjekt",
-        explanation: "Wird das Subjekt eines Verbs ausdrücklich genannt (z. B. ein Name), entfällt das eigenständige Pronomen davor: ذَهَبَتْ مَرْيَمُ إِلَى الْمَدْرَسَةِ (Maryam ging zur Schule) — nicht 'هي ذهبت مريم'."
+        explanation: "Wird das Subjekt eines Verbs ausdrücklich genannt (z. B. ein Name), entfällt das eigenständige Pronomen davor: ذَهَبَتْ مَرْيَمُ إِلَى الْمَدْرَسَةِ (Maryam ging zur Schule) — nicht 'هي ذهبت مريم'.",
+        quelle: "Lektion 12, Punkt 2, S. 41"
       },
       {
         term: "الَّتِي — Relativpronomen feminin",
-        explanation: "Analog zu الَّذِي (maskulin, bereits bekannt) gibt es الَّتِي für feminin Singular, z. B. الطَّالِبَةُ الَّتِي جَلَسَتْ أَمَامَ الْمُدَرِّسَةِ (Die Studentin, die vor der Lehrerin saß)."
+        explanation: "Analog zu الَّذِي (maskulin, bereits bekannt) gibt es الَّتِي für feminin Singular, z. B. الطَّالِبَةُ الَّتِي جَلَسَتْ أَمَامَ الْمُدَرِّسَةِ (Die Studentin, die vor der Lehrerin saß).",
+        quelle: "Lektion 12, Punkt 3, S. 42"
       },
       {
         term: "Betonendes Pronomen nach Possessivsuffix",
-        explanation: "Um ein Possessivsuffix besonders zu betonen (z. B. bei Zweifel oder Uneinigkeit), kann das passende eigenständige Pronomen dahintergestellt werden: هَذَا كِتَابُكَ أَنْتَ (Dies ist DEIN Buch), هَذَا بَيْتُهُ هُوَ, ذَلِكَ قَلَمِي أَنَا, ذَلِكَ كِتَابُهَا هِيَ."
+        explanation: "Um ein Possessivsuffix besonders zu betonen (z. B. bei Zweifel oder Uneinigkeit), kann das passende eigenständige Pronomen dahintergestellt werden: هَذَا كِتَابُكَ أَنْتَ (Dies ist DEIN Buch), هَذَا بَيْتُهُ هُوَ, ذَلِكَ قَلَمِي أَنَا, ذَلِكَ كِتَابُهَا هِيَ.",
+        quelle: "Lektion 12, Punkt 4, S. 42"
       }
     ],
     questions: [
@@ -736,71 +788,88 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Plural von Nomen und Adjektiven",
-        explanation: "Im Arabischen gibt es zwei Arten, den Plural zu bilden: den gesunden Plural (Endung wird angehängt) und den gebrochenen Plural (das Wortgerüst ändert sich). Man lernt den Plural am besten mit jedem neuen Wort mit."
+        explanation: "Im Arabischen gibt es zwei Arten, den Plural zu bilden: den gesunden Plural (Endung wird angehängt) und den gebrochenen Plural (das Wortgerüst ändert sich). Man lernt den Plural am besten mit jedem neuen Wort mit.",
+        quelle: "Lektion 13 Teil A, Punkt 1, S. 44–45"
       },
       {
         term: "Gesunder Plural — maskulin: ـُونَ",
-        explanation: "Beim gesunden Plural der Männlichen wird ـُونَ angehängt (Nominativ): مُسْلِمٌ ← مُسْلِمُونَ, مُدَرِّسٌ ← مُدَرِّسُونَ, مُهَنْدِسٌ ← مُهَنْدِسُونَ. Das Tanwîn fällt weg. Achtung: Nicht jedes Wort bekommt einen gesunden Plural – viele haben einen gebrochenen Plural (z. B. طَالِبٌ ← طُلَّابٌ). Den Plural deshalb immer mit dem Wort zusammen lernen."
+        explanation: "Beim gesunden Plural der Männlichen wird ـُونَ angehängt (Nominativ): مُسْلِمٌ ← مُسْلِمُونَ, مُدَرِّسٌ ← مُدَرِّسُونَ, مُهَنْدِسٌ ← مُهَنْدِسُونَ. Das Tanwîn fällt weg. Achtung: Nicht jedes Wort bekommt einen gesunden Plural – viele haben einen gebrochenen Plural (z. B. طَالِبٌ ← طُلَّابٌ). Den Plural deshalb immer mit dem Wort zusammen lernen.",
+        quelle: "Lektion 13 Teil A, Punkt 1, S. 44"
       },
       {
         term: "Gesunder Plural — feminin: ـَاتٌ",
-        explanation: "Beim gesunden Plural der Weiblichen wird die Ta marbûta ة zu einem offenen ت, und das kurze 'a' davor wird zum langen 'â': مُسْلِمَةٌ ← مُسْلِمَاتٌ, مُدَرِّسَةٌ ← مُدَرِّسَاتٌ, مُهَنْدِسَةٌ ← مُهَنْدِسَاتٌ. Achtung: Es wird nicht immer nur angehängt – manchmal verändert sich das Wort dabei, obwohl es trotzdem ein gesunder Plural auf ـَاتٌ ist: فَتَاةٌ ← فَتَيَاتٌ (das lange â wird zu ـيَـ)."
+        explanation: "Beim gesunden Plural der Weiblichen wird die Ta marbûta ة zu einem offenen ت, und das kurze 'a' davor wird zum langen 'â': مُسْلِمَةٌ ← مُسْلِمَاتٌ, مُدَرِّسَةٌ ← مُدَرِّسَاتٌ, مُهَنْدِسَةٌ ← مُهَنْدِسَاتٌ. Achtung: Es wird nicht immer nur angehängt – manchmal verändert sich das Wort dabei, obwohl es trotzdem ein gesunder Plural auf ـَاتٌ ist: فَتَاةٌ ← فَتَيَاتٌ (das lange â wird zu ـيَـ).",
+        quelle: "Lektion 13 Teil A, Punkt 1, S. 44"
       },
       {
         term: "Gebrochener Plural — häufige Muster",
-        explanation: "Beim gebrochenen Plural ändert sich das Wortgerüst (ف = 1., ع = 2., ل = 3. Radikal). Muster: فُعُول (نَجْمٌ ← نُجُومٌ), فُعُل (كِتَابٌ ← كُتُبٌ), فِعَال (جَبَلٌ ← جِبَالٌ), فُعَّال (تَاجِرٌ ← تُجَّارٌ), أَفْعَال (قَلَمٌ ← أَقْلَامٌ), فُعَلَاءُ (زَمِيلٌ ← زُمَلَاءُ), أَفْعِلَاءُ (صَدِيقٌ ← أَصْدِقَاءُ), فِعْلَةٌ (أَخٌ ← إِخْوَةٌ)."
+        explanation: "Beim gebrochenen Plural ändert sich das Wortgerüst (ف = 1., ع = 2., ل = 3. Radikal). Muster: فُعُول (نَجْمٌ ← نُجُومٌ), فُعُل (كِتَابٌ ← كُتُبٌ), فِعَال (جَبَلٌ ← جِبَالٌ), فُعَّال (تَاجِرٌ ← تُجَّارٌ), أَفْعَال (قَلَمٌ ← أَقْلَامٌ), فُعَلَاءُ (زَمِيلٌ ← زُمَلَاءُ), أَفْعِلَاءُ (صَدِيقٌ ← أَصْدِقَاءُ), فِعْلَةٌ (أَخٌ ← إِخْوَةٌ).",
+        quelle: "Lektion 13 Teil A, Punkt 1, S. 45"
       },
       {
         term: "فُعَلَاءُ und أَفْعِلَاءُ — ohne Tanwîn",
-        explanation: "Die Pluralformen auf ـَاءُ wie زُمَلَاءُ und أَصْدِقَاءُ haben im Nominativ kein Tanwîn, sondern nur ein einfaches Dammah."
+        explanation: "Die Pluralformen auf ـَاءُ wie زُمَلَاءُ und أَصْدِقَاءُ haben im Nominativ kein Tanwîn, sondern nur ein einfaches Dammah.",
+        quelle: "Lektion 13 Teil A, Punkt 1, S. 45"
       },
       {
         term: "هَؤُلَاءِ — Plural von هَذَا / هَذِهِ",
-        explanation: "هَؤُلَاءِ ('diese') ist der Plural von هَذَا und هَذِهِ und wird meistens im Zusammenhang mit Personen verwendet, in seltenen Fällen auch für nicht menschliche Lebewesen (mehr dazu in Lektion 16): هَؤُلَاءِ تُجَّارٌ (Das sind Händler), هَؤُلَاءِ مُدَرِّسَاتٌ (Das sind Lehrerinnen)."
+        explanation: "هَؤُلَاءِ ('diese') ist der Plural von هَذَا und هَذِهِ und wird meistens im Zusammenhang mit Personen verwendet, in seltenen Fällen auch für nicht menschliche Lebewesen (mehr dazu in Lektion 16): هَؤُلَاءِ تُجَّارٌ (Das sind Händler), هَؤُلَاءِ مُدَرِّسَاتٌ (Das sind Lehrerinnen).",
+        quelle: "Lektion 13 Teil A, Punkt 2, S. 46"
       },
       {
         term: "هُمْ — sie (Plural, nur Menschen)",
-        explanation: "هُمْ ist der Plural von هُوَ ('er') und bedeutet 'sie' (maskulin Plural). Es wird nur für Menschen verwendet: هُمْ مُدَرِّسُونَ (Sie sind Lehrer). In Teil A sind alle Pronomen männlich."
+        explanation: "هُمْ ist der Plural von هُوَ ('er') und bedeutet 'sie' (maskulin Plural). Es wird nur für Menschen verwendet: هُمْ مُدَرِّسُونَ (Sie sind Lehrer). In Teil A sind alle Pronomen männlich.",
+        quelle: "Lektion 13 Teil A, Punkt 3, S. 46"
       },
       {
         term: "Besitzendung ـهُمْ — ihr / deren",
-        explanation: "Der Plural der Besitzendung ـهُ ist ـهُمْ: أَيْنَ بَيْتُهُمْ؟ (Wo ist ihr Haus?), أَبُوهُمْ تَاجِرٌ شَهِيرٌ (Ihr Vater ist ein berühmter Händler). Die Wörter für 'sie' (m. Pl.) und 'ihr' (m. Pl. besitz.) haben die gleiche Form: هُمْ / ـهُمْ."
+        explanation: "Der Plural der Besitzendung ـهُ ist ـهُمْ: أَيْنَ بَيْتُهُمْ؟ (Wo ist ihr Haus?), أَبُوهُمْ تَاجِرٌ شَهِيرٌ (Ihr Vater ist ein berühmter Händler). Die Wörter für 'sie' (m. Pl.) und 'ihr' (m. Pl. besitz.) haben die gleiche Form: هُمْ / ـهُمْ.",
+        quelle: "Lektion 13 Teil A, Punkt 3, S. 46"
       },
       {
         term: "ذَهَبُوا — sie gingen",
-        explanation: "Die Verbform für 'sie (Plural) gingen' ist ذَهَبُوا. Das Alif am Ende wird nicht ausgesprochen (stummes Alif). Aussprache: dhahabû. In Teil A sind alle Pronomen männlich; die weibliche Form (ذَهَبْنَ) und die weiblichen Pronomen folgen in Teil B."
+        explanation: "Die Verbform für 'sie (Plural) gingen' ist ذَهَبُوا. Das Alif am Ende wird nicht ausgesprochen (stummes Alif). Aussprache: dhahabû. In Teil A sind alle Pronomen männlich; die weibliche Form (ذَهَبْنَ) und die weiblichen Pronomen folgen in Teil B.",
+        quelle: "Lektion 13 Teil A, Punkt 4, S. 46"
       },
       {
         term: "بَعْضٌ — einige",
-        explanation: "بَعْضٌ bedeutet 'einige': بَعْضُهُمْ مُدَرِّسُونَ وَبَعْضُهُمْ مُهَنْدِسُونَ (Einige von ihnen sind Lehrer und einige sind Ingenieure)."
+        explanation: "بَعْضٌ bedeutet 'einige': بَعْضُهُمْ مُدَرِّسُونَ وَبَعْضُهُمْ مُهَنْدِسُونَ (Einige von ihnen sind Lehrer und einige sind Ingenieure).",
+        quelle: "Lektion 13 Teil A, Punkt 5, S. 47"
       },
       {
         term: "Teil B: هُنَّ — sie (Plural, weiblich)",
-        explanation: "Der Plural von هِيَ ('sie', Singular feminin) ist هُنَّ ('sie', Plural feminin): هُمْ إِخْوَتِي (Sie sind meine Brüder) und هُنَّ أَخَوَاتِي (und sie sind meine Schwestern). هَؤُلَاءِ gilt für männlich und weiblich gleichermaßen."
+        explanation: "Der Plural von هِيَ ('sie', Singular feminin) ist هُنَّ ('sie', Plural feminin): هُمْ إِخْوَتِي (Sie sind meine Brüder) und هُنَّ أَخَوَاتِي (und sie sind meine Schwestern). هَؤُلَاءِ gilt für männlich und weiblich gleichermaßen.",
+        quelle: "Lektion 13 Teil B, Punkt 1, S. 49"
       },
       {
         term: "Besitzendung ـهُنَّ — ihr (Plural, weiblich)",
-        explanation: "Der Plural der besitzanzeigenden Endung ـهَا (Singular feminin) ist ـهُنَّ ('ihr', besitzt Plural feminin). Das Personalpronomen für 'sie' (Pl. f.) und das besitzanzeigende Fürwort für 'ihr' (Pl. f.) sind gleich: هُنَّ زَمِيلَاتِي وَهَذَا بَيْتُهُنَّ (Das sind meine Klassenkameradinnen und dies ist ihr Haus)."
+        explanation: "Der Plural der besitzanzeigenden Endung ـهَا (Singular feminin) ist ـهُنَّ ('ihr', besitzt Plural feminin). Das Personalpronomen für 'sie' (Pl. f.) und das besitzanzeigende Fürwort für 'ihr' (Pl. f.) sind gleich: هُنَّ زَمِيلَاتِي وَهَذَا بَيْتُهُنَّ (Das sind meine Klassenkameradinnen und dies ist ihr Haus).",
+        quelle: "Lektion 13 Teil B, Punkt 1, S. 49"
       },
       {
         term: "ذَهَبْنَ — sie gingen (weiblich)",
-        explanation: "In Teil A haben wir ذَهَبُوا gelernt: 'sie gingen' (maskulin). 'Sie gingen' (feminin) heißt ذَهَبْنَ (dhahabna): ذَهَبُوا إِلَى الْجَامِعَةِ (Sie gingen zur Universität) — ذَهَبْنَ إِلَى الْمَكْتَبَةِ (Sie gingen zur Bücherei)."
+        explanation: "In Teil A haben wir ذَهَبُوا gelernt: 'sie gingen' (maskulin). 'Sie gingen' (feminin) heißt ذَهَبْنَ (dhahabna): ذَهَبُوا إِلَى الْجَامِعَةِ (Sie gingen zur Universität) — ذَهَبْنَ إِلَى الْمَكْتَبَةِ (Sie gingen zur Bücherei).",
+        quelle: "Lektion 13 Teil B, Punkt 3, S. 49"
       },
       {
         term: "Plurale auf ـَاتٌ mit Veränderung: بَنَاتٌ، أَخَوَاتٌ، فَتَيَاتٌ",
-        explanation: "Der gesunde weibliche Plural hängt ـَاتٌ an (die Ta marbûta ة wird zum offenen Ta ت, das kurze 'a' davor wird zum langen 'â'): مُسْلِمَةٌ ← مُسْلِمَاتٌ. Bei manchen Wörtern verändert sich das Wort dabei – die Endung ـَاتٌ ist trotzdem dieselbe: بِنْتٌ ← بَنَاتٌ, أُخْتٌ ← أَخَوَاتٌ, فَتَاةٌ ← فَتَيَاتٌ. Also nicht einfach nur anhängen, sondern den Plural mit dem Wort lernen. Auch النِّسَاءُ ('die Frauen') ist der Plural von الْمَرْأَةُ, aber von einer anderen Wurzel."
+        explanation: "Der gesunde weibliche Plural hängt ـَاتٌ an (die Ta marbûta ة wird zum offenen Ta ت, das kurze 'a' davor wird zum langen 'â'): مُسْلِمَةٌ ← مُسْلِمَاتٌ. Bei manchen Wörtern verändert sich das Wort dabei – die Endung ـَاتٌ ist trotzdem dieselbe: بِنْتٌ ← بَنَاتٌ, أُخْتٌ ← أَخَوَاتٌ, فَتَاةٌ ← فَتَيَاتٌ. Also nicht einfach nur anhängen, sondern den Plural mit dem Wort lernen. Auch النِّسَاءُ ('die Frauen') ist der Plural von الْمَرْأَةُ, aber von einer anderen Wurzel.",
+        quelle: "Lektion 13 Teil B, Punkt 4, S. 50"
       },
       {
         term: "Teil C: أُولَئِكَ — jene (Plural von ذَلِكَ und تِلْكَ)",
-        explanation: "Der Plural von ذَلِكَ und تِلْكَ ist أُولَئِكَ ('jene'). Beachte: Das و in أُولَئِكَ wird nicht ausgesprochen; das Wort wird 'ulâ'ika' gesprochen."
-      },,
+        explanation: "Der Plural von ذَلِكَ und تِلْكَ ist أُولَئِكَ ('jene'). Beachte: Das و in أُولَئِكَ wird nicht ausgesprochen; das Wort wird 'ulâ'ika' gesprochen.",
+        quelle: "Lektion 13 Teil C, S. 51"
+      },
       {
         term: "Regel: Satz beginnt mit einem Ism ⇒ Mubtada",
-        explanation: "Wenn ein Satz mit einem Ism (Nomen) beginnt, ist dieses Wort das Mubtada (مُبْتَدَأ). Besteht der Rest des Satzes aus einem Harf Jarr und einem Majrûr (z. B. فِي الْقَرْيَةِ), dann gilt dieser Rest zusammen als Khabar (nach einer Meinung): الشُّيُوخُ فِي الْقَرْيَةِ — Mubtada: الشُّيُوخُ, Khabar: فِي الْقَرْيَةِ. Diese Regel wird in der Satzanalyse immer angewendet; sie macht die Analyse einfacher."
+        explanation: "Wenn ein Satz mit einem Ism (Nomen) beginnt, ist dieses Wort das Mubtada (مُبْتَدَأ). Besteht der Rest des Satzes aus einem Harf Jarr und einem Majrûr (z. B. فِي الْقَرْيَةِ), dann gilt dieser Rest zusammen als Khabar (nach einer Meinung): الشُّيُوخُ فِي الْقَرْيَةِ — Mubtada: الشُّيُوخُ, Khabar: فِي الْقَرْيَةِ. Diese Regel wird in der Satzanalyse immer angewendet; sie macht die Analyse einfacher.",
+        quelle: null
       },
       {
         term: "Badal (بَدَل) — folgt dem I'rab",
-        explanation: "Das Badal (بَدَل) folgt dem Wort, für das es steht (Mubdal minhu, مُبْدَلٌ مِنْهُ), im I'rab, d. h. es hat denselben Fall (Marfû', Mansûb oder Majrûr). Beispiel (eigenes Beispiel zur Veranschaulichung): هَذَا صَدِيقِي مُحَمَّدٌ — Mubdal minhu: صَدِيقِي, Badal: مُحَمَّدٌ; beide stehen im Marfû'."
+        explanation: "Das Badal (بَدَل) folgt dem Wort, für das es steht (Mubdal minhu, مُبْدَلٌ مِنْهُ), im I'rab, d. h. es hat denselben Fall (Marfû', Mansûb oder Majrûr). Beispiel (eigenes Beispiel zur Veranschaulichung): هَذَا صَدِيقِي مُحَمَّدٌ — Mubdal minhu: صَدِيقِي, Badal: مُحَمَّدٌ; beide stehen im Marfû'.",
+        quelle: null
       }
     ],
     questions: [
@@ -1037,39 +1106,48 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "أَنْتُمْ — ihr (m. Pl.)",
-        explanation: "Der Plural von أَنْتَ ('du', maskulin Singular) ist أَنْتُمْ ('ihr', m. Pl.): مَنْ أَنْتُمْ؟ (Wer seid ihr?)"
+        explanation: "Der Plural von أَنْتَ ('du', maskulin Singular) ist أَنْتُمْ ('ihr', m. Pl.): مَنْ أَنْتُمْ؟ (Wer seid ihr?)",
+        quelle: "Lektion 14, Punkt 1, S. 52"
       },
       {
         term: "ـكُمْ — euer / eure",
-        explanation: "Der Plural von ـكَ ('dein') ist ـكُمْ ('euer/eure'): أَيْنَ بَيْتُكُمْ يَا إِخْوَانُ؟ (Brüder, wo ist euer Haus?) — إِخْوَانٌ ist der Plural von أَخٌ im allgemeinen Gebrauch (z. B. als Anrede); für leibliche Brüder sagt man eher إِخْوَةٌ."
+        explanation: "Der Plural von ـكَ ('dein') ist ـكُمْ ('euer/eure'): أَيْنَ بَيْتُكُمْ يَا إِخْوَانُ؟ (Brüder, wo ist euer Haus?) — إِخْوَانٌ ist der Plural von أَخٌ im allgemeinen Gebrauch (z. B. als Anrede); für leibliche Brüder sagt man eher إِخْوَةٌ.",
+        quelle: "Lektion 14, Punkt 1, S. 52"
       },
       {
         term: "نَحْنُ — wir",
-        explanation: "Der Plural von أَنَا ('ich') ist نَحْنُ ('wir'). Wie أَنَا wird auch نَحْنُ sowohl für maskulin als auch für feminin verwendet: نَحْنُ مُسْلِمُونَ (Wir sind Muslime, maskulin) und نَحْنُ مُسْلِمَاتٌ (Wir sind Musliminnen, feminin)."
+        explanation: "Der Plural von أَنَا ('ich') ist نَحْنُ ('wir'). Wie أَنَا wird auch نَحْنُ sowohl für maskulin als auch für feminin verwendet: نَحْنُ مُسْلِمُونَ (Wir sind Muslime, maskulin) und نَحْنُ مُسْلِمَاتٌ (Wir sind Musliminnen, feminin).",
+        quelle: "Lektion 14, Punkt 2, S. 52"
       },
       {
         term: "ـنَا — unser / unsere",
-        explanation: "Wir haben gelernt, dass بَيْتِي 'mein Haus' bedeutet. Jetzt lernen wir 'unser Haus': بَيْتُنَا (bait-u-nâ). Beispiele: اللَّهُ رَبُّنَا (Allah ist unser Herr), الْإِسْلَامُ دِينُنَا (Der Islam ist unsere Religion), مُحَمَّدٌ — صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ — نَبِيُّنَا (Muhammad — Gottes Segen und Heil auf ihm — ist unser Prophet)."
+        explanation: "Wir haben gelernt, dass بَيْتِي 'mein Haus' bedeutet. Jetzt lernen wir 'unser Haus': بَيْتُنَا (bait-u-nâ). Beispiele: اللَّهُ رَبُّنَا (Allah ist unser Herr), الْإِسْلَامُ دِينُنَا (Der Islam ist unsere Religion), مُحَمَّدٌ — صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ — نَبِيُّنَا (Muhammad — Gottes Segen und Heil auf ihm — ist unser Prophet).",
+        quelle: "Lektion 14, Punkt 2, S. 52"
       },
       {
         term: "ذَهَبْتَ ← ذَهَبْتُمْ",
-        explanation: "ذَهَبْتَ bedeutet 'du gingst' (m. s.). 'Ihr gingt' (m. pl.) heißt ذَهَبْتُمْ: أَيْنَ ذَهَبْتُمْ يَا أَبْنَائِي؟ (Wohin seid ihr gegangen, meine Söhne?)"
+        explanation: "ذَهَبْتَ bedeutet 'du gingst' (m. s.). 'Ihr gingt' (m. pl.) heißt ذَهَبْتُمْ: أَيْنَ ذَهَبْتُمْ يَا أَبْنَائِي؟ (Wohin seid ihr gegangen, meine Söhne?)",
+        quelle: "Lektion 14, Punkt 3, S. 52"
       },
       {
         term: "ذَهَبْتُ ← ذَهَبْنَا",
-        explanation: "ذَهَبْتُ bedeutet 'ich ging'; 'wir gingen' heißt ذَهَبْنَا (dhahabnâ). Beachte: 'sie gingen' (f. Pl.) ist ذَهَبْنَ (dhahabna). Der Unterschied: In ذَهَبْنَ ist das 'a' am Ende kurz, in ذَهَبْنَا ist es lang."
+        explanation: "ذَهَبْتُ bedeutet 'ich ging'; 'wir gingen' heißt ذَهَبْنَا (dhahabnâ). Beachte: 'sie gingen' (f. Pl.) ist ذَهَبْنَ (dhahabna). Der Unterschied: In ذَهَبْنَ ist das 'a' am Ende kurz, in ذَهَبْنَا ist es lang.",
+        quelle: "Lektion 14, Punkt 4, S. 53"
       },
       {
         term: "Eigennamen ohne Tanwîn",
-        explanation: "Weibliche Eigennamen haben kein Tanwîn: آمِنَةُ، مَرْيَمُ، خَدِيجَةُ. Auch nicht-arabische Eigennamen haben kein Tanwîn: وِلْيَمُ، لَنْدَنُ، بَاكِسْتَانُ. Die Namen der meisten Propheten sind nicht-arabischen Ursprungs und haben daher kein Tanwîn: آدَمُ، إِبْرَاهِيمُ، إِسْحَاقُ، إِسْمَاعِيلُ، يَعْقُوبُ. Ausnahme: Ist der nicht-arabische Eigenname männlich und hat nur drei Buchstaben, von denen der zweite ein Sukûn hat, hat er Tanwîn: نُوحٌ، لُوطٌ، جُرْجٌ، خَانٌ."
+        explanation: "Weibliche Eigennamen haben kein Tanwîn: آمِنَةُ، مَرْيَمُ، خَدِيجَةُ. Auch nicht-arabische Eigennamen haben kein Tanwîn: وِلْيَمُ، لَنْدَنُ، بَاكِسْتَانُ. Die Namen der meisten Propheten sind nicht-arabischen Ursprungs und haben daher kein Tanwîn: آدَمُ، إِبْرَاهِيمُ، إِسْحَاقُ، إِسْمَاعِيلُ، يَعْقُوبُ. Ausnahme: Ist der nicht-arabische Eigenname männlich und hat nur drei Buchstaben, von denen der zweite ein Sukûn hat, hat er Tanwîn: نُوحٌ، لُوطٌ، جُرْجٌ، خَانٌ.",
+        quelle: "Lektion 14, Punkt 5, S. 53"
       },
       {
         term: "Mudâf + Adjektiv: bestimmte Form",
-        explanation: "Ein Mudâf ist durch seine Position (innerhalb der Idâfa-Konstruktion) als bestimmt definiert. Wird ein Mudâf durch ein Adjektiv näher beschrieben, muss das Adjektiv in seiner bestimmten Form stehen: بَيْتُ الْإِمَامِ الْجَدِيدُ (Das neue Haus des Imam). Hier ist بَيْتُ Mudâf und durch seine Position als bestimmt zu erkennen. Das Gleiche gilt, wenn der Mudâf ilaihi ein besitzanzeigendes Pronomen ist: بَيْتُهُ الْجَدِيدُ (sein neues Haus). Beachte den Unterschied: بَيْتُ الْإِمَامِ الْجَدِيدُ (das neue Haus des Imam) und بَيْتُ الْإِمَامِ الْجَدِيدِ (das Haus des neuen Imam)."
+        explanation: "Ein Mudâf ist durch seine Position (innerhalb der Idâfa-Konstruktion) als bestimmt definiert. Wird ein Mudâf durch ein Adjektiv näher beschrieben, muss das Adjektiv in seiner bestimmten Form stehen: بَيْتُ الْإِمَامِ الْجَدِيدُ (Das neue Haus des Imam). Hier ist بَيْتُ Mudâf und durch seine Position als bestimmt zu erkennen. Das Gleiche gilt, wenn der Mudâf ilaihi ein besitzanzeigendes Pronomen ist: بَيْتُهُ الْجَدِيدُ (sein neues Haus). Beachte den Unterschied: بَيْتُ الْإِمَامِ الْجَدِيدُ (das neue Haus des Imam) und بَيْتُ الْإِمَامِ الْجَدِيدِ (das Haus des neuen Imam).",
+        quelle: "Lektion 14, Punkt 6, S. 53"
       },
       {
         term: "أَيُّ — welcher, welche, welches",
-        explanation: "أَيُّ bedeutet 'welcher, welche, welches' und wird als Mudâf verwendet: أَيُّ بَيْتٍ هَذَا؟ (Welches Haus ist dies?), أَيُّ طَالِبٍ خَرَجَ؟ (Welcher Student ging hinaus?). Steht davor eine Präposition, steht es im Genitiv: مِنْ أَيِّ بَلَدٍ أَنْتَ؟ (Aus welchem Land kommst du?), فِي أَيِّ فَصْلٍ جَلَسْتَ؟ (In welchem Klassenzimmer saßest du?). Es kann auch im Akkusativ stehen: أَيَّ لُغَةٍ تُحِبُّ؟ (Welche Sprache magst du?)."
+        explanation: "أَيُّ bedeutet 'welcher, welche, welches' und wird als Mudâf verwendet: أَيُّ بَيْتٍ هَذَا؟ (Welches Haus ist dies?), أَيُّ طَالِبٍ خَرَجَ؟ (Welcher Student ging hinaus?). Steht davor eine Präposition, steht es im Genitiv: مِنْ أَيِّ بَلَدٍ أَنْتَ؟ (Aus welchem Land kommst du?), فِي أَيِّ فَصْلٍ جَلَسْتَ؟ (In welchem Klassenzimmer saßest du?). Es kann auch im Akkusativ stehen: أَيَّ لُغَةٍ تُحِبُّ؟ (Welche Sprache magst du?).",
+        quelle: "Lektion 14, Punkt 7, S. 54"
       }
     ],
     questions: [
@@ -1209,23 +1287,28 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "أَنْتُنَّ — ihr (f. Pl.)",
-        explanation: "Der Plural von أَنْتِ ('du', feminin Singular) ist أَنْتُنَّ ('ihr', feminin Plural): مَنْ أَنْتُنَّ يَا أَخَوَاتِي؟ (Wer seid ihr, meine Schwestern?) — نَحْنُ بَنَاتُ الْإِمَامِ. (Wir sind die Töchter des Imam.)"
+        explanation: "Der Plural von أَنْتِ ('du', feminin Singular) ist أَنْتُنَّ ('ihr', feminin Plural): مَنْ أَنْتُنَّ يَا أَخَوَاتِي؟ (Wer seid ihr, meine Schwestern?) — نَحْنُ بَنَاتُ الْإِمَامِ. (Wir sind die Töchter des Imam.)",
+        quelle: "Lektion 15, Punkt 1, S. 56"
       },
       {
         term: "ـكُنَّ — euer / eure (f. Pl.)",
-        explanation: "Der Plural von ـكِ ('dein', feminin Singular) ist ـكُنَّ ('euer/eure', feminin Plural): أَيْنَ بَيْتُكُنَّ يَا سَيِّدَاتُ؟ (Wo ist euer Haus, [meine] Damen?) — بَيْتُنَا قَرِيبٌ مِنَ الْمَسْجِدِ. (Unser Haus ist in der Nähe der Moschee.)"
+        explanation: "Der Plural von ـكِ ('dein', feminin Singular) ist ـكُنَّ ('euer/eure', feminin Plural): أَيْنَ بَيْتُكُنَّ يَا سَيِّدَاتُ؟ (Wo ist euer Haus, [meine] Damen?) — بَيْتُنَا قَرِيبٌ مِنَ الْمَسْجِدِ. (Unser Haus ist in der Nähe der Moschee.)",
+        quelle: "Lektion 15, Punkt 2, S. 56"
       },
       {
         term: "ذَهَبْتِ ← ذَهَبْتُنَّ",
-        explanation: "ذَهَبْتِ bedeutet 'du gingst' (f. s.). Der Plural davon ist ذَهَبْتُنَّ ('ihr gingt, ihr seid gegangen', f. pl.): أَيْنَ ذَهَبْتُنَّ يَا أَخَوَاتُ؟ (Wohin seid ihr gegangen, Schwestern?) — zum Vergleich maskulin: أَيْنَ ذَهَبْتُمْ يَا إِخْوَانُ؟ (Wohin seid ihr gegangen, Brüder?)"
+        explanation: "ذَهَبْتِ bedeutet 'du gingst' (f. s.). Der Plural davon ist ذَهَبْتُنَّ ('ihr gingt, ihr seid gegangen', f. pl.): أَيْنَ ذَهَبْتُنَّ يَا أَخَوَاتُ؟ (Wohin seid ihr gegangen, Schwestern?) — zum Vergleich maskulin: أَيْنَ ذَهَبْتُمْ يَا إِخْوَانُ؟ (Wohin seid ihr gegangen, Brüder?)",
+        quelle: "Lektion 15, Punkt 3, S. 56"
       },
       {
         term: "قَبْلَ und بَعْدَ",
-        explanation: "قَبْلَ bedeutet 'vor' (zeitlich), بَعْدَ bedeutet 'nach' (zeitlich). Sie sind immer Mudâf, und das Substantiv, das ihnen folgt, steht im Genitiv: بَعْدَ الدَّرْسِ (nach der Unterrichtsstunde), قَبْلَ الصَّلَاةِ (vor dem Gebet)."
+        explanation: "قَبْلَ bedeutet 'vor' (zeitlich), بَعْدَ bedeutet 'nach' (zeitlich). Sie sind immer Mudâf, und das Substantiv, das ihnen folgt, steht im Genitiv: بَعْدَ الدَّرْسِ (nach der Unterrichtsstunde), قَبْلَ الصَّلَاةِ (vor dem Gebet).",
+        quelle: "Lektion 15, Punkt 4, S. 56"
       },
       {
         term: "رَجَعَ — er kehrte zurück",
-        explanation: "أَرَجَعَ الْإِمَامُ مِنَ الْمَسْجِدِ؟ (Ist der Imam von der Moschee zurückgekommen?) — ذَهَبْتُ إِلَى الْمَسْجِدِ قَبْلَ الْأَذَانِ وَرَجَعْتُ بَعْدَ الصَّلَاةِ. (Ich bin vor dem Adhân zur Moschee gegangen und nach dem Gebet zurückgekommen.)"
+        explanation: "أَرَجَعَ الْإِمَامُ مِنَ الْمَسْجِدِ؟ (Ist der Imam von der Moschee zurückgekommen?) — ذَهَبْتُ إِلَى الْمَسْجِدِ قَبْلَ الْأَذَانِ وَرَجَعْتُ بَعْدَ الصَّلَاةِ. (Ich bin vor dem Adhân zur Moschee gegangen und nach dem Gebet zurückgekommen.)",
+        quelle: "Lektion 15, Punkt 5, S. 57"
       }
     ],
     questions: [
@@ -1294,23 +1377,28 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "عَاقِلٌ und غَيْرُ عَاقِلٍ",
-        explanation: "Substantive werden eingeteilt in vernunftbegabte (عَاقِلٌ: Menschen, auch Engel, Teufel u. Ä.) und nicht vernunftbegabte (غَيْرُ عَاقِلٍ: Sachen, Tiere, abstrakte Begriffe). Im Singular gibt es keinen Unterschied – im Plural aber schon."
+        explanation: "Substantive werden eingeteilt in vernunftbegabte (عَاقِلٌ: Menschen, auch Engel, Teufel u. Ä.) und nicht vernunftbegabte (غَيْرُ عَاقِلٍ: Sachen, Tiere, abstrakte Begriffe). Im Singular gibt es keinen Unterschied – im Plural aber schon.",
+        quelle: "Lektion 16, Punkt 1, S. 58"
       },
       {
         term: "Plural von Vernunftbegabtem = Plural",
-        explanation: "Auf den Plural von Menschen weist man mit Plural-Wörtern hin (هَؤُلَاءِ, أُولَئِكَ, هُمْ): هَذَا طَالِبٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ."
+        explanation: "Auf den Plural von Menschen weist man mit Plural-Wörtern hin (هَؤُلَاءِ, أُولَئِكَ, هُمْ): هَذَا طَالِبٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ.",
+        quelle: "Lektion 16, Punkt 1, S. 58"
       },
       {
         term: "Plural von Nicht-Vernunftbegabtem = weiblicher Singular",
-        explanation: "Der Plural von Sachen und Tieren wird wie ein weiblicher Singular behandelt (هَذِهِ, تِلْكَ, هِيَ, Adjektiv mit ـة): هَذَا كِتَابٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ. Ebenso: هَذِهِ بُيُوتٌ، تِلْكَ سَيَّارَاتٌ."
+        explanation: "Der Plural von Sachen und Tieren wird wie ein weiblicher Singular behandelt (هَذِهِ, تِلْكَ, هِيَ, Adjektiv mit ـة): هَذَا كِتَابٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ. Ebenso: هَذِهِ بُيُوتٌ، تِلْكَ سَيَّارَاتٌ.",
+        quelle: "Lektion 16, Punkt 1, S. 58"
       },
       {
         term: "خَرَجُوا und خَرَجَتْ",
-        explanation: "Auch das Verb richtet sich danach: الطُّلَّابُ خَرَجُوا. (Die Studenten gingen hinaus – Plural.) Aber: الْكِلَابُ خَرَجَتْ. (Die Hunde gingen hinaus – weiblicher Singular.)"
+        explanation: "Auch das Verb richtet sich danach: الطُّلَّابُ خَرَجُوا. (Die Studenten gingen hinaus – Plural.) Aber: الْكِلَابُ خَرَجَتْ. (Die Hunde gingen hinaus – weiblicher Singular.)",
+        quelle: "Lektion 16, Punkt 1 (Merke), S. 58"
       },
       {
         term: "Gebrochener Plural: مَفَاعِلُ",
-        explanation: "Ein weiteres Muster des gebrochenen Plurals ist مَفَاعِلُ (1a2â3i4-u): مَسْجِدٌ ← مَسَاجِدُ, دَفْتَرٌ ← دَفَاتِرُ, مَكْتَبٌ ← مَكَاتِبُ, فُنْدُقٌ ← فَنَادِقُ. Diese Form hat kein Tanwîn."
+        explanation: "Ein weiteres Muster des gebrochenen Plurals ist مَفَاعِلُ (1a2â3i4-u): مَسْجِدٌ ← مَسَاجِدُ, دَفْتَرٌ ← دَفَاتِرُ, مَكْتَبٌ ← مَكَاتِبُ, فُنْدُقٌ ← فَنَادِقُ. Diese Form hat kein Tanwîn.",
+        quelle: "Lektion 16, Punkt 2, S. 58"
       }
     ],
     questions: [
