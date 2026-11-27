@@ -82,6 +82,16 @@
 .rs-sub{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
 .rs-wrong ul{margin:0;padding-left:1.1rem;line-height:1.6;color:var(--text);text-align:left}
 .rs-kind{font-size:.75rem;color:var(--text-dim);margin-right:.3rem}
+.rs-wrong li{margin-bottom:.45rem}
+.rs-rules{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.25rem}
+.rs-rule-link{background:var(--gold-soft);border:1px solid var(--line-strong);color:var(--gold-bright);border-radius:999px;padding:.25rem .7rem;font:600 .8rem var(--font-main);cursor:pointer;text-align:left;line-height:1.4;min-height:32px}
+.rs-rule-link:hover{background:rgba(212,176,114,.24)}
+.rs-rule-link .ar-inline{font-size:1.05em}
+.rl-mark{background:var(--gold-soft);border:1px solid var(--line-strong);border-radius:12px;padding:.7rem .8rem;margin-bottom:.5rem}
+.rl-head{display:flex;justify-content:flex-start;margin:0 0 .4rem}
+.rl-foot{display:flex;justify-content:center;margin-top:.6rem}
+.link-btn{background:none;border:0;color:var(--text-dim);font:500 .88rem var(--font-main);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.4rem;min-height:var(--tap)}
+.link-btn:hover{color:var(--cream)}
 </style>
 </head>
 <body class="bb-trainer">
@@ -579,7 +589,7 @@ function buildLessonTabs(){
     window.__endShownFor = null;
     resetSession();
     /* Neue Lektion gewählt → erst ihre Regeln zeigen */
-    introState = (selectedLesson !== "alle" && lessonConcepts(selectedLesson).length) ? { key: selectedLesson, idx: 0 } : null;
+    introState = (selectedLesson !== "alle" && lessonConcepts(selectedLesson).length && !rulesDone(selectedLesson)) ? { key: selectedLesson, idx: 0 } : null;
     updateScopeHint();
     updateStats();
     nextCard();
@@ -629,7 +639,21 @@ function nextCard(){
   else if(currentItem.kind === "umformen") renderUmformen();
 }
 
-/* ---------- Regel-Karten ---------- */
+/* ---------- Regel-Karten ----------
+   Kommen automatisch, solange man die Regeln einer Lektion noch nicht einmal
+   durchgegangen (oder übersprungen) hat. Danach jederzeit über "Regeln" →
+   "Als Karten durchgehen". */
+const RULES_DONE_KEY = "satzanalyse_rules_done_v1";
+function rulesDoneMap(){ try{ return JSON.parse(localStorage.getItem(RULES_DONE_KEY)) || {}; }catch(e){ return {}; } }
+function rulesDone(key){ return !!rulesDoneMap()[key]; }
+function markRulesDone(key){ try{ const m = rulesDoneMap(); m[key] = (m[key] || 0) + 1; localStorage.setItem(RULES_DONE_KEY, JSON.stringify(m)); }catch(e){} }
+function startRuleCards(key){
+  if(!lessonConcepts(key).length) return;
+  introState = { key, idx: 0 };
+  closeRules();
+  nextCard();
+  try{ document.getElementById("round-bar").scrollIntoView({ block: "start", behavior: "smooth" }); }catch(e){}
+}
 function lessonConcepts(key){ return (SATZANALYSE[key] && SATZANALYSE[key].concepts) || []; }
 function renderRuleIntro(){
   const cs = lessonConcepts(introState.key);
@@ -645,36 +669,64 @@ function renderRuleIntro(){
     </div>
     <div class="rule-dots" aria-hidden="true">${dots}</div>
     <div class="rule-actions">
-      ${i > 0 ? `<button class="ghost-btn" id="rule-prev">← Zurück</button>` : `<button class="ghost-btn" id="rule-skip">Überspringen</button>`}
+      ${i > 0 ? `<button class="ghost-btn" id="rule-prev">← Zurück</button>` : ""}
       <button class="next-btn rule-next" id="rule-next">${last ? "Los geht's ➔" : "Weiter ➔"}</button>
-    </div>`;
+    </div>
+    ${last ? "" : `<button class="link-btn" id="rule-skip">Regeln überspringen – direkt üben</button>`}`;
   document.getElementById("rule-next").onclick = () => {
     Sound.flip();
-    if(last){ introState = null; nextCard(); }
+    if(last){ markRulesDone(introState.key); introState = null; nextCard(); }
     else { introState.idx++; renderRuleIntro(); }
   };
   const prev = document.getElementById("rule-prev");
   if(prev) prev.onclick = () => { Sound.click(); introState.idx--; renderRuleIntro(); };
   const skip = document.getElementById("rule-skip");
-  if(skip) skip.onclick = () => { Sound.click(); introState = null; nextCard(); };
+  if(skip) skip.onclick = () => { Sound.click(); markRulesDone(introState.key); introState = null; nextCard(); };
 }
 
 /* ---------- Regeln jederzeit nachschlagen (Knopf "Regeln") ---------- */
-function openRules(){
+/* openRules()            → Regeln der gewählten Lektion (bzw. aller Lektionen)
+   openRules({ only: [...] }) → nur bestimmte Regeln, z. B. die zu den Fehlern einer Runde
+                              (only = [{ key, idx }], hervorgehoben) */
+function ruleItemHtml(c, mark){
+  return `<li class="rl-item${mark ? " rl-mark" : ""}"><div class="rl-term">${arInline(c.term)}</div><div class="rl-expl">${arInline(c.explanation)}</div></li>`;
+}
+function openRules(opts){
+  opts = (opts && opts.only) ? opts : {};
   const overlay = document.getElementById("rules-overlay");
-  const keys = selectedLesson === "alle"
-    ? Object.keys(SATZANALYSE).sort(lessonKeySort).filter(k => lessonConcepts(k).length)
-    : [selectedLesson];
-  const body = keys.map(k => {
-    const list = lessonConcepts(k).map(c => `<li class="rl-item"><div class="rl-term">${arInline(c.term)}</div><div class="rl-expl">${arInline(c.explanation)}</div></li>`).join("");
-    return keys.length > 1
-      ? `<section class="ll-group"><h3 class="ll-group-title">${escHtml(lessonLabel(k))}</h3><ul class="rl-list">${list}</ul></section>`
-      : `<ul class="rl-list">${list}</ul>`;
-  }).join("") || '<p class="big-empty">Für diese Lektion sind noch keine Regeln eingetragen.</p>';
-  document.getElementById("rules-title").textContent = selectedLesson === "alle" ? "Alle Regeln" : `Regeln · ${lessonLabel(selectedLesson)}`;
+  let body, title;
+  if(opts.only){
+    const byLesson = {};
+    opts.only.forEach(r => { (byLesson[r.key] = byLesson[r.key] || new Set()).add(r.idx); });
+    const keys = Object.keys(byLesson).sort(lessonKeySort);
+    body = keys.map(k => {
+      const list = [...byLesson[k]].sort((a, b) => a - b).map(i => ruleItemHtml(lessonConcepts(k)[i], true)).join("");
+      return `<section class="ll-group">${keys.length > 1 || selectedLesson === "alle" ? `<h3 class="ll-group-title">${escHtml(lessonLabel(k))}</h3>` : ""}<ul class="rl-list">${list}</ul></section>`;
+    }).join("");
+    title = opts.only.length === 1 ? "Regel zu dieser Aufgabe" : "Regeln zu deinen Fehlern";
+    body += `<div class="rl-foot"><button class="ghost-btn" id="rl-all">Alle Regeln ansehen</button></div>`;
+  } else {
+    const keys = selectedLesson === "alle"
+      ? Object.keys(SATZANALYSE).sort(lessonKeySort).filter(k => lessonConcepts(k).length)
+      : [selectedLesson];
+    body = keys.map(k => {
+      const list = lessonConcepts(k).map(c => ruleItemHtml(c, false)).join("");
+      return keys.length > 1
+        ? `<section class="ll-group"><h3 class="ll-group-title">${escHtml(lessonLabel(k))}</h3><ul class="rl-list">${list}</ul></section>`
+        : `<ul class="rl-list">${list}</ul>`;
+    }).join("") || '<p class="big-empty">Für diese Lektion sind noch keine Regeln eingetragen.</p>';
+    title = selectedLesson === "alle" ? "Alle Regeln" : `Regeln · ${lessonLabel(selectedLesson)}`;
+    if(selectedLesson !== "alle" && lessonConcepts(selectedLesson).length)
+      body = `<div class="rl-head"><button class="ghost-btn" id="rl-cards">Als Karten durchgehen</button></div>` + body;
+  }
+  document.getElementById("rules-title").textContent = title;
   const bodyEl = document.getElementById("rules-body");
   bodyEl.innerHTML = body;
   bodyEl.scrollTop = 0;
+  const allBtn = document.getElementById("rl-all");
+  if(allBtn) allBtn.onclick = () => openRules();
+  const cardsBtn = document.getElementById("rl-cards");
+  if(cardsBtn) cardsBtn.onclick = () => startRuleCards(selectedLesson);
   overlay.classList.add("show");
   overlay.setAttribute("aria-hidden", "false");
   overlay.querySelector("[data-sheet-close]").focus({ preventScroll: true });
@@ -686,18 +738,71 @@ function closeRules(){
   overlay.setAttribute("aria-hidden", "true");
   document.getElementById("rules-btn").focus({ preventScroll: true });
 }
-document.getElementById("rules-btn").addEventListener("click", openRules);
+document.getElementById("rules-btn").addEventListener("click", () => openRules());
 document.getElementById("rules-overlay").addEventListener("click", e => {
   if(e.target.id === "rules-overlay" || e.target.closest("[data-sheet-close]")) closeRules();
 });
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeRules(); });
+
+/* ---------- Welche Regel gehört zu einer Aufgabe? ----------
+   Es gibt keine feste Zuordnung – die Regel wird über die arabischen Wörter
+   gefunden: Wörter, die in der Aufgabe UND in der Regel vorkommen, zählen
+   (seltene Wörter mehr als häufige). Endungen in Regeln wie ـهُمْ oder ـَاتٌ
+   passen auch auf Wörter, die so enden (بَيْتُهُمْ, طَالِبَاتٌ). */
+function arTokens(text){
+  const out = [];
+  String(text || "").replace(/<[^>]+>/g, " ").split(/[\s,.;:()\[\]،؟!?'"„“\/←→=+–-]+/).forEach(part => {
+    if(!/[\u0600-\u06FF]/.test(part)) return;
+    const suffix = /^ـ/.test(part);
+    const k = normAr(part);
+    if(!k || (k.length < 2 && !suffix)) return;
+    out.push({ k, suffix });
+  });
+  return out;
+}
+const RULE_INDEX = {};
+function ruleIndex(key){
+  if(RULE_INDEX[key]) return RULE_INDEX[key];
+  const cs = lessonConcepts(key).map(c => {
+    const toks = arTokens(c.term + " " + c.explanation);
+    return { words: new Set(toks.filter(t => !t.suffix).map(t => t.k)), suffixes: [...new Set(toks.filter(t => t.suffix).map(t => t.k))] };
+  });
+  const df = {};
+  cs.forEach(c => { c.words.forEach(k => df[k] = (df[k] || 0) + 1); c.suffixes.forEach(k => df["-" + k] = (df["-" + k] || 0) + 1); });
+  return (RULE_INDEX[key] = { cs, df });
+}
+function itemArabic(item){
+  if(item.kind === "mc") return item.question + " " + item.correct;
+  if(item.kind === "tf") return item.statement;
+  if(item.p) return item.p.satz.map(t => typeof t === "string" ? t : t[0] + " " + t[1]).join(" ");
+  return item.words.map(w => w.text).join(" ");
+}
+function rulesForItem(item){
+  const { cs, df } = ruleIndex(item.lesson);
+  if(!cs.length) return [];
+  const toks = [...new Set(arTokens(itemArabic(item)).map(t => t.k))];
+  const scores = cs.map((c, idx) => {
+    let sc = 0;
+    toks.forEach(k => {
+      if(c.words.has(k)) sc += 1 / df[k];
+      else {
+        const suf = c.suffixes.find(s => k.length > s.length + 1 && k.endsWith(s));
+        if(suf) sc += 0.6 / df["-" + suf];
+      }
+    });
+    return { idx, sc };
+  }).filter(x => x.sc >= 0.5).sort((a, b) => b.sc - a.sc);
+  if(!scores.length) return [];
+  /* die beste Regel, und eine zweite nur, wenn sie fast genauso gut passt */
+  return scores.filter((x, i) => i === 0 || (i === 1 && x.sc >= scores[0].sc * 0.8)).map(x => ({ key: item.lesson, idx: x.idx }));
+}
 
 /* ---------- Rundenende ---------- */
 function itemLabel(item){
   if(item.kind === "mc") return item.question;
   if(item.kind === "tf") return item.statement;
   if(item.p) return escHtml(item.p.dePl);
-  return escHtml(item.translation || item.words.map(w => w.text).join(" "));
+  return item.translation || escHtml(item.words.map(w => w.text).join(" "));
 }
 function renderRoundSummary(){
   const log = round.log;
@@ -709,20 +814,27 @@ function renderRoundSummary(){
     : ok / log.length >= 0.7 ? "Gut gemacht! Die falschen Aufgaben kommen in der nächsten Runde nochmal."
     : "Schau dir ruhig nochmal die Regeln an – die falschen Aufgaben kommen gleich wieder.";
   const hasRules = selectedLesson !== "alle" ? lessonConcepts(selectedLesson).length > 0 : true;
+  const wrongRules = wrong.map(x => rulesForItem(x.item));
+  const allWrongRules = [];
+  wrongRules.flat().forEach(r => { if(!allWrongRules.some(o => o.key === r.key && o.idx === r.idx)) allWrongRules.push(r); });
+  const ruleLinks = rs => rs.map(r => `<button type="button" class="rs-rule-link" data-k="${escHtml(r.key)}" data-i="${r.idx}">Regel: ${arInline(lessonConcepts(r.key)[r.idx].term.replace(/^Regel:\s*/, ""))}</button>`).join("");
   cardEl.innerHTML = `
     <div class="prompt-hint">Runde geschafft</div>
     <div class="rs-score"><b>${ok}</b> von ${log.length} richtig</div>
     <div class="rs-msg">${msg}</div>
     <ul class="rs-kinds">${Object.entries(byKind).map(([k, b]) =>
       `<li><span>${KIND_LABELS[k] || k}</span><span class="rs-val ${b.ok === b.n ? "ok" : "bad"}">${b.ok}/${b.n}</span></li>`).join("")}</ul>
-    ${wrong.length ? `<div class="rs-wrong"><div class="rs-sub">Nochmal üben</div><ul>${wrong.map(x => `<li><span class="rs-kind">${KIND_LABELS[x.kind] || ""}</span> ${arInlineHtml(itemLabel(x.item))}</li>`).join("")}</ul></div>` : ""}
+    ${wrong.length ? `<div class="rs-wrong"><div class="rs-sub">Nochmal üben</div><ul>${wrong.map((x, n) => `<li><span class="rs-kind">${KIND_LABELS[x.kind] || ""}</span> ${arInlineHtml(itemLabel(x.item))}${wrongRules[n].length ? `<div class="rs-rules">${ruleLinks(wrongRules[n])}</div>` : ""}</li>`).join("")}</ul></div>` : ""}
     <div class="rs-actions">
-      ${hasRules ? `<button class="ghost-btn" id="rs-rules">Regeln ansehen</button>` : ""}
+      ${allWrongRules.length ? `<button class="ghost-btn" id="rs-rules">Regeln zu deinen Fehlern</button>` : (hasRules ? `<button class="ghost-btn" id="rs-rules">Regeln ansehen</button>` : "")}
       <button class="next-btn" id="rs-next">Nächste Runde ➔</button>
     </div>`;
   document.getElementById("rs-next").onclick = () => { Sound.click(); round = { log: [], shown: 0 }; nextCard(); };
   const rb = document.getElementById("rs-rules");
-  if(rb) rb.onclick = openRules;
+  if(rb) rb.onclick = () => openRules(allWrongRules.length ? { only: allWrongRules } : undefined);
+  cardEl.querySelectorAll(".rs-rule-link").forEach(b => {
+    b.onclick = () => openRules({ only: [{ key: b.dataset.k, idx: Number(b.dataset.i) }] });
+  });
   try{ if(ok === log.length) Sound.mastered(); }catch(e){}
 }
 /* wie arInline, aber für Text, der schon HTML ist (z. B. Quizfragen mit <span class='ar'>) */
@@ -769,7 +881,7 @@ function renderFehler(){
   cardEl.innerHTML = `
     <div class="prompt-hint">Fehler finden</div>
     <div class="task-instr">In diesem Satz ist <b>ein Wort falsch</b>. Tippe es an.</div>
-    ${t.meaning ? `<div class="satzbau-translation">${escHtml(t.meaning)}</div>` : ""}
+    ${t.meaning ? `<div class="satzbau-translation">${t.meaning}</div>` : ""}
     <div class="sentence-plaque"><div class="word-row" id="word-row"></div></div>
     <div class="feedback" id="feedback"></div>
     <div class="mc-grid" id="fix-grid" hidden></div>
@@ -857,7 +969,7 @@ function renderBauen(){
   cardEl.innerHTML = `
     <div class="prompt-hint">Satz bauen</div>
     <div class="task-instr">Tippe die Wörter in der richtigen Reihenfolge an – das erste Wort steht rechts.</div>
-    ${currentItem.translation ? `<div class="satzbau-translation">${escHtml(currentItem.translation)}</div>` : ""}
+    ${currentItem.translation ? `<div class="satzbau-translation">${currentItem.translation}</div>` : ""}
     <div class="sentence-plaque build-answer"><div class="word-row" id="build-answer"></div></div>
     <div class="word-row build-pool" id="build-pool"></div>
     <div class="feedback" id="feedback"></div>
