@@ -493,9 +493,11 @@ document.addEventListener("click", e => {
 
 /* Auswahl der nächsten Aufgabe:
    - Falsch beantwortete Aufgaben kommen nach ca. 4 Aufgaben nochmal.
-   - Sonst wird zuerst die Übungsart gewählt (nicht zweimal dieselbe hintereinander,
-     Arten mit offenen Aufgaben zuerst), dann eine noch offene Aufgabe dieser Art.
-   - Ist alles gekonnt, kommt die am längsten nicht gesehene Aufgabe. */
+   - Sonst kommen NUR noch offene (nicht gekonnte) Aufgaben. Die Übungsart wechselt
+     dabei (nicht zweimal dieselbe hintereinander, solange eine andere Art noch
+     offene Aufgaben hat).
+   - Schon richtig beantwortete Aufgaben kommen nur selten als Wiederholung
+     (ab 8 gekonnten ca. jede 10. Aufgabe) – oder wenn alles gekonnt ist. */
 function pickNext(deck){
   const sig = selectedLesson + "|" + deck.length;
   if(sig !== pickSig){ pickSig = sig; retryList = []; recentKeys = []; lastKind = null; }
@@ -503,31 +505,36 @@ function pickNext(deck){
   retryList = retryList.filter(r => byKey.has(r.key));
   retryList.forEach(r => r.after--);
   const lastBase = lastItemKey ? lastItemKey.replace(/^[a-z]+:/, "") : null;
-  const remember = item => { recentKeys.push(item.key); if(recentKeys.length > 60) recentKeys.shift(); lastKind = kindGroup(item); return item; };
+  const remember = item => { recentKeys.push(item.key); if(recentKeys.length > 80) recentKeys.shift(); lastKind = kindGroup(item); return item; };
+  const fresh = i => i.key !== lastItemKey && baseKey(i) !== lastBase;
 
   const due = retryList.findIndex(r => r.after <= 0 && r.key !== lastItemKey);
   if(due >= 0) return remember(byKey.get(retryList.splice(due, 1)[0].key));
 
+  const open = deck.filter(i => !isMastered(i));
+  const known = deck.filter(isMastered);
+  const review = () => {
+    let pool = known.filter(fresh);
+    if(!pool.length) pool = known.length ? known : deck;
+    pool = [...pool].sort((x, y) => recentKeys.lastIndexOf(x.key) - recentKeys.lastIndexOf(y.key) || Math.random() - 0.5);
+    return remember(pickRandom(pool.slice(0, 3)));
+  };
+  if(!open.length || (known.length >= 8 && Math.random() < 0.1)) return review();
+
+  /* Übungsart wählen – nur Arten mit offenen Aufgaben */
   const groups = {};
-  deck.forEach(i => { const g = kindGroup(i); (groups[g] = groups[g] || []).push(i); });
+  open.forEach(i => { const g = kindGroup(i); (groups[g] = groups[g] || []).push(i); });
   let kinds = Object.keys(groups);
   if(kinds.length > 1 && lastKind) kinds = kinds.filter(k => k !== lastKind);
-  const open = kinds.filter(k => groups[k].some(i => !isMastered(i)));
-  if(open.length) kinds = open;
   let r = Math.random() * kinds.reduce((n, k) => n + (KIND_WEIGHTS[k] || 1), 0);
   let kind = kinds[kinds.length - 1];
   for(const k of kinds){ r -= (KIND_WEIGHTS[k] || 1); if(r < 0){ kind = k; break; } }
 
   const pool = groups[kind];
   const recent = new Set(recentKeys.slice(-Math.min(20, Math.floor(deck.length / 2))));
-  const fresh = i => i.key !== lastItemKey && baseKey(i) !== lastBase;
-  let cand = pool.filter(i => !isMastered(i) && fresh(i) && !recent.has(i.key));
-  if(!cand.length) cand = pool.filter(i => !isMastered(i) && fresh(i));
-  if(!cand.length){
-    cand = pool.filter(fresh);
-    if(!cand.length) cand = pool;
-    cand = [...cand].sort((x, y) => recentKeys.lastIndexOf(x.key) - recentKeys.lastIndexOf(y.key) || Math.random() - 0.5).slice(0, 4);
-  }
+  let cand = pool.filter(i => fresh(i) && !recent.has(i.key));
+  if(!cand.length) cand = pool.filter(fresh);
+  if(!cand.length) cand = pool;
   return remember(pickRandom(cand));
 }
 

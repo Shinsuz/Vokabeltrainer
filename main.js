@@ -59,10 +59,6 @@ const SATZANALYSE = {
       {
         term: "Fragepartikel أَ",
         explanation: "Wird أَ vor einen Aussagesatz gesetzt, wird daraus eine Ja/Nein-Frage: هَذَا بَيْتٌ. (Dies ist ein Haus.) → أَهَذَا بَيْتٌ؟ (Ist dies ein Haus?)"
-      },
-      {
-        term: "Keine Kopula",
-        explanation: "Das Arabische hat kein Wort, das dem deutschen 'ist' entspricht. هَذَا كِتَابٌ heißt wörtlich 'Dies Buch' und bedeutet 'Dies ist ein Buch'."
       }
     ],
     questions: [
@@ -76,12 +72,6 @@ const SATZANALYSE = {
         type: "tf",
         statement: "<span class='ar'>أَهَذَا بَيْتٌ؟</span> bedeutet 'Ist dies ein Haus?'",
         correct: true
-      },
-      {
-        type: "tf",
-        statement: "Das Arabische hat ein eigenes Wort für 'ist' (eine Kopula).",
-        correct: false,
-        explanation: "Das Arabische hat keine Kopula – 'ist' wird nicht ausgesprochen."
       }
     ],
     sentences: [
