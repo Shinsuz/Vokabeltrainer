@@ -17,12 +17,71 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="theme.css?v=19">
 <script src="main.js"></script>
+<script src="vocab.js"></script>
+<script src="plural-saetze.js"></script>
 <style>
 .role-help{margin:10px 0 0;font-size:.92rem;opacity:.95}
 .role-help summary{cursor:pointer;color:var(--accent,#e5ba73);font-weight:600}
 .role-help ul{margin:8px 0 0;padding-left:18px;line-height:1.5}
 .role-help li{margin:4px 0}
 .satzbau-translation small{opacity:.75;font-size:.8em}
+.task-instr{font-size:.95rem;color:var(--text);text-align:center;max-width:520px;line-height:1.5}
+.ar-inline{font-family:var(--font-arabic);font-size:1.15em;color:var(--gold-bright);line-height:1.6}
+.ar-inline.big{font-size:1.3em}
+/* Runde */
+.round-bar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin:0 0 .6rem;font-size:.82rem;color:var(--text-dim)}
+.round-bar:empty{display:none}
+.rb-label{font-weight:700;letter-spacing:.04em}
+.rb-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.rb-dot{width:10px;height:10px;border-radius:50%;background:var(--line);border:1px solid var(--line-strong)}
+.rb-dot.cur{background:var(--gold-soft);border-color:var(--gold-bright);box-shadow:0 0 0 2px var(--gold-soft)}
+.rb-dot.ok{background:var(--ok);border-color:var(--ok)}
+.rb-dot.bad{background:var(--wrong);border-color:var(--wrong)}
+/* Regel-Karten */
+.rule-card{width:100%;max-width:560px;text-align:left;background:var(--gold-soft);border:1px solid var(--line-strong);border-radius:var(--radius);padding:1rem 1.1rem}
+.rule-term{font-size:1.2rem;font-weight:700;color:var(--cream);margin-bottom:.5rem;line-height:1.4}
+.rule-expl{font-size:1rem;line-height:1.75;color:var(--text)}
+.rule-dots{display:flex;gap:6px;justify-content:center}
+.rule-dot{width:8px;height:8px;border-radius:50%;background:var(--line-strong);opacity:.5}
+.rule-dot.on{background:var(--gold-bright);opacity:1}
+.rule-actions,.rs-actions{display:flex;gap:.6rem;width:100%;max-width:560px;justify-content:center;flex-wrap:wrap}
+.rule-actions .next-btn,.rs-actions .next-btn{flex:1;min-width:180px;margin:0}
+.rl-list{list-style:none;margin:0;padding:0}
+.rl-item{padding:.7rem .2rem;border-bottom:1px solid var(--line)}
+.rl-item:last-child{border-bottom:0}
+.rl-term{font-weight:700;color:var(--cream);margin-bottom:.25rem}
+.rl-expl{font-size:.93rem;line-height:1.65;color:var(--text)}
+/* Fehler finden */
+.word-btn.missed{border-style:dashed;opacity:.7}
+.word-btn .w-was{color:var(--text-dim)!important;text-transform:none;letter-spacing:0}
+/* Satz bauen */
+.build-answer .word-row{min-height:3.2rem}
+.build-placeholder{color:var(--text-dim);font-size:.9rem;font-style:italic;align-self:center;direction:ltr}
+.build-pool{padding:.2rem 0}
+.build-pool[hidden]{display:none}
+/* Umformen */
+.um-source{width:100%;max-width:560px;text-align:center;border:1px dashed var(--line-strong);border-radius:var(--radius);padding:.6rem .8rem}
+.um-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.um-sentence{font-family:var(--font-arabic);font-size:1.35rem;color:var(--cream);line-height:1.7}
+.um-de{font-size:.88rem;color:var(--text-dim)}
+.word-static.um-cur{color:var(--gold-bright);border-bottom:2px solid var(--gold-bright);padding-bottom:.4rem}
+.word-static.um-todo{opacity:.45}
+.word-static.um-fixed{color:var(--cream)}
+.word-static.um-filled.ok{color:var(--ok)}
+.word-static.um-filled.bad{color:var(--wrong)}
+/* Rundenende */
+.rs-score{font-size:1.6rem;color:var(--cream);font-family:var(--font-heading)}
+.rs-score b{font-size:2.4rem;color:var(--gold-bright)}
+.rs-msg{color:var(--text);text-align:center;max-width:480px;line-height:1.5}
+.rs-kinds{list-style:none;margin:0;padding:0;width:100%;max-width:420px}
+.rs-kinds li{display:flex;justify-content:space-between;padding:.45rem .2rem;border-bottom:1px solid var(--line)}
+.rs-val{font-weight:700}
+.rs-val.ok{color:var(--ok)}
+.rs-val.bad{color:var(--wrong)}
+.rs-wrong{width:100%;max-width:520px}
+.rs-sub{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.rs-wrong ul{margin:0;padding-left:1.1rem;line-height:1.6;color:var(--text);text-align:left}
+.rs-kind{font-size:.75rem;color:var(--text-dim);margin-right:.3rem}
 </style>
 </head>
 <body class="bb-trainer">
@@ -43,19 +102,12 @@
       <span class="ar-sub">تَحْلِيلُ الْجُمْلَةِ</span>
       <button id="sound-toggle" class="icon-btn" title="Sound an/aus" aria-label="Sound an/aus">🔊</button>
     </div>
-    <p class="subtitle">Wörtern ihre Rolle im Satz zuweisen</p>
+    <p class="subtitle">Regeln lernen und in gemischten Runden üben</p>
   </header>
 
   <main>
-    <section class="panel" id="settings-panel" aria-label="Einstellungen" data-tip="Hier stellst du ein, <b>was</b> du übst: Sätze analysieren, Begriffe, Fragen oder alles gemischt – und welche Lektion.">
-      <div class="ctl-label">Übungsart</div>
-      <div class="pill-group seg" id="mode-tabs" aria-label="Übungsart">
-        <button class="pill-btn" data-mode="satzbau"><span class="lbl-long">Sätze analysieren</span><span class="lbl-short">Sätze</span></button>
-        <button class="pill-btn" data-mode="concept">Begriffe</button>
-        <button class="pill-btn" data-mode="fragen">Fragen</button>
-        <button class="pill-btn" data-mode="mix"><span class="lbl-long">Alles gemischt</span><span class="lbl-short">Mix</span></button>
-      </div>
-      <div class="tool-row" style="margin-top:0.7rem">
+    <section class="panel" id="settings-panel" aria-label="Einstellungen" data-tip="Wähl eine Lektion: Zuerst kommen kurz ihre <b>Regeln</b>, dann übst du in <b>Runden à 10 Aufgaben</b> – Analysieren, Fehler finden, Satz bauen, Umformen und Regel-Quiz wechseln sich ab.">
+      <div class="tool-row">
         <div data-picker-for="lesson-tabs"></div>
       </div>
       <div class="pill-group" id="lesson-tabs" data-picker data-picker-label="Lektion" data-picker-title="Lektion wählen"></div>
@@ -68,13 +120,17 @@
 
     <div class="focus-line" id="focus-line" aria-live="polite">
       <span class="focus-text"><span class="focus-label">Du übst gerade:</span> <span id="focus-value">…</span></span>
-      <button type="button" class="focus-change" id="focus-change">Ändern</button>
+      <span class="focus-actions">
+        <button type="button" class="focus-list" id="rules-btn" aria-haspopup="dialog" aria-controls="rules-overlay" title="Regeln dieser Lektion ansehen">Regeln</button>
+        <button type="button" class="focus-change" id="focus-change">Ändern</button>
+      </span>
     </div>
     <div class="progress-row">
       <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
       <div class="progress-label" id="progress-label">0 % gekonnt</div>
     </div>
 
+    <div class="round-bar" id="round-bar" aria-live="polite"></div>
     <div class="card-outer">
       <div class="card" id="card"></div>
       <div id="end-overlay" class="end-overlay" aria-hidden="true">
@@ -96,40 +152,136 @@
     </div>
   </main>
 
+  <div class="sheet-overlay" id="rules-overlay" aria-hidden="true">
+    <div class="sheet lesson-list-sheet" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <div class="sheet-header">
+        <h2 id="rules-title">Regeln</h2>
+        <button type="button" class="icon-btn" data-sheet-close aria-label="Schließen">✕</button>
+      </div>
+      <div class="sheet-body" id="rules-body"></div>
+    </div>
+  </div>
+
   <footer>
     <div class="made-by">made by <a href="https://boycott-buddy.com/" target="_blank" rel="noopener">boycott-buddy.com</a></div>
   </footer>
 
 <script>
-/* Die Inhalte (SATZANALYSE, SATZANALYSE_LABELS) kommen aus main.js —
-   siehe <script src="main.js"> im <head>. */
+/* ==========================================================================
+   GRAMMATIK-TRAINER — gemischte Runden
+   Inhalte: SATZANALYSE (main.js), PLURAL_SAETZE (plural-saetze.js),
+   LESSONS (vocab.js, nur um Plural-Sätze einer Lektion zuzuordnen).
+
+   Eine Runde = ROUND_SIZE Aufgaben, die Übungsart wechselt automatisch:
+     satzbau  – Analysieren: Wörtern ihre Rolle zuweisen (wie bisher)
+     fehler   – Fehler finden: ein Wort ist falsch → antippen und verbessern
+     bauen    – Satz bauen: Wörter in die richtige Reihenfolge bringen
+     umformen – Einzahl → Mehrzahl (aus den Plural-Sätzen)
+     mc / tf  – Regel-Quiz (questions aus main.js)
+   Beim Wählen einer Lektion kommen zuerst ihre Regeln (concepts) als Karten.
+   ========================================================================== */
 const STORAGE_KEY = "satzanalyse_progress_v1";
 const SOUND_KEY = "satzanalyse_sound_muted";
 /* Ein Punkt gilt als "gekonnt", sobald die letzte Antwort richtig war; ein Fehler zieht ihn wieder ab. */
 const MASTER_THRESHOLD = 1;
+const ROUND_SIZE = 10;
 
-const ARABIC_REGEX = /[\u0600-\u06FF]/;
+const ARABIC_REGEX = /[؀-ۿ]/;
 function isArabicText(t){ return ARABIC_REGEX.test(t || ""); }
+function escHtml(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
+/* Arabische Stellen in deutschem Text in arabischer Schrift setzen */
+function arInline(text){
+  return escHtml(text).replace(/[؀-ۿ]+(?:[\s.،؟!]+[؀-ۿ]+)*/g, m => `<bdi class="ar-inline" dir="rtl">${m}</bdi>`);
+}
+function pickRandom(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function uniq(arr){ return [...new Set(arr.filter(Boolean))]; }
+function isPunct(t){ return /^[.،؟!?,:;]+$/.test(String(t).trim()); }
+function lessonLabel(key){
+  if(key === "alle") return "Alle Lektionen";
+  return (typeof SATZANALYSE_LABELS !== "undefined" && SATZANALYSE_LABELS[key]) || `Lektion ${key}`;
+}
 
-/* ---------- Lektionen ---------- */
-let selectedLesson = "alle";
-function lessonList(){
-  if(selectedLesson === "alle") return Object.values(SATZANALYSE);
-  return [SATZANALYSE[selectedLesson]].filter(Boolean);
+const KIND_LABELS = { satzbau: "Analysieren", fehler: "Fehler finden", bauen: "Satz bauen", umformen: "Umformen", quiz: "Regel-Quiz" };
+/* wie oft eine Übungsart im Verhältnis drankommt */
+const KIND_WEIGHTS = { satzbau: 3, fehler: 2, bauen: 2, umformen: 2, quiz: 2 };
+function kindGroup(item){ return (item.kind === "mc" || item.kind === "tf") ? "quiz" : item.kind; }
+function baseKey(item){ return item.key.replace(/^[a-z]+:/, ""); }
+
+/* ---------- Plural-Sätze einer Lektion zuordnen ----------
+   Ein Satz gehört zu der spätesten Lektion, deren Wörter er benutzt (mindestens 12,
+   weil der Plural dort beginnt). Mit "lektion: 16" im Satz lässt sich das festlegen. */
+function normAr(t){
+  return stripArabicDiacritics(String(t || "")).replace(/[أإآٱ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+    .replace(/[^ء-ي]/g, "").replace(/^ال/, "");
 }
-/* Alle Übungspunkte der übergebenen Lektionen, passend zum gewählten Modus */
-function buildItems(lessons){
-  const items = [];
-  lessons.forEach(l => {
-    (l.concepts || []).forEach(c => items.push({ kind: "concept", key: "c:" + c.term, term: c.term, explanation: c.explanation }));
-    (l.questions || []).forEach(q => items.push({ kind: q.type, key: (q.type === "mc" ? "q:" + q.question : "t:" + q.statement), ...q }));
-    (l.sentences || []).forEach(s => items.push({ kind: "satzbau", key: "s:" + s.words.map(w => w.text).join("|"), words: s.words, translation: s.translation }));
+let FORM_LESSON = null;
+function formLessonMap(){
+  if(FORM_LESSON) return FORM_LESSON;
+  FORM_LESSON = new Map();
+  if(typeof LESSONS === "undefined") return FORM_LESSON;
+  const put = (text, l) => String(text || "").split(/[\/\s]+/).forEach(part => {
+    const k = normAr(part);
+    if(k.length < 2) return;
+    if(!FORM_LESSON.has(k) || FORM_LESSON.get(k) > l) FORM_LESSON.set(k, l);
   });
-  if(mode === "mix") return items;
-  if(mode === "fragen") return items.filter(i => i.kind === "mc" || i.kind === "tf");
-  return items.filter(i => i.kind === mode);
+  Object.entries(LESSONS).forEach(([key, words]) => {
+    const l = parseInt(key, 10);
+    if(!l) return;
+    words.forEach(w => {
+      put(w.arabic, l);
+      if(w.alt) put(w.alt.arabic, l);
+      if(w.plural) put(w.plural, Math.max(l, 12));
+    });
+  });
+  return FORM_LESSON;
 }
-function currentDeck(){ return buildItems(lessonList()); }
+function pluralSentenceLesson(p){
+  if(p.lektion) return String(p.lektion);
+  const m = formLessonMap();
+  let max = 12;
+  p.satz.forEach(t => {
+    (typeof t === "string" ? [t] : [t[0], t[1]]).forEach(f => String(f).split(/\s+/).forEach(part => {
+      const l = m.get(normAr(part));
+      if(l && l > max) max = l;
+    }));
+  });
+  return String(max);
+}
+function pluralSlots(p){ return p.satz.map((t, i) => (Array.isArray(t) && t[0] !== t[1]) ? i : -1).filter(i => i >= 0); }
+function pluralText(p, plural){
+  return p.satz.map(t => typeof t === "string" ? t : (plural ? t[1] : t[0])).join(" ").replace(/\s+([.،؟!?])/g, "$1");
+}
+
+/* ---------- Aufgaben je Lektion ---------- */
+let selectedLesson = "alle";
+const ITEM_CACHE = {};
+function itemsForLesson(key){
+  if(ITEM_CACHE[key]) return ITEM_CACHE[key];
+  const l = SATZANALYSE[key] || {};
+  const items = [];
+  (l.questions || []).forEach(q => items.push({ kind: q.type, key: (q.type === "mc" ? "q:" + q.question : "t:" + q.statement), lesson: key, ...q }));
+  (l.sentences || []).forEach(s => {
+    const sk = s.words.map(w => w.text).join("|");
+    items.push({ kind: "satzbau", key: "s:" + sk, lesson: key, words: s.words, translation: s.translation });
+    const n = s.words.length;
+    if(n >= 3 && n <= 9 && new Set(s.words.map(w => w.text)).size > 1)
+      items.push({ kind: "bauen", key: "b:" + sk, lesson: key, words: s.words, translation: s.translation });
+    if(s.words.some(w => w.blank && w.blank.options.some(o => o !== w.text)))
+      items.push({ kind: "fehler", src: "blank", key: "f:" + sk, lesson: key, words: s.words, translation: s.translation });
+  });
+  if(typeof PLURAL_SAETZE !== "undefined" && typeof stripArabicDiacritics === "function"){
+    PLURAL_SAETZE.forEach(p => {
+      if(pluralSentenceLesson(p) !== String(key) || !pluralSlots(p).length) return;
+      const pk = p.satz.map(t => typeof t === "string" ? t : t[0]).join("|");
+      items.push({ kind: "umformen", key: "u:" + pk, lesson: key, p });
+      items.push({ kind: "fehler", src: "plural", key: "fp:" + pk, lesson: key, p });
+    });
+  }
+  return (ITEM_CACHE[key] = items);
+}
+function lessonKeysSelected(){ return selectedLesson === "alle" ? Object.keys(SATZANALYSE) : [selectedLesson]; }
+function buildItems(keys){ return keys.flatMap(itemsForLesson); }
+function currentDeck(){ return buildItems(lessonKeysSelected()); }
 
 /* ---------- Sound-Engine ---------- */
 const Sound = (() => {
@@ -205,14 +357,15 @@ const Sound = (() => {
 })();
 
 let progress = loadProgress();
-let mode = "satzbau";
 let currentItem = null;
 let lastItemKey = null;
 let cardEl = document.getElementById("card");
-let pickQueue = [];          // gemischte Reihenfolge der noch nicht gekonnten Punkte
 let pickSig = "";
-let recentKeys = [];         // zuletzt gezeigte Karten (werden nicht sofort wieder gezogen)
-let retryList = [];          // [{key, after}] falsch beantwortete Punkte kommen nach ein paar Karten wieder
+let recentKeys = [];         // zuletzt gezeigte Aufgaben (werden nicht sofort wieder gezogen)
+let retryList = [];          // [{key, after}] falsch beantwortete Aufgaben kommen nach ein paar Aufgaben wieder
+let lastKind = null;
+let round = { log: [], shown: 0 };   // Ergebnisse der laufenden Runde, shown = Nummer der aktuellen Aufgabe
+let introState = null;       // { key, idx } – Regel-Karten vor dem Üben
 
 function loadProgress(){
   try{
@@ -223,8 +376,6 @@ function loadProgress(){
 function saveProgress(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); }catch(e){}
 }
-/* streak: ab 1 = zuletzt richtig (gekonnt). Ältere Speicherstände mit höheren
-   Werten zählen ebenfalls als gekonnt. */
 function getEntry(item){
   if(!progress[item.key]) progress[item.key] = { streak: 0, wrong: 0 };
   return progress[item.key];
@@ -242,7 +393,10 @@ function markResult(item, correct){
   lastItemKey = item.key;
 
   if(correct) retryList = retryList.filter(r => r.key !== item.key);
-  else if(!retryList.some(r => r.key === item.key)) retryList.push({ key: item.key, after: 6 });
+  else if(!retryList.some(r => r.key === item.key)) retryList.push({ key: item.key, after: 4 });
+
+  round.log.push({ kind: kindGroup(item), correct, item });
+  updateRoundBar();
 
   try{
     if(correct && !wasMastered) Sound.mastered();
@@ -256,9 +410,9 @@ function markResult(item, correct){
 function updateLessonCounts(){
   document.querySelectorAll("#lesson-tabs .lesson-pill").forEach(btn => {
     const key = btn.dataset.key;
-    const items = buildItems(key === "alle" ? Object.values(SATZANALYSE) : [SATZANALYSE[key]].filter(Boolean));
+    const items = buildItems(key === "alle" ? Object.keys(SATZANALYSE) : [key]);
     const known = items.filter(isMastered).length;
-    const base = key === "alle" ? "Alle" : ((typeof SATZANALYSE_LABELS !== "undefined" && SATZANALYSE_LABELS[key]) || `Lektion ${key}`);
+    const base = key === "alle" ? "Alle" : lessonLabel(key);
     btn.textContent = items.length ? `${base} · ${known}/${items.length}` : base;
   });
 }
@@ -270,7 +424,7 @@ function updateStats(){
   document.getElementById("stat-total").innerText = deck.length;
   document.getElementById("stat-mastered").innerText = `${known}/${deck.length}`;
   document.getElementById("progress-fill").style.width = pct + "%";
-  const sig = selectedLesson + "|" + mode;
+  const sig = selectedLesson;
   if(deck.length > 0 && known === deck.length){
     document.getElementById("progress-label").innerText = "100 % — Alles gekonnt!";
     if(window.__endShownFor !== sig){
@@ -279,7 +433,7 @@ function updateStats(){
     }
   } else {
     window.__endShownFor = null;
-    document.getElementById("progress-label").innerText = `${known} von ${deck.length} gekonnt · noch ${deck.length - known} offen`;
+    document.getElementById("progress-label").innerText = `${known} von ${deck.length} Aufgaben gekonnt · noch ${deck.length - known} offen`;
     try{ hideEndOverlay(); }catch(e){}
   }
   updateLessonCounts();
@@ -288,7 +442,7 @@ function updateStats(){
 function showEndOverlay(){
   const overlay = document.getElementById("end-overlay");
   const msg = document.getElementById("end-message");
-  const label = selectedLesson === "alle" ? "allen Lektionen" : ((typeof SATZANALYSE_LABELS !== "undefined" && SATZANALYSE_LABELS[selectedLesson]) || `Lektion ${selectedLesson}`);
+  const label = selectedLesson === "alle" ? "allen Lektionen" : lessonLabel(selectedLesson);
   msg.innerText = `Du hast alles in ${label} erfolgreich gelernt.`;
   overlay.classList.add("show"); overlay.setAttribute("aria-hidden","false");
 }
@@ -296,10 +450,15 @@ function hideEndOverlay(){
   const overlay = document.getElementById("end-overlay");
   if(overlay){ overlay.classList.remove("show"); overlay.setAttribute("aria-hidden","true"); }
 }
+function resetSession(){
+  retryList = []; recentKeys = []; lastItemKey = null; lastKind = null; pickSig = "";
+  round = { log: [], shown: 0 };
+  updateRoundBar();
+}
 function replayLesson(){
   currentDeck().forEach(item => { const e = getEntry(item); e.streak = 0; e.wrong = 0; });
   saveProgress();
-  pickQueue = []; retryList = []; recentKeys = []; lastItemKey = null;
+  resetSession();
   window.__endShownFor = null;
   hideEndOverlay();
   updateStats();
@@ -307,7 +466,9 @@ function replayLesson(){
 }
 function backToAll(){
   selectedLesson = "alle";
+  introState = null;
   buildLessonTabs();
+  resetSession();
   window.__endShownFor = null;
   hideEndOverlay();
   updateScopeHint();
@@ -320,49 +481,46 @@ document.addEventListener("click", e => {
   if(e.target && e.target.id === "end-close") hideEndOverlay();
 });
 
-/* Gezielte Auswahl statt Zufall:
-   - Noch nicht gekonnte Punkte kommen in gemischter Reihenfolge, jeder genau einmal pro
-     Runde (keine ständigen Wiederholungen).
-   - Falsch beantwortete Punkte kommen nach ca. 6 Karten nochmal.
-   - Erst ab 8 gekonnten Punkten ist ca. jede 7. Karte eine Wiederholung (der am längsten nicht gesehene)
-     (bei einem Fehler wird dort der Punkt wieder abgezogen). */
+/* Auswahl der nächsten Aufgabe:
+   - Falsch beantwortete Aufgaben kommen nach ca. 4 Aufgaben nochmal.
+   - Sonst wird zuerst die Übungsart gewählt (nicht zweimal dieselbe hintereinander,
+     Arten mit offenen Aufgaben zuerst), dann eine noch offene Aufgabe dieser Art.
+   - Ist alles gekonnt, kommt die am längsten nicht gesehene Aufgabe. */
 function pickNext(deck){
-  const sig = selectedLesson + "|" + mode + "|" + deck.length;
-  if(sig !== pickSig){ pickSig = sig; pickQueue = []; retryList = []; recentKeys = []; }
+  const sig = selectedLesson + "|" + deck.length;
+  if(sig !== pickSig){ pickSig = sig; retryList = []; recentKeys = []; lastKind = null; }
   const byKey = new Map(deck.map(i => [i.key, i]));
   retryList = retryList.filter(r => byKey.has(r.key));
   retryList.forEach(r => r.after--);
-  /* Zuletzt gesehene Karten werden eine Weile gar nicht gezogen
-     (so viele, wie das Deck hergibt, höchstens 12). */
-  const recentLimit = Math.min(12, Math.floor(deck.length / 2));
-  const isRecent = k => recentKeys.slice(-recentLimit).includes(k);
-  const remember = item => { recentKeys.push(item.key); if(recentKeys.length > 40) recentKeys.shift(); return item; };
+  const lastBase = lastItemKey ? lastItemKey.replace(/^[a-z]+:/, "") : null;
+  const remember = item => { recentKeys.push(item.key); if(recentKeys.length > 60) recentKeys.shift(); lastKind = kindGroup(item); return item; };
 
   const due = retryList.findIndex(r => r.after <= 0 && r.key !== lastItemKey);
   if(due >= 0) return remember(byKey.get(retryList.splice(due, 1)[0].key));
 
-  const known = deck.filter(isMastered);
-  const unknown = deck.filter(i => !isMastered(i));
-  /* Wiederholung gekonnter Punkte: erst ab 8 gekonnten, seltener (ca. jede 7. Karte),
-     und immer der am längsten nicht gesehene. */
-  const wantReview = known.length >= 8 && Math.random() < 0.15;
-  if(unknown.length === 0 || wantReview){
-    let pool = (known.length ? known : deck).filter(i => !isRecent(i.key) && i.key !== lastItemKey);
-    if(pool.length === 0) pool = (known.length ? known : deck).filter(i => i.key !== lastItemKey);
-    if(pool.length === 0) pool = known.length ? known : deck;
-    pool.sort((x, y) => {
-      const ix = recentKeys.lastIndexOf(x.key), iy = recentKeys.lastIndexOf(y.key);
-      return ix - iy || Math.random() - 0.5;
-    });
-    return remember(pool[Math.min(pool.length - 1, Math.floor(Math.random() * Math.min(4, pool.length)))]);
+  const groups = {};
+  deck.forEach(i => { const g = kindGroup(i); (groups[g] = groups[g] || []).push(i); });
+  let kinds = Object.keys(groups);
+  if(kinds.length > 1 && lastKind) kinds = kinds.filter(k => k !== lastKind);
+  const open = kinds.filter(k => groups[k].some(i => !isMastered(i)));
+  if(open.length) kinds = open;
+  let r = Math.random() * kinds.reduce((n, k) => n + (KIND_WEIGHTS[k] || 1), 0);
+  let kind = kinds[kinds.length - 1];
+  for(const k of kinds){ r -= (KIND_WEIGHTS[k] || 1); if(r < 0){ kind = k; break; } }
+
+  const pool = groups[kind];
+  const recent = new Set(recentKeys.slice(-Math.min(20, Math.floor(deck.length / 2))));
+  const fresh = i => i.key !== lastItemKey && baseKey(i) !== lastBase;
+  let cand = pool.filter(i => !isMastered(i) && fresh(i) && !recent.has(i.key));
+  if(!cand.length) cand = pool.filter(i => !isMastered(i) && fresh(i));
+  if(!cand.length){
+    cand = pool.filter(fresh);
+    if(!cand.length) cand = pool;
+    cand = [...cand].sort((x, y) => recentKeys.lastIndexOf(x.key) - recentKeys.lastIndexOf(y.key) || Math.random() - 0.5).slice(0, 4);
   }
-  pickQueue = pickQueue.filter(k => byKey.has(k) && !isMastered(byKey.get(k)));
-  if(pickQueue.length === 0) pickQueue = shuffle(unknown.map(i => i.key));
-  let idx = pickQueue.findIndex(k => k !== lastItemKey && !isRecent(k));
-  if(idx < 0) idx = pickQueue.findIndex(k => k !== lastItemKey);
-  if(idx < 0) idx = 0;
-  return remember(byKey.get(pickQueue.splice(idx, 1)[0]));
+  return remember(pickRandom(cand));
 }
+
 function shuffle(arr){
   for(let i=arr.length-1;i>0;i--){
     const j = Math.floor(Math.random()*(i+1));
@@ -386,26 +544,10 @@ function updateScopeHint(){
   const hintEl = document.getElementById("scope-hint");
   if(!hintEl) return;
   if(selectedLesson === "alle"){
-    hintEl.innerHTML = "Übt Sätze aus <b>allen Lektionen</b> gemischt (kumulativ).";
+    hintEl.innerHTML = "Übt Aufgaben aus <b>allen Lektionen</b> gemischt.";
     return;
   }
-  const label = (SATZANALYSE_LABELS[selectedLesson] || `Lektion ${selectedLesson}`).replace("Lektion ", "");
-  hintEl.innerHTML = `Übt nur <b>Lektion ${label}</b>.`;
-}
-
-function buildModeTabs(){
-  const wrap = document.getElementById("mode-tabs");
-  wrap.querySelectorAll(".pill-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
-  wrap.onclick = e => {
-    const btn = e.target.closest(".pill-btn");
-    if(!btn) return;
-    Sound.click();
-    mode = btn.dataset.mode;
-    buildModeTabs();
-    window.__endShownFor = null;
-    updateStats();
-    nextCard();
-  };
+  hintEl.innerHTML = `Übt nur <b>${escHtml(lessonLabel(selectedLesson))}</b>.`;
 }
 
 function buildLessonTabs(){
@@ -418,19 +560,16 @@ function buildLessonTabs(){
   wrap.appendChild(allBtn);
 
   Object.keys(SATZANALYSE).sort(lessonKeySort).forEach(key => {
-    const l = SATZANALYSE[key];
-    const hasContent = (l.concepts && l.concepts.length) || (l.questions && l.questions.length);
+    const hasContent = itemsForLesson(key).length > 0;
     const btn = document.createElement("button");
     btn.className = "lesson-pill" + (hasContent ? "" : " disabled") + (selectedLesson === key ? " active" : "");
-    btn.textContent = (typeof SATZANALYSE_LABELS !== "undefined" && SATZANALYSE_LABELS[key]) || `Lektion ${key}`;
+    btn.textContent = lessonLabel(key);
     btn.dataset.key = key;
     if(!hasContent) btn.title = "noch keine Inhalte in dieser Lektion";
     wrap.appendChild(btn);
   });
 
-  /* onclick statt addEventListener: buildLessonTabs() läuft mehrfach (z. B. bei
-     "Zurück zur Übersicht"), und sonst würde der Listener jedes Mal doppelt
-     registriert — ein Klick löste dann mehrere Karten-Wechsel und Sounds aus. */
+  /* onclick statt addEventListener: buildLessonTabs() läuft mehrfach */
   wrap.onclick = e => {
     const btn = e.target.closest(".lesson-pill");
     if(!btn || btn.classList.contains("disabled")) return;
@@ -438,6 +577,9 @@ function buildLessonTabs(){
     selectedLesson = btn.dataset.key;
     [...wrap.children].forEach(b => b.classList.toggle("active", b === btn));
     window.__endShownFor = null;
+    resetSession();
+    /* Neue Lektion gewählt → erst ihre Regeln zeigen */
+    introState = (selectedLesson !== "alle" && lessonConcepts(selectedLesson).length) ? { key: selectedLesson, idx: 0 } : null;
     updateScopeHint();
     updateStats();
     nextCard();
@@ -448,72 +590,441 @@ function buildLessonTabs(){
 function updateFocusLine(){
   const el = document.getElementById("focus-value");
   if(!el) return;
-  const lesson = selectedLesson === "alle" ? "Alle Lektionen" : ((typeof SATZANALYSE_LABELS !== "undefined" && SATZANALYSE_LABELS[selectedLesson]) || `Lektion ${selectedLesson}`);
-  const modes = { satzbau: "Sätze analysieren", concept: "Begriffe", fragen: "Fragen", mix: "Alles gemischt" };
-  el.innerHTML = [lesson, modes[mode] || mode].map(t => `<b>${t}</b>`).join(" · ");
+  el.innerHTML = [lessonLabel(selectedLesson), "Gemischte Runde"].map(t => `<b>${escHtml(t)}</b>`).join(" · ");
+}
+
+/* ---------- Runde: Punkte über der Karte ---------- */
+function updateRoundBar(){
+  const bar = document.getElementById("round-bar");
+  if(!bar) return;
+  const log = round.log;
+  const dots = Array.from({ length: ROUND_SIZE }, (_, i) => {
+    const r = log[i];
+    const cls = r ? (r.correct ? "ok" : "bad") : (i === round.shown - 1 && !introState ? "cur" : "");
+    return `<span class="rb-dot ${cls}"></span>`;
+  }).join("");
+  const label = introState ? "Regeln" : (log.length >= ROUND_SIZE ? "Runde geschafft" : `Aufgabe ${Math.max(round.shown, 1)} von ${ROUND_SIZE}`);
+  bar.innerHTML = `<span class="rb-label">${label}</span><span class="rb-dots" aria-hidden="true">${dots}</span>`;
 }
 
 function nextCard(){
+  if(window.autoAdvance) autoAdvance(null);
   updateFocusLine();
+  if(introState){ renderRuleIntro(); updateRoundBar(); return; }
+  if(round.log.length >= ROUND_SIZE){ renderRoundSummary(); updateRoundBar(); return; }
   const deck = currentDeck();
   if(deck.length === 0){
-    const label = selectedLesson === "alle" ? "Inhalte" : `Lektion ${selectedLesson}`;
-    cardEl.innerHTML = `<div class="empty-state"><div class="big">Noch keine ${label} hinterlegt.</div>Trage Konzepte/Fragen in <kbd>main.js</kbd> in der passenden Lektion ein.</div>`;
+    cardEl.innerHTML = `<div class="empty-state"><div class="big">Für ${escHtml(lessonLabel(selectedLesson))} gibt es noch keine Aufgaben.</div></div>`;
     return;
   }
   currentItem = pickNext(deck);
   lastItemKey = currentItem.key;
-  if(currentItem.kind === "concept") renderConcept();
-  else if(currentItem.kind === "mc") renderMC();
+  round.shown = round.log.length + 1;
+  updateRoundBar();
+  if(currentItem.kind === "mc") renderMC();
+  else if(currentItem.kind === "tf") renderTrueFalse();
   else if(currentItem.kind === "satzbau") renderSatzbau();
-  else renderTrueFalse();
+  else if(currentItem.kind === "fehler") renderFehler();
+  else if(currentItem.kind === "bauen") renderBauen();
+  else if(currentItem.kind === "umformen") renderUmformen();
 }
 
-function renderConcept(){
-  const item = currentItem;
+/* ---------- Regel-Karten ---------- */
+function lessonConcepts(key){ return (SATZANALYSE[key] && SATZANALYSE[key].concepts) || []; }
+function renderRuleIntro(){
+  const cs = lessonConcepts(introState.key);
+  const i = introState.idx;
+  const c = cs[i];
+  const last = i >= cs.length - 1;
+  const dots = cs.map((_, k) => `<span class="rule-dot${k === i ? " on" : ""}"></span>`).join("");
   cardEl.innerHTML = `
-    <div class="prompt-hint">Begriff — antippen zum Umdrehen</div>
-    <div id="concept-face" class="concept-term" style="cursor:pointer;">${item.term}</div>
-    <div class="tap-hint">Leertaste oder Klick zum Umdrehen</div>
-    <div id="flash-actions" class="flash-actions" style="display:none;">
-      <button class="btn-again" id="btn-again">✗ Nochmal</button>
-      <button class="btn-know" id="btn-know">✓ Kenn ich</button>
+    <div class="prompt-hint">Regel ${i + 1} von ${cs.length} · ${escHtml(lessonLabel(introState.key))}</div>
+    <div class="rule-card">
+      <div class="rule-term">${arInline(c.term)}</div>
+      <div class="rule-expl">${arInline(c.explanation)}</div>
     </div>
-  `;
-  const face = document.getElementById("concept-face");
-  const actions = document.getElementById("flash-actions");
-  function flip(){
+    <div class="rule-dots" aria-hidden="true">${dots}</div>
+    <div class="rule-actions">
+      ${i > 0 ? `<button class="ghost-btn" id="rule-prev">← Zurück</button>` : `<button class="ghost-btn" id="rule-skip">Überspringen</button>`}
+      <button class="next-btn rule-next" id="rule-next">${last ? "Los geht's ➔" : "Weiter ➔"}</button>
+    </div>`;
+  document.getElementById("rule-next").onclick = () => {
     Sound.flip();
-    face.innerText = item.explanation;
-    face.className = "concept-explanation";
-    actions.style.display = "flex";
-    document.removeEventListener("keydown", flipHandler);
-  }
-  function flipHandler(e){
-    if(!face.isConnected){ document.removeEventListener("keydown", flipHandler); return; }   // Karte wurde übersprungen
-    if(e.code === "Space"){ e.preventDefault(); flip(); }
-  }
-  face.onclick = flip;
-  document.addEventListener("keydown", flipHandler);
+    if(last){ introState = null; nextCard(); }
+    else { introState.idx++; renderRuleIntro(); }
+  };
+  const prev = document.getElementById("rule-prev");
+  if(prev) prev.onclick = () => { Sound.click(); introState.idx--; renderRuleIntro(); };
+  const skip = document.getElementById("rule-skip");
+  if(skip) skip.onclick = () => { Sound.click(); introState = null; nextCard(); };
+}
 
-  setTimeout(() => {
-    const again = document.getElementById("btn-again");
-    const know = document.getElementById("btn-know");
-    if(again) again.onclick = () => { if(actions.style.display !== "none"){ markResult(currentItem, false); nextCard(); } };
-    if(know) know.onclick = () => { if(actions.style.display !== "none"){ markResult(currentItem, true); nextCard(); } };
-  }, 0);
+/* ---------- Regeln jederzeit nachschlagen (Knopf "Regeln") ---------- */
+function openRules(){
+  const overlay = document.getElementById("rules-overlay");
+  const keys = selectedLesson === "alle"
+    ? Object.keys(SATZANALYSE).sort(lessonKeySort).filter(k => lessonConcepts(k).length)
+    : [selectedLesson];
+  const body = keys.map(k => {
+    const list = lessonConcepts(k).map(c => `<li class="rl-item"><div class="rl-term">${arInline(c.term)}</div><div class="rl-expl">${arInline(c.explanation)}</div></li>`).join("");
+    return keys.length > 1
+      ? `<section class="ll-group"><h3 class="ll-group-title">${escHtml(lessonLabel(k))}</h3><ul class="rl-list">${list}</ul></section>`
+      : `<ul class="rl-list">${list}</ul>`;
+  }).join("") || '<p class="big-empty">Für diese Lektion sind noch keine Regeln eingetragen.</p>';
+  document.getElementById("rules-title").textContent = selectedLesson === "alle" ? "Alle Regeln" : `Regeln · ${lessonLabel(selectedLesson)}`;
+  const bodyEl = document.getElementById("rules-body");
+  bodyEl.innerHTML = body;
+  bodyEl.scrollTop = 0;
+  overlay.classList.add("show");
+  overlay.setAttribute("aria-hidden", "false");
+  overlay.querySelector("[data-sheet-close]").focus({ preventScroll: true });
+}
+function closeRules(){
+  const overlay = document.getElementById("rules-overlay");
+  if(!overlay.classList.contains("show")) return;
+  overlay.classList.remove("show");
+  overlay.setAttribute("aria-hidden", "true");
+  document.getElementById("rules-btn").focus({ preventScroll: true });
+}
+document.getElementById("rules-btn").addEventListener("click", openRules);
+document.getElementById("rules-overlay").addEventListener("click", e => {
+  if(e.target.id === "rules-overlay" || e.target.closest("[data-sheet-close]")) closeRules();
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeRules(); });
+
+/* ---------- Rundenende ---------- */
+function itemLabel(item){
+  if(item.kind === "mc") return item.question;
+  if(item.kind === "tf") return item.statement;
+  if(item.p) return escHtml(item.p.dePl);
+  return escHtml(item.translation || item.words.map(w => w.text).join(" "));
+}
+function renderRoundSummary(){
+  const log = round.log;
+  const ok = log.filter(x => x.correct).length;
+  const byKind = {};
+  log.forEach(x => { const b = byKind[x.kind] = byKind[x.kind] || { ok: 0, n: 0 }; b.n++; if(x.correct) b.ok++; });
+  const wrong = log.filter(x => !x.correct);
+  const msg = ok === log.length ? "Perfekt – alles richtig! 🎉"
+    : ok / log.length >= 0.7 ? "Gut gemacht! Die falschen Aufgaben kommen in der nächsten Runde nochmal."
+    : "Schau dir ruhig nochmal die Regeln an – die falschen Aufgaben kommen gleich wieder.";
+  const hasRules = selectedLesson !== "alle" ? lessonConcepts(selectedLesson).length > 0 : true;
+  cardEl.innerHTML = `
+    <div class="prompt-hint">Runde geschafft</div>
+    <div class="rs-score"><b>${ok}</b> von ${log.length} richtig</div>
+    <div class="rs-msg">${msg}</div>
+    <ul class="rs-kinds">${Object.entries(byKind).map(([k, b]) =>
+      `<li><span>${KIND_LABELS[k] || k}</span><span class="rs-val ${b.ok === b.n ? "ok" : "bad"}">${b.ok}/${b.n}</span></li>`).join("")}</ul>
+    ${wrong.length ? `<div class="rs-wrong"><div class="rs-sub">Nochmal üben</div><ul>${wrong.map(x => `<li><span class="rs-kind">${KIND_LABELS[x.kind] || ""}</span> ${arInlineHtml(itemLabel(x.item))}</li>`).join("")}</ul></div>` : ""}
+    <div class="rs-actions">
+      ${hasRules ? `<button class="ghost-btn" id="rs-rules">Regeln ansehen</button>` : ""}
+      <button class="next-btn" id="rs-next">Nächste Runde ➔</button>
+    </div>`;
+  document.getElementById("rs-next").onclick = () => { Sound.click(); round = { log: [], shown: 0 }; nextCard(); };
+  const rb = document.getElementById("rs-rules");
+  if(rb) rb.onclick = openRules;
+  try{ if(ok === log.length) Sound.mastered(); }catch(e){}
+}
+/* wie arInline, aber für Text, der schon HTML ist (z. B. Quizfragen mit <span class='ar'>) */
+function arInlineHtml(html){
+  if(/<span/.test(html)) return html;
+  return html.replace(/[؀-ۿ]+(?:[\s.،؟!]+[؀-ۿ]+)*/g, m => `<bdi class="ar-inline" dir="rtl">${m}</bdi>`);
+}
+
+/* ---------- Fehler finden ---------- */
+let fehlerState = null;
+function buildFehlerTask(item){
+  if(item.src === "blank"){
+    const blanks = item.words.map((w, i) => ({ w, i })).filter(o => o.w.blank && o.w.blank.options.some(x => x !== o.w.text));
+    const b = pickRandom(blanks);
+    const wrong = pickRandom(b.w.blank.options.filter(x => x !== b.w.text));
+    const others = shuffle(b.w.blank.options.filter(x => x !== b.w.text && x !== wrong));
+    return {
+      meaning: item.translation,
+      tokens: item.words.map((w, i) => ({ text: i === b.i ? wrong : w.text, tap: true })),
+      wrongIdx: b.i, correct: b.w.text, wrong,
+      options: shuffle(uniq([b.w.text, wrong, ...others]).slice(0, 4))
+    };
+  }
+  const p = item.p;
+  const toPl = Math.random() < 0.7;
+  const si = pickRandom(pluralSlots(p));
+  const s = p.satz[si];
+  const correct = toPl ? s[1] : s[0];
+  const pool = (toPl ? [s[0], ...(s[2] || [])] : [s[1]]).filter(x => x !== correct);
+  const wrong = pickRandom(pool);
+  return {
+    meaning: toPl ? p.dePl : p.de,
+    tokens: p.satz.map((t, i) => {
+      const txt = typeof t === "string" ? t : (toPl ? t[1] : t[0]);
+      return { text: i === si ? wrong : txt, tap: !isPunct(txt) };
+    }),
+    wrongIdx: si, correct, wrong,
+    options: shuffle(uniq([correct, wrong, ...shuffle(pool.filter(x => x !== wrong))]).slice(0, 4))
+  };
+}
+function renderFehler(){
+  const t = buildFehlerTask(currentItem);
+  fehlerState = { t, found: null };
+  cardEl.innerHTML = `
+    <div class="prompt-hint">Fehler finden</div>
+    <div class="task-instr">In diesem Satz ist <b>ein Wort falsch</b>. Tippe es an.</div>
+    ${t.meaning ? `<div class="satzbau-translation">${escHtml(t.meaning)}</div>` : ""}
+    <div class="sentence-plaque"><div class="word-row" id="word-row"></div></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="mc-grid" id="fix-grid" hidden></div>
+    <button class="next-btn" id="next-btn" style="display:none;">Nächste Aufgabe ➔</button>`;
+  const row = document.getElementById("word-row");
+  t.tokens.forEach((tok, i) => {
+    if(!tok.tap){
+      const span = document.createElement("div");
+      span.className = "word-static";
+      span.innerText = tok.text;
+      row.appendChild(span);
+      return;
+    }
+    const btn = document.createElement("button");
+    btn.className = "word-btn";
+    btn.dataset.index = i;
+    btn.innerHTML = `<span class="w-text">${escHtml(tok.text)}</span>`;
+    btn.onclick = () => fehlerTap(i);
+    row.appendChild(btn);
+  });
+  document.getElementById("next-btn").onclick = nextCard;
+}
+function fehlerTap(i){
+  if(!fehlerState || fehlerState.found !== null) return;
+  const t = fehlerState.t;
+  fehlerState.found = i === t.wrongIdx;
+  document.querySelectorAll("#word-row .word-btn").forEach(b => { b.disabled = true; });
+  const wrongBtn = document.querySelector(`#word-row .word-btn[data-index="${t.wrongIdx}"]`);
+  if(wrongBtn) wrongBtn.classList.add("wrong");
+  const feedback = document.getElementById("feedback");
+  if(fehlerState.found){
+    Sound.click();
+    feedback.innerText = "Gefunden! Wie heißt es richtig?";
+    feedback.className = "feedback ok";
+  } else {
+    Sound.wrong();
+    const tapped = document.querySelector(`#word-row .word-btn[data-index="${i}"]`);
+    if(tapped) tapped.classList.add("missed");
+    feedback.innerText = "Nicht ganz – das falsche Wort ist rot markiert. Wie heißt es richtig?";
+    feedback.className = "feedback bad";
+  }
+  const grid = document.getElementById("fix-grid");
+  grid.hidden = false;
+  t.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn ar";
+    btn.innerText = opt;
+    btn.onclick = () => fehlerFix(opt, btn);
+    grid.appendChild(btn);
+  });
+}
+function fehlerFix(opt, btn){
+  const t = fehlerState.t;
+  const buttons = document.querySelectorAll("#fix-grid .opt-btn");
+  buttons.forEach(b => b.disabled = true);
+  const fixed = opt === t.correct;
+  btn.classList.add(fixed ? "correct" : "wrong");
+  if(!fixed) buttons.forEach(b => { if(b.innerText === t.correct) b.classList.add("correct"); });
+  const wrongBtn = document.querySelector(`#word-row .word-btn[data-index="${t.wrongIdx}"]`);
+  if(wrongBtn){
+    wrongBtn.classList.remove("wrong");
+    wrongBtn.classList.add("correct");
+    wrongBtn.innerHTML = `<span class="w-text">${escHtml(t.correct)}</span><span class="w-role w-was" dir="ltr">statt <bdi dir="rtl">${escHtml(t.wrong)}</bdi></span>`;
+  }
+  const all = fehlerState.found && fixed;
+  markResult(currentItem, all);
+  const feedback = document.getElementById("feedback");
+  feedback.innerText = all ? "Richtig! 🎉" : (fixed ? "Verbessert – aber das falsche Wort hattest du nicht gefunden." : `Richtig wäre: ${t.correct}`);
+  feedback.className = "feedback " + (all ? "ok" : "bad");
+  const nb = document.getElementById("next-btn");
+  nb.style.display = "block";
+  if(window.autoAdvance) autoAdvance(nb, all ? AUTO_DELAY.ok : AUTO_DELAY.long);
+}
+
+/* ---------- Satz bauen ---------- */
+let bauenState = null;
+function renderBauen(){
+  const words = currentItem.words.map(w => w.text);
+  let order = words.map((_, i) => i);
+  for(let n = 0; n < 12; n++){
+    order = shuffle(order);
+    if(order.map(i => words[i]).join("|") !== words.join("|")) break;
+  }
+  bauenState = { words, pool: order, answer: [], checked: false };
+  cardEl.innerHTML = `
+    <div class="prompt-hint">Satz bauen</div>
+    <div class="task-instr">Tippe die Wörter in der richtigen Reihenfolge an – das erste Wort steht rechts.</div>
+    ${currentItem.translation ? `<div class="satzbau-translation">${escHtml(currentItem.translation)}</div>` : ""}
+    <div class="sentence-plaque build-answer"><div class="word-row" id="build-answer"></div></div>
+    <div class="word-row build-pool" id="build-pool"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="check-btn" disabled>Prüfen</button>`;
+  drawBauen();
+  document.getElementById("check-btn").onclick = checkBauen;
+}
+function drawBauen(){
+  const st = bauenState;
+  const ans = document.getElementById("build-answer");
+  const pool = document.getElementById("build-pool");
+  ans.innerHTML = "";
+  pool.innerHTML = "";
+  if(!st.answer.length) ans.innerHTML = `<div class="build-placeholder">Hier entsteht der Satz</div>`;
+  st.answer.forEach((wi, k) => {
+    const b = document.createElement("button");
+    b.className = "word-btn";
+    b.dataset.pos = k;
+    b.innerHTML = `<span class="w-text">${escHtml(st.words[wi])}</span>`;
+    b.onclick = () => { if(st.checked) return; Sound.click(); st.answer.splice(k, 1); st.pool.push(wi); drawBauen(); };
+    ans.appendChild(b);
+  });
+  st.pool.forEach((wi, k) => {
+    const b = document.createElement("button");
+    b.className = "word-btn pool-word";
+    b.innerHTML = `<span class="w-text">${escHtml(st.words[wi])}</span>`;
+    b.onclick = () => { if(st.checked) return; Sound.click(); st.pool.splice(k, 1); st.answer.push(wi); drawBauen(); };
+    pool.appendChild(b);
+  });
+  pool.hidden = st.pool.length === 0;
+  document.getElementById("check-btn").disabled = st.pool.length > 0;
+}
+function checkBauen(){
+  const st = bauenState;
+  const btn = document.getElementById("check-btn");
+  if(st.checked){ nextCard(); return; }
+  st.checked = true;
+  const built = st.answer.map(i => st.words[i]);
+  const correct = built.join("|") === st.words.join("|");
+  document.querySelectorAll("#build-answer .word-btn").forEach(b => {
+    const k = Number(b.dataset.pos);
+    b.classList.add(built[k] === st.words[k] ? "correct" : "wrong");
+  });
+  markResult(currentItem, correct);
+  const feedback = document.getElementById("feedback");
+  if(correct){
+    feedback.innerText = "Richtig! 🎉";
+    feedback.className = "feedback ok";
+  } else {
+    feedback.innerHTML = `Nicht ganz – richtig ist: <bdi class="ar-inline big" dir="rtl">${escHtml(st.words.join(" "))}</bdi>`;
+    feedback.className = "feedback bad";
+  }
+  btn.innerText = "Nächste Aufgabe ➔";
+  btn.disabled = false;
+  if(window.autoAdvance) autoAdvance(btn, correct ? AUTO_DELAY.ok : AUTO_DELAY.long);
+}
+
+/* ---------- Umformen: Einzahl → Mehrzahl ---------- */
+let umState = null;
+function umOptions(p, si){
+  const s = p.satz[si];
+  let opts = uniq([s[1], s[0], ...(s[2] || [])]);
+  if(opts.length < 3 && typeof PLURAL_SAETZE !== "undefined"){
+    const extra = shuffle(PLURAL_SAETZE.flatMap(q => q.satz.filter(t => Array.isArray(t)).map(t => t[1])).filter(x => !opts.includes(x)));
+    opts = opts.concat(extra.slice(0, 3 - opts.length));
+  }
+  return shuffle([s[1], ...shuffle(opts.filter(x => x !== s[1])).slice(0, 3)]);
+}
+function renderUmformen(){
+  const p = currentItem.p;
+  umState = { p, slots: pluralSlots(p), k: 0, filled: {}, allOk: true, done: false };
+  cardEl.innerHTML = `
+    <div class="prompt-hint">Umformen · Einzahl → Mehrzahl</div>
+    <div class="um-source">
+      <div class="um-label">Einzahl</div>
+      <div class="um-sentence" dir="rtl">${escHtml(pluralText(p, false))}</div>
+      <div class="um-de">${escHtml(p.de)}</div>
+    </div>
+    <div class="task-instr">Setze den Satz in die Mehrzahl: <b>${escHtml(p.dePl)}</b></div>
+    <div class="sentence-plaque"><div class="word-row" id="word-row"></div></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="mc-grid" id="um-grid"></div>
+    <button class="next-btn" id="next-btn" style="display:none;">Nächste Aufgabe ➔</button>`;
+  document.getElementById("next-btn").onclick = nextCard;
+  drawUm();
+}
+function drawUm(rowOnly){
+  const st = umState;
+  const cur = (st.done || rowOnly) ? -1 : st.slots[st.k];
+  const row = document.getElementById("word-row");
+  row.innerHTML = "";
+  st.p.satz.forEach((t, i) => {
+    const el = document.createElement("div");
+    if(typeof t === "string" || t[0] === t[1]){
+      el.className = "word-static um-fixed";
+      el.innerText = typeof t === "string" ? t : t[0];
+    } else if(st.filled[i]){
+      el.className = "word-static um-filled " + (st.filled[i].ok ? "ok" : "bad");
+      el.innerText = t[1];
+    } else if(i === cur){
+      el.className = "word-static um-cur";
+      el.innerText = "……";
+    } else {
+      el.className = "word-static um-todo";
+      el.innerText = t[0];
+    }
+    row.appendChild(el);
+  });
+  if(rowOnly) return;
+  const grid = document.getElementById("um-grid");
+  grid.innerHTML = "";
+  if(cur < 0) return;
+  umOptions(st.p, cur).forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn ar";
+    btn.innerText = opt;
+    btn.onclick = () => umPick(opt, btn, cur);
+    grid.appendChild(btn);
+  });
+}
+function umPick(opt, btn, si){
+  const st = umState;
+  const right = st.p.satz[si][1];
+  const ok = opt === right;
+  document.querySelectorAll("#um-grid .opt-btn").forEach(b => {
+    b.disabled = true;
+    if(!ok && b.innerText === right) b.classList.add("correct");
+  });
+  btn.classList.add(ok ? "correct" : "wrong");
+  st.filled[si] = { ok };
+  if(!ok) st.allOk = false;
+  drawUm(true);
+  const feedback = document.getElementById("feedback");
+  feedback.innerText = ok ? "Richtig!" : `Richtig wäre: ${right}`;
+  feedback.className = "feedback " + (ok ? "ok" : "bad");
+  if(st.k < st.slots.length - 1){
+    try{ ok ? Sound.click() : Sound.wrong(); }catch(e){}
+    const mine = st;
+    setTimeout(() => {
+      if(umState !== mine || !document.getElementById("um-grid")) return;
+      st.k++;
+      feedback.innerText = "";
+      feedback.className = "feedback";
+      drawUm();
+    }, ok ? 650 : 1700);
+    return;
+  }
+  st.done = true;
+  setTimeout(() => { if(umState === st && document.getElementById("um-grid")) drawUm(); }, ok ? 400 : 1200);
+  markResult(currentItem, st.allOk);
+  feedback.innerText = st.allOk ? "Richtig! 🎉" : (ok ? "Fertig – aber nicht alles war richtig." : `Richtig wäre: ${right}`);
+  feedback.className = "feedback " + (st.allOk ? "ok" : "bad");
+  const nb = document.getElementById("next-btn");
+  nb.style.display = "block";
+  if(window.autoAdvance) autoAdvance(nb, st.allOk ? AUTO_DELAY.ok : AUTO_DELAY.long);
 }
 
 function renderMC(){
   const item = currentItem;
   const questionHtml = item.question;
   cardEl.innerHTML = `
-    <div class="prompt-hint">Multiple Choice</div>
+    <div class="prompt-hint">Regel-Quiz</div>
     <div class="grammar-question">${questionHtml}</div>
     <div class="feedback" id="feedback"></div>
     <div class="explain-text" id="explain" style="display:none;"></div>
     <div class="mc-grid" id="mc-grid"></div>
-    <button class="next-btn" id="next-btn" style="display:none;">Nächste Frage ➔</button>
+    <button class="next-btn" id="next-btn" style="display:none;">Nächste Aufgabe ➔</button>
   `;
   const grid = document.getElementById("mc-grid");
   item.choices.forEach(choice => {
@@ -554,7 +1065,7 @@ function selectMC(choice, btn, correctAnswer, explanation){
 function renderTrueFalse(){
   const item = currentItem;
   cardEl.innerHTML = `
-    <div class="prompt-hint">Richtig oder Falsch?</div>
+    <div class="prompt-hint">Regel-Quiz · Richtig oder falsch?</div>
     <div class="grammar-question">${item.statement}</div>
     <div class="feedback" id="feedback"></div>
     <div class="explain-text" id="explain" style="display:none;"></div>
@@ -562,7 +1073,7 @@ function renderTrueFalse(){
       <button class="tf-btn" id="tf-true">Wahr</button>
       <button class="tf-btn" id="tf-false">Falsch</button>
     </div>
-    <button class="next-btn" id="next-btn" style="display:none;">Nächste Frage ➔</button>
+    <button class="next-btn" id="next-btn" style="display:none;">Nächste Aufgabe ➔</button>
   `;
   document.getElementById("tf-true").onclick = (e) => selectTF(true, e.target, item.correct, item.explanation);
   document.getElementById("tf-false").onclick = (e) => selectTF(false, e.target, item.correct, item.explanation);
@@ -765,7 +1276,7 @@ function renderBlankPhase(){
   const total = satzbauState.blankWords.length;
 
   cardEl.innerHTML = `
-    <div class="prompt-hint">Welche Form passt?${total > 1 ? ` (Lücke ${satzbauState.blankIndex + 1}/${total})` : ""}</div>
+    <div class="prompt-hint">Analysieren · Welche Form passt?${total > 1 ? ` (Lücke ${satzbauState.blankIndex + 1}/${total})` : ""}</div>
     ${item.translation ? `<div class="satzbau-translation">${item.translation}</div>` : ""}
     <div class="sentence-plaque"><div class="word-row" id="word-row"></div></div>
     <div class="feedback" id="feedback"></div>
@@ -844,7 +1355,8 @@ function renderSatzbauLevel(){
     : "";
 
   cardEl.innerHTML = `
-    <div class="prompt-hint">Wort antippen, dann Rolle wählen</div>
+    <div class="prompt-hint">Analysieren</div>
+    <div class="task-instr">Wort antippen, dann Rolle wählen</div>
     ${levelHint}
     ${item.translation ? `<div class="satzbau-translation">${item.translation}</div>` : ""}
     <div class="sentence-plaque"><div class="word-row" id="word-row"></div></div>
@@ -978,7 +1490,7 @@ function checkSatzbau(){
     markResult(item, satzbauState.overallCorrect && satzbauState.blankCorrect);
   }
   const checkBtn = document.getElementById("check-btn");
-  checkBtn.innerText = satzbauState.levelIndex < satzbauState.levels.length - 1 ? "Nächste Ebene ➔" : "Nächste Frage ➔";
+  checkBtn.innerText = satzbauState.levelIndex < satzbauState.levels.length - 1 ? "Nächste Ebene ➔" : "Nächste Aufgabe ➔";
   checkBtn.disabled = false;
   /* Bei Fehlern länger stehen lassen: die richtige Zuordnung ist dann markiert */
   if(window.autoAdvance) autoAdvance(checkBtn, levelCorrect ? AUTO_DELAY.ok : AUTO_DELAY.long);
@@ -989,7 +1501,8 @@ document.getElementById("reset-progress-btn").addEventListener("click", () => {
   if(confirm("Gesamten Grammatik-Fortschritt zurücksetzen? Alles zählt danach wieder als offen.")){
     progress = {};
     saveProgress();
-    pickQueue = []; retryList = []; recentKeys = []; lastItemKey = null; window.__endShownFor = null;
+    resetSession();
+    window.__endShownFor = null;
     updateStats();
     nextCard();
   }
@@ -1003,7 +1516,6 @@ refreshSoundBtn();
 if (typeof SATZANALYSE === "undefined") {
   cardEl.innerHTML = `<div class="empty-state"><div class="big">main.js wurde nicht geladen.</div>Prüfe, ob <kbd>main.js</kbd> im selben Ordner liegt und <kbd>const SATZANALYSE = {...}</kbd> enthält.</div>`;
 } else {
-  buildModeTabs();
   buildLessonTabs();
   updateScopeHint();
   updateStats();
@@ -1012,6 +1524,7 @@ if (typeof SATZANALYSE === "undefined") {
 
 // Absicherung: die Seite soll nie waagerecht verschoben sein
 window.addEventListener("scroll", () => { if(window.scrollX) window.scrollTo(0, window.scrollY); }, { passive: true });
+
 </script>
 <script src="ui.js?v=11"></script>
 </body>
