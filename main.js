@@ -750,11 +750,11 @@ const SATZANALYSE = {
       },
       {
         term: "Gesunder Plural — maskulin: ـُونَ",
-        explanation: "Beim gesunden Plural der Männlichen wird ـُونَ angehängt (Nominativ): مُسْلِمٌ ← مُسْلِمُونَ, مُدَرِّسٌ ← مُدَرِّسُونَ, مُهَنْدِسٌ ← مُهَنْدِسُونَ. Das Tanwîn fällt weg."
+        explanation: "Beim gesunden Plural der Männlichen wird ـُونَ angehängt (Nominativ): مُسْلِمٌ ← مُسْلِمُونَ, مُدَرِّسٌ ← مُدَرِّسُونَ, مُهَنْدِسٌ ← مُهَنْدِسُونَ. Das Tanwîn fällt weg. Achtung: Nicht jedes Wort bekommt einen gesunden Plural – viele haben einen gebrochenen Plural (z. B. طَالِبٌ ← طُلَّابٌ). Den Plural deshalb immer mit dem Wort zusammen lernen."
       },
       {
         term: "Gesunder Plural — feminin: ـَاتٌ",
-        explanation: "Beim gesunden Plural der Weiblichen wird die Ta marbûta ة zu einem offenen ت, und das kurze 'a' davor wird zum langen 'â': مُسْلِمَةٌ ← مُسْلِمَاتٌ, مُدَرِّسَةٌ ← مُدَرِّسَاتٌ, مُهَنْدِسَةٌ ← مُهَنْدِسَاتٌ."
+        explanation: "Beim gesunden Plural der Weiblichen wird die Ta marbûta ة zu einem offenen ت, und das kurze 'a' davor wird zum langen 'â': مُسْلِمَةٌ ← مُسْلِمَاتٌ, مُدَرِّسَةٌ ← مُدَرِّسَاتٌ, مُهَنْدِسَةٌ ← مُهَنْدِسَاتٌ. Achtung: Es wird nicht immer nur angehängt – manchmal verändert sich das Wort dabei, obwohl es trotzdem ein gesunder Plural auf ـَاتٌ ist: فَتَاةٌ ← فَتَيَاتٌ (das lange â wird zu ـيَـ)."
       },
       {
         term: "Gebrochener Plural — häufige Muster",
@@ -797,8 +797,8 @@ const SATZANALYSE = {
         explanation: "In Teil A haben wir ذَهَبُوا gelernt: 'sie gingen' (maskulin). 'Sie gingen' (feminin) heißt ذَهَبْنَ (dhahabna): ذَهَبُوا إِلَى الْجَامِعَةِ (Sie gingen zur Universität) — ذَهَبْنَ إِلَى الْمَكْتَبَةِ (Sie gingen zur Bücherei)."
       },
       {
-        term: "Unregelmäßige Plurale: بَنَاتٌ، أَخَوَاتٌ، فَتَيَاتٌ",
-        explanation: "Der gesunde weibliche Plural hängt ـَاتٌ an (die Ta marbûta ة wird zum offenen Ta ت, das kurze 'a' davor wird zum langen 'â'): مُسْلِمَةٌ ← مُسْلِمَاتٌ. Unregelmäßig sind: بِنْتٌ ← بَنَاتٌ, أُخْتٌ ← أَخَوَاتٌ, فَتَاةٌ ← فَتَيَاتٌ. Auch النِّسَاءُ ('die Frauen') ist der Plural von الْمَرْأَةُ, aber von einer anderen Wurzel."
+        term: "Plurale auf ـَاتٌ mit Veränderung: بَنَاتٌ، أَخَوَاتٌ، فَتَيَاتٌ",
+        explanation: "Der gesunde weibliche Plural hängt ـَاتٌ an (die Ta marbûta ة wird zum offenen Ta ت, das kurze 'a' davor wird zum langen 'â'): مُسْلِمَةٌ ← مُسْلِمَاتٌ. Bei manchen Wörtern verändert sich das Wort dabei – die Endung ـَاتٌ ist trotzdem dieselbe: بِنْتٌ ← بَنَاتٌ, أُخْتٌ ← أَخَوَاتٌ, فَتَاةٌ ← فَتَيَاتٌ. Also nicht einfach nur anhängen, sondern den Plural mit dem Wort lernen. Auch النِّسَاءُ ('die Frauen') ist der Plural von الْمَرْأَةُ, aber von einer anderen Wurzel."
       },
       {
         term: "Teil C: أُولَئِكَ — jene (Plural von ذَلِكَ und تِلْكَ)",

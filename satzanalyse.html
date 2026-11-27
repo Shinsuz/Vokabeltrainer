@@ -191,7 +191,7 @@ function isArabicText(t){ return ARABIC_REGEX.test(t || ""); }
 function escHtml(t){ return String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }
 /* Arabische Stellen in deutschem Text in arabischer Schrift setzen */
 function arInline(text){
-  return escHtml(text).replace(/[؀-ۿ]+(?:[\s.،؟!]+[؀-ۿ]+)*/g, m => `<bdi class="ar-inline" dir="rtl">${m}</bdi>`);
+  return escHtml(text).replace(/[؀-ۿ]+(?:[\s.،؟!←]+[؀-ۿ]+)*/g, m => `<bdi class="ar-inline" dir="rtl">${m}</bdi>`);
 }
 function pickRandom(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
 function uniq(arr){ return [...new Set(arr.filter(Boolean))]; }
@@ -728,7 +728,7 @@ function renderRoundSummary(){
 /* wie arInline, aber für Text, der schon HTML ist (z. B. Quizfragen mit <span class='ar'>) */
 function arInlineHtml(html){
   if(/<span/.test(html)) return html;
-  return html.replace(/[؀-ۿ]+(?:[\s.،؟!]+[؀-ۿ]+)*/g, m => `<bdi class="ar-inline" dir="rtl">${m}</bdi>`);
+  return html.replace(/[؀-ۿ]+(?:[\s.،؟!←]+[؀-ۿ]+)*/g, m => `<bdi class="ar-inline" dir="rtl">${m}</bdi>`);
 }
 
 /* ---------- Fehler finden ---------- */
