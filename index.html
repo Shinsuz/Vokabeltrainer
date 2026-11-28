@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=19">
+<link rel="stylesheet" href="theme.css?v=20">
 <script>if(location.hash === "#glossar") location.replace("glossar.html");  /* alte Links aufs Glossar */</script>
 <script src="vocab.js"></script>
 </head>
@@ -492,6 +492,7 @@ function buildLessonTabs(){
    Zeigt alle Vokabeln der Lektion auf einen Blick: Arabisch, Deutsch, die andere
    Nomenform (ein … / der …) und den Plural. ✓ = gekonnt. */
 function lessonListHtml(words){
+  const shownGrids = new Set();   // jedes Personen-Raster nur einmal pro Lektion
   return words.map(w => {
     const forms = [w].concat(w.alt ? [altCard(w)] : []);
     const done = forms.every(isMastered);
@@ -502,9 +503,11 @@ function lessonListHtml(words){
     const extra = [];
     if(w.alt) extra.push(`<span class="ll-alt"><bdi dir="rtl" class="ar">${displayArabic(w.alt.arabic)}</bdi> ${escapeHtmlLL(w.alt.german)}</span>`);
     if(w.plural) extra.push(`<span class="ll-pl">Plural: <bdi dir="rtl" class="ar">${displayArabic(w.plural)}</bdi></span>`);
+    const p = typeof formenFor === "function" ? formenFor(w.arabic) : null;
+    const grid = p && !shownGrids.has(p) ? (shownGrids.add(p), formenGridHtml(p, displayArabic)) : "";
     return `<li class="ll-row${done ? " is-done" : ""}">${st}
       <bdi dir="rtl" class="ll-ar ar">${displayArabic(w.arabic)}</bdi>
-      <span class="ll-de">${escapeHtmlLL(w.german)}${extra.length ? `<span class="ll-extra">${extra.join("")}</span>` : ""}</span></li>`;
+      <span class="ll-de">${escapeHtmlLL(w.german)}${extra.length ? `<span class="ll-extra">${extra.join("")}</span>` : ""}${grid}</span></li>`;
   }).join("");
 }
 function escapeHtmlLL(t){ return String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }

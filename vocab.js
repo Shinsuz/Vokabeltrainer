@@ -594,3 +594,58 @@ const BOOK_PLURAL_WORDS = new Set(
          .map(w => w.arabic.trim()))
 );
 function isBookPlural(w){ return !!(w && w.plural && BOOK_PLURAL_WORDS.has(w.arabic.trim())); }
+
+/* ---------- Personen: männlich & weiblich, Einzahl & Mehrzahl ----------
+   Für Personenwörter alle vier Formen auf einen Blick (4er-Raster in Wortliste
+   und Glossar) und zum Üben (Plural-Trainer → „Formen“).
+   Formen, die nirgends in LESSONS stehen, gelten als „ergänzt“ (nicht in der
+   Wörterliste des Buchs) und werden so markiert – das wird automatisch erkannt.
+   Reihenfolge: m = männlich Einzahl, f = weiblich Einzahl, mPl / fPl = Mehrzahl. */
+const PERSONEN_FORMEN = [
+  { m: "مُسْلِمٌ",   f: "مُسْلِمَةٌ",   mPl: "مُسْلِمُونَ",  fPl: "مُسْلِمَاتٌ",   de: ["Muslim", "Muslimin", "Muslime", "Musliminnen"] },
+  { m: "مُدَرِّسٌ",  f: "مُدَرِّسَةٌ",  mPl: "مُدَرِّسُونَ", fPl: "مُدَرِّسَاتٌ",  de: ["Lehrer", "Lehrerin", "Lehrer (Pl.)", "Lehrerinnen"] },
+  { m: "مُهَنْدِسٌ", f: "مُهَنْدِسَةٌ", mPl: "مُهَنْدِسُونَ", fPl: "مُهَنْدِسَاتٌ", de: ["Ingenieur", "Ingenieurin", "Ingenieure", "Ingenieurinnen"] },
+  { m: "طَبِيبٌ",    f: "طَبِيبَةٌ",    mPl: "أَطِبَّاءُ",   fPl: "طَبِيبَاتٌ",    de: ["Arzt", "Ärztin", "Ärzte", "Ärztinnen"] },
+  { m: "طَالِبٌ",    f: "طَالِبَةٌ",    mPl: "طُلَّابٌ",     fPl: "طَالِبَاتٌ",    de: ["Student", "Studentin", "Studenten", "Studentinnen"] },
+  { m: "تَاجِرٌ",    f: "تَاجِرَةٌ",    mPl: "تُجَّارٌ",     fPl: "تَاجِرَاتٌ",    de: ["Händler", "Händlerin", "Händler (Pl.)", "Händlerinnen"] },
+  { m: "زَمِيلٌ",    f: "زَمِيلَةٌ",    mPl: "زُمَلَاءُ",    fPl: "زَمِيلَاتٌ",    de: ["Kollege", "Kollegin", "Kollegen", "Kolleginnen"] },
+  { m: "صَدِيقٌ",    f: "صَدِيقَةٌ",    mPl: "أَصْدِقَاءُ",  fPl: "صَدِيقَاتٌ",    de: ["Freund", "Freundin", "Freunde", "Freundinnen"] },
+  { m: "أُسْتَاذٌ",  f: "أُسْتَاذَةٌ",  mPl: "أَسَاتِذَةٌ",  fPl: "أُسْتَاذَاتٌ",  de: ["Professor", "Professorin", "Professoren", "Professorinnen"] },
+  { m: "مُدِيرٌ",    f: "مُدِيرَةٌ",    mPl: "مُدِيرُونَ",   fPl: "مُدِيرَاتٌ",    de: ["Direktor", "Direktorin", "Direktoren", "Direktorinnen"] },
+  { m: "وَزِيرٌ",    f: "وَزِيرَةٌ",    mPl: "وُزَرَاءُ",    fPl: "وَزِيرَاتٌ",    de: ["Minister", "Ministerin", "Minister (Pl.)", "Ministerinnen"] },
+  { m: "مُمَرِّضٌ",  f: "مُمَرِّضَةٌ",  mPl: "مُمَرِّضُونَ", fPl: "مُمَرِّضَاتٌ",  de: ["Krankenpfleger", "Krankenschwester", "Krankenpfleger (Pl.)", "Krankenschwestern"] },
+  { m: "فَلَّاحٌ",   f: "فَلَّاحَةٌ",   mPl: "فَلَّاحُونَ",  fPl: "فَلَّاحَاتٌ",   de: ["Bauer", "Bäuerin", "Bauern", "Bäuerinnen"] },
+  { m: "مُفَتِّشٌ",  f: "مُفَتِّشَةٌ",  mPl: "مُفَتِّشُونَ", fPl: "مُفَتِّشَاتٌ",  de: ["Inspektor", "Inspektorin", "Inspektoren", "Inspektorinnen"] },
+  { m: "عَالِمٌ",    f: "عَالِمَةٌ",    mPl: "عُلَمَاءُ",    fPl: "عَالِمَاتٌ",    de: ["Gelehrter", "Gelehrte", "Gelehrte (Pl. m.)", "Gelehrte (Pl. f.)"] },
+  { m: "حَفِيدٌ",    f: "حَفِيدَةٌ",    mPl: "حَفَدَةٌ",     fPl: "حَفِيدَاتٌ",    de: ["Enkel", "Enkelin", "Enkel (Pl.)", "Enkelinnen"] },
+];
+const FORM_SLOTS = [
+  { key: "m",   label: "männlich · Einzahl" },
+  { key: "f",   label: "weiblich · Einzahl" },
+  { key: "mPl", label: "männlich · Mehrzahl" },
+  { key: "fPl", label: "weiblich · Mehrzahl" },
+];
+/* Vergleich ohne Haraket, ohne ال und ohne Tanwîn */
+function formNorm(t){ return stripArabicDiacritics(String(t || "")).replace(/^ال/, "").trim(); }
+const _BOOK_FORMS = new Set(
+  Object.entries(LESSONS).filter(([k]) => k !== "Grammatik").flatMap(([, ws]) => ws)
+    .flatMap(w => [w.arabic, w.alt && w.alt.arabic, ...(w.plural ? w.plural.split("/") : [])])
+    .filter(Boolean).map(formNorm)
+);
+function formIsBook(form){ return _BOOK_FORMS.has(formNorm(form)); }
+/* Das Personen-Raster zu einem Wort (oder null) – passt auf alle vier Formen */
+function formenFor(arabic){
+  const n = formNorm(arabic);
+  return PERSONEN_FORMEN.find(p => FORM_SLOTS.some(s => formNorm(p[s.key]) === n)) || null;
+}
+/* HTML für das 4er-Raster; display = Funktion für die arabische Anzeige */
+function formenGridHtml(p, display){
+  const d = display || (t => t);
+  const cell = (s, i) => {
+    const book = formIsBook(p[s.key]);
+    return `<div class="fg-cell${book ? "" : " fg-extra"}"><span class="fg-label">${s.label}</span>`
+      + `<bdi class="fg-ar ar" dir="rtl">${d(p[s.key])}</bdi><span class="fg-de">${p.de[i]}</span>`
+      + (book ? "" : `<span class="fg-tag" title="Steht nicht in der Wörterliste des Buchs">ergänzt</span>`) + `</div>`;
+  };
+  return `<div class="formen-grid" aria-label="Formen: männlich und weiblich, Einzahl und Mehrzahl">${FORM_SLOTS.map(cell).join("")}</div>`;
+}

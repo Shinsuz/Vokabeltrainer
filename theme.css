@@ -1146,3 +1146,13 @@ body.has-overlay { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
 }
+
+/* ---------- Personen-Raster: männlich/weiblich × Einzahl/Mehrzahl ---------- */
+.formen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; margin-top: 0.45rem; max-width: 460px; direction: rtl; }
+.fg-cell { direction: ltr; position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.05rem; padding: 0.4rem 0.4rem 0.35rem; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.02); text-align: center; }
+.fg-cell.fg-extra { border-style: dashed; }
+.fg-label { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); font-weight: 700; }
+.fg-ar { font-family: var(--font-arabic); font-size: 1.2rem; color: var(--cream); line-height: 1.5; }
+.fg-de { font-size: 0.78rem; color: var(--text); }
+.fg-tag { font-size: 0.62rem; color: var(--gold-dim); font-style: italic; }
+.formen-note { font-size: 0.78rem; color: var(--text-dim); margin: 0.3rem 0 0; }

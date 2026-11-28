@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=19">
+<link rel="stylesheet" href="theme.css?v=20">
 <script src="vocab.js"></script>
 </head>
 <body class="bb-trainer page-glossar">
@@ -124,6 +124,21 @@ function rowHtml(w, withTags){
   const alt = w.alt ? `<span class="alt-line"><bdi>${/^ال/.test(stripHarakat(w.alt.arabic)) ? "mit ال" : "ohne ال"}</bdi>: <bdi class="ar" dir="rtl">${displayArabic(w.alt.arabic)}</bdi> – ${w.alt.german}</span>` : "";
   return `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(w.arabic)}</span><span class="de">${w.german}${alt}${pluralHtml(w)}${withTags ? catTags(w) : ""}</span></div>`;
 }
+/* Personen: männlich & weiblich (PERSONEN_FORMEN in vocab.js) – eigener Block im Glossar */
+function formenMatches(p){
+  if(!glossaryQuery) return true;
+  return FORM_SLOTS.some(s => glossaryNorm(p[s.key]).includes(glossaryQuery)) || p.de.some(d => glossaryNorm(d).includes(glossaryQuery));
+}
+function formenGroupHtml(){
+  if(typeof PERSONEN_FORMEN === "undefined") return "";
+  const list = PERSONEN_FORMEN.filter(formenMatches);
+  if(!list.length) return "";
+  return `<section class="glossary-group">
+    <h2 class="glossary-group-title">Personen: männlich &amp; weiblich<span class="count">${list.length}</span></h2>
+    <p class="formen-note">Alle vier Formen auf einen Blick. Gestrichelt und „ergänzt“ = steht nicht in der Wörterliste des Buchs.</p>
+    ${list.map(p => `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(p.m)}</span><span class="de">${p.de[0]} / ${p.de[1]}${formenGridHtml(p, displayArabic)}</span></div>`).join("")}
+  </section>`;
+}
 
 function buildTabs(){
   const wrap = document.getElementById("glossary-cat-tabs");
@@ -163,6 +178,7 @@ function render(){
       <h2 class="glossary-group-title">Alle Vokabeln<span class="count">${words.length}</span></h2>
       ${words.map(w => rowHtml(w, true)).join("")}
     </section>` : "";
+    html += formenGroupHtml();
   } else {
     html = groupHtml(glossaryFilter, CATEGORIES[glossaryFilter].de, CATEGORIES[glossaryFilter].ar);
   }
