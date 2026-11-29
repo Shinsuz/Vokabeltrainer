@@ -649,3 +649,68 @@ function formenGridHtml(p, display){
   };
   return `<div class="formen-grid" aria-label="Formen: männlich und weiblich, Einzahl und Mehrzahl">${FORM_SLOTS.map(cell).join("")}</div>`;
 }
+
+/* ---------- Verben: alle Formen der Vergangenheit ----------
+   Für die Verben aus dem Buch (alle nach dem Muster فَعَلَ) die zehn Formen,
+   die bis Lektion 16 vorkommen (ohne Dual – der kommt erst in Lektion 18).
+   Die arabischen Formen werden aus dem Stamm gebaut, das Deutsche ist von Hand
+   geschrieben. Formen, die so nicht in LESSONS stehen, gelten als „ergänzt“.
+   Wichtig: Verbformen immer MIT Haraket zeigen – ohne sehen ذَهَبْتَ / ذَهَبْتِ /
+   ذَهَبْتُ / ذَهَبَتْ alle gleich aus (ذهبت). */
+const VERB_PERSONEN = [
+  { key: "hu",      pron: "هُوَ",     de: "er",              end: "َ"    },
+  { key: "hum",     pron: "هُمْ",     de: "sie (m. Pl.)",    end: "ُوا"  },
+  { key: "hiya",    pron: "هِيَ",     de: "sie (f.)",        end: "َتْ"  },
+  { key: "hunna",   pron: "هُنَّ",    de: "sie (f. Pl.)",    end: "ْنَ"  },
+  { key: "anta",    pron: "أَنْتَ",   de: "du (m.)",         end: "ْتَ"  },
+  { key: "antum",   pron: "أَنْتُمْ", de: "ihr (m.)",        end: "ْتُمْ" },
+  { key: "anti",    pron: "أَنْتِ",   de: "du (f.)",         end: "ْتِ"  },
+  { key: "antunna", pron: "أَنْتُنَّ", de: "ihr (f.)",        end: "ْتُنَّ" },
+  { key: "ana",     pron: "أَنَا",    de: "ich",             end: "ْتُ"  },
+  { key: "nahnu",   pron: "نَحْنُ",   de: "wir",             end: "ْنَا" },
+];
+/* Zeilen der Tabelle: links Einzahl, rechts der passende Plural */
+const VERB_ZEILEN = [["hu", "hum"], ["hiya", "hunna"], ["anta", "antum"], ["anti", "antunna"], ["ana", "nahnu"]];
+/* Formen, die man leicht verwechselt – daraus kommen die falschen Antworten */
+const VERB_VERWECHSLER = [["anta", "anti", "ana", "hiya"], ["hunna", "nahnu"], ["antum", "antunna"], ["hu", "hum"]];
+const VERB_FORMEN = [
+  { stem: "ذَهَب", inf: "ذَهَبَ", bed: "gehen", de: {
+    hu: "er ging", hum: "sie gingen (m.)", hiya: "sie ging", hunna: "sie gingen (f.)",
+    anta: "du gingst (m.)", antum: "ihr gingt (m.)", anti: "du gingst (f.)", antunna: "ihr gingt (f.)",
+    ana: "ich ging", nahnu: "wir gingen" } },
+  { stem: "خَرَج", inf: "خَرَجَ", bed: "hinausgehen", de: {
+    hu: "er ging hinaus", hum: "sie gingen hinaus (m.)", hiya: "sie ging hinaus", hunna: "sie gingen hinaus (f.)",
+    anta: "du gingst hinaus (m.)", antum: "ihr gingt hinaus (m.)", anti: "du gingst hinaus (f.)", antunna: "ihr gingt hinaus (f.)",
+    ana: "ich ging hinaus", nahnu: "wir gingen hinaus" } },
+  { stem: "جَلَس", inf: "جَلَسَ", bed: "sitzen, sich setzen", de: {
+    hu: "er saß", hum: "sie saßen (m.)", hiya: "sie saß", hunna: "sie saßen (f.)",
+    anta: "du saßest (m.)", antum: "ihr saßt (m.)", anti: "du saßest (f.)", antunna: "ihr saßt (f.)",
+    ana: "ich saß", nahnu: "wir saßen" } },
+  { stem: "رَجَع", inf: "رَجَعَ", bed: "zurückkehren", de: {
+    hu: "er kehrte zurück", hum: "sie kehrten zurück (m.)", hiya: "sie kehrte zurück", hunna: "sie kehrten zurück (f.)",
+    anta: "du kehrtest zurück (m.)", antum: "ihr kehrtet zurück (m.)", anti: "du kehrtest zurück (f.)", antunna: "ihr kehrtet zurück (f.)",
+    ana: "ich kehrte zurück", nahnu: "wir kehrten zurück" } },
+];
+function verbForm(v, personKey){ return (v.stem + VERB_PERSONEN.find(p => p.key === personKey).end).normalize("NFC"); }
+/* Vergleich MIT Haraket (nur Tatwil/Leerzeichen weg), sonst wären ذَهَبْتَ und ذَهَبَتْ gleich */
+function verbNorm(t){ return String(t || "").replace(/ـ/g, "").trim().normalize("NFC"); }
+const _BOOK_VERB_FORMS = new Set(
+  Object.entries(LESSONS).filter(([k]) => k !== "Grammatik").flatMap(([, ws]) => ws).map(w => verbNorm(w.arabic))
+);
+function verbFormIsBook(form){ return _BOOK_VERB_FORMS.has(verbNorm(form)); }
+/* Die Verb-Tabelle zu einem Wort (oder null) – passt auf jede der zehn Formen */
+function verbFor(arabic){
+  const n = verbNorm(arabic);
+  return VERB_FORMEN.find(v => VERB_PERSONEN.some(p => verbForm(v, p.key) === n)) || null;
+}
+function verbTableHtml(v, markKey){
+  const cell = key => {
+    const p = VERB_PERSONEN.find(x => x.key === key), f = verbForm(v, key), book = verbFormIsBook(f);
+    return `<div class="vt-cell${book ? "" : " fg-extra"}${key === markKey ? " vt-mark" : ""}">`
+      + `<span class="vt-pron" dir="rtl">${p.pron}</span><bdi class="vt-ar" dir="rtl">${f}</bdi>`
+      + `<span class="fg-de">${v.de[key]}</span>${book ? "" : `<span class="fg-tag">ergänzt</span>`}</div>`;
+  };
+  return `<div class="verb-table" aria-label="Formen von ${v.inf} in der Vergangenheit">`
+    + `<div class="vt-head"><span>Einzahl</span><span>Mehrzahl</span></div>`
+    + VERB_ZEILEN.map(([a, b]) => cell(a) + cell(b)).join("") + `</div>`;
+}

@@ -1156,3 +1156,12 @@ body.has-overlay { overflow: hidden; }
 .fg-de { font-size: 0.78rem; color: var(--text); }
 .fg-tag { font-size: 0.62rem; color: var(--gold-dim); font-style: italic; }
 .formen-note { font-size: 0.78rem; color: var(--text-dim); margin: 0.3rem 0 0; }
+
+/* ---------- Verb-Tabelle (Vergangenheit): Einzahl | Mehrzahl ---------- */
+.verb-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; margin-top: 0.45rem; max-width: 460px; direction: rtl; }
+.vt-head { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; direction: rtl; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); font-weight: 700; text-align: center; }
+.vt-cell { direction: ltr; display: flex; flex-direction: column; align-items: center; padding: 0.3rem; border: 1px solid var(--line); border-radius: 10px; text-align: center; }
+.vt-cell.fg-extra { border-style: dashed; }
+.vt-cell.vt-mark { border-color: var(--gold-bright); background: var(--gold-soft); }
+.vt-pron { font-family: var(--font-arabic); font-size: 0.85rem; color: var(--text-dim); }
+.vt-ar { font-family: var(--font-arabic); font-size: 1.2rem; color: var(--cream); line-height: 1.5; }
