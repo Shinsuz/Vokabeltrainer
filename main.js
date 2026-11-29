@@ -1491,3 +1491,100 @@ const SATZANALYSE_LABELS = {
   "15": "Lektion 15",
   "16": "Lektion 16"
 };
+/* ==========================================================================
+   THEMEN — gezielt EINE Grammatikregel üben (im Grammatik-Trainer neben den
+   Lektionen auswählbar, Schlüssel "t:<id>").
+   - roles:    Rollen, die aus den vorhandenen Sätzen ALLER Lektionen abgefragt werden
+               (es wird nur diese Ebene geübt).
+   - derived:  "zarf" bzw. "irab" – die Aufgaben werden beim Laden aus den Sätzen
+               abgeleitet (satzanalyse.html), nichts wird in den Sätzen geändert.
+   - concepts: [Lektion, Index] verweist auf eine Regel aus SATZANALYSE (mit Quelle),
+               oder ein eigenes Objekt { term, explanation, quelle }.
+   - questions: Quizfragen nur für dieses Thema.
+   ========================================================================== */
+const GRAMMATIK_THEMEN = {
+  mubtada: {
+    label: "Mubtada & Khabar",
+    roles: ["Mubtada", "Khabar"],
+    concepts: [
+      { term: "Mubtada & Khabar – der Nominalsatz",
+        explanation: "Ein Nominalsatz besteht aus Mubtada (مُبْتَدَأ, Satzthema) und Khabar (خَبَر, Aussage darüber). Beide stehen im Nominativ (marfû'): الْبَيْتُ جَدِيدٌ (Das Haus ist neu). Ein 'ist' gibt es dabei nicht.",
+        quelle: "Lektion 1, Punkt 2, S. 6 und Lektion 4, Punkt 1, S. 13 – Begriffe ergänzt" },
+      ["13", 15]
+    ]
+  },
+  idafa: {
+    label: "Idafa: Mudaf & Mudaf ilaihi",
+    roles: ["Mudaf", "Mudaf ilaihi"],
+    concepts: [["5", 0], ["5", 1], ["10", 1], ["14", 7]]
+  },
+  jarr: {
+    label: "Harf Jarr & Majrur",
+    roles: ["Harful Jarr", "Majrur"],
+    concepts: [["4", 1], ["10", 5], ["9b", 3]]
+  },
+  naat: {
+    label: "Na't & Man'ut (Adjektiv)",
+    roles: ["Na't", "Man'ut"],
+    concepts: [["9a", 0], ["9a", 1], ["9a", 2], ["9a", 3], ["9b", 2]]
+  },
+  fiil: {
+    label: "Fi'l & Fa'il (Verbalsatz)",
+    roles: ["Fi'l", "Fa'il"],
+    concepts: [
+      { term: "Fi'l & Fa'il – der Verbalsatz",
+        explanation: "Beginnt ein Satz mit einem Verb (فِعْل), ist es ein Verbalsatz. Wer die Handlung ausführt, ist der Fa'il (فَاعِل); er steht im Nominativ (marfû'): ذَهَبَ الطَّالِبُ (Der Student ging).",
+        quelle: "Lektion 12, Punkt 2, S. 41 – Begriffe ergänzt" },
+      ["12", 4]
+    ]
+  },
+  zarf: {
+    label: "Zarf: Ort & Zeit (ظَرْف)",
+    derived: "zarf",
+    concepts: [
+      { term: "Zarf (ظَرْف) – Ort oder Zeit",
+        explanation: "Ein Zarf ist ein Nomen, das sagt, WO (ظَرْفُ مَكَانٍ, Ort) oder WANN (ظَرْفُ زَمَانٍ, Zeit) etwas ist oder geschieht. Ort: أَمَامَ (vor), خَلْفَ (hinter), تَحْتَ (unter), عِنْدَ (bei), هُنَا (hier), هُنَاكَ (dort). Zeit: قَبْلَ (vor), بَعْدَ (nach), الآنَ (jetzt).",
+        quelle: "Lektion 8, Punkt 3, S. 28 und Lektion 15, Punkt 4, S. 56 – Einteilung in Ort und Zeit ergänzt" },
+      { term: "Zarf + Mudaf ilaihi",
+        explanation: "أَمَامَ، خَلْفَ، تَحْتَ، عِنْدَ، قَبْلَ und بَعْدَ sind Mudâf: Das Wort danach ist Mudâf ilaihi und steht im Genitiv (Kasra): خَلْفَ الْمَسْجِدِ (hinter der Moschee), قَبْلَ الصَّلَاةِ (vor dem Gebet).",
+        quelle: "Lektion 8, Punkt 3, S. 28; Lektion 15, Punkt 4, S. 56" },
+      { term: "Zustand: Der Zarf ist mansûb",
+        explanation: "Ein veränderlicher Zarf steht im Akkusativ (mansûb) und endet auf Fatha: أَمَامَ، خَلْفَ، تَحْتَ، عِنْدَ، قَبْلَ، بَعْدَ. Man sagt: مَنْصُوبٌ عَلَى الظَّرْفِيَّةِ (mansûb, weil er ein Zarf ist).",
+        quelle: null },
+      { term: "Unveränderlich: الآنَ، هُنَا، هُنَاكَ",
+        explanation: "الآنَ (jetzt), هُنَا (hier) und هُنَاكَ (dort) sind mabnī – ihre Endung ändert sich nie. Als Zarf stehen sie an der Stelle eines mansûb-Wortes: فِي مَحَلِّ نَصْبٍ (mahallan mansûb). Sie haben kein Mudâf ilaihi.",
+        quelle: null },
+      { term: "Achtung: Präposition davor",
+        explanation: "Steht eine Präposition direkt davor, ist das Wort kein Zarf mehr, sondern majrûr: مِنْ بَعْدِ الدَّرْسِ (nach der Stunde), مِنْ عِنْدِ الْمُدِيرِ (vom Direktor). Die Endung wird dann Kasra.",
+        quelle: null },
+      { term: "Mit angehängtem Pronomen",
+        explanation: "Ein Zarf kann ein Possessivsuffix bekommen: عِنْدِي (bei mir), أَمَامَهُ (vor ihm), بَعْدَكَ (nach dir). Das Suffix ist dann das Mudâf ilaihi (mahallan majrûr) – ein Wort danach braucht es nicht.",
+        quelle: null }
+    ],
+    questions: [
+      { type: "tf", statement: "Nach <span class='ar'>قَبْلَ</span> und <span class='ar'>بَعْدَ</span> steht das Nomen im Genitiv (Kasra).", correct: true,
+        explanation: "قَبْلَ und بَعْدَ sind immer Mudâf, das folgende Nomen ist Mudâf ilaihi (Lektion 15, Punkt 4)." },
+      { type: "tf", statement: "<span class='ar'>أَمَامَ</span> steht im Nominativ (marfû').", correct: false,
+        explanation: "Ein Zarf steht im Akkusativ (mansûb) – deshalb das Fatha am Ende: أَمَامَ." },
+      { type: "tf", statement: "<span class='ar'>الآنَ</span> ist mabnī – seine Endung ändert sich nie.", correct: true,
+        explanation: "الآنَ ist ein unveränderlicher Zarf der Zeit (mabnī, في محل نصب)." },
+      { type: "mc", question: "In <span class='ar'>مِنْ بَعْدِ الدَّرْسِ</span> – was ist <span class='ar'>بَعْدِ</span>?",
+        choices: ["Zarf, mansûb", "majrûr nach der Präposition مِنْ", "Mubtada", "Fi'l"],
+        correct: "majrûr nach der Präposition مِنْ",
+        explanation: "Steht eine Präposition davor, ist das Wort kein Zarf mehr, sondern majrûr (Kasra)." }
+    ]
+  },
+  irab: {
+    label: "I'rab & Mahall",
+    derived: "irab",
+    concepts: [["4", 0], ["4", 1], ["11", 0], ["11", 1], ["11", 2], ["11", 4], ["11", 5],
+      { term: "Wann ist ein Wort marfû', majrûr oder mansûb?",
+        explanation: "Mubtada, Khabar und Fa'il sind marfû'. Nach einer Präposition und als Mudâf ilaihi ist ein Wort majrûr. Ein Zarf (أَمَامَ، قَبْلَ …) und das Objekt sind mansûb. Ein Na't (Adjektiv) hat denselben Fall wie sein Man'ut. Ist das Wort mabnī, sagt man stattdessen mahallan marfû' / majrûr / mansûb.",
+        quelle: null },
+      { term: "أَيْنَ، مَتَى، هُنَا، هُنَاكَ als Khabar",
+        explanation: "In أَيْنَ الْبَيْتُ؟ oder الْكِتَابُ هُنَا steht das mabnī-Wort an der Stelle eines Zarf – es ist deshalb mahallan mansûb (فِي مَحَلِّ نَصْبٍ), nicht marfû'.",
+        quelle: null }
+    ]
+  }
+};
+const GRAMMATIK_THEMEN_ORDER = ["mubtada", "idafa", "jarr", "naat", "fiil", "zarf", "irab"];

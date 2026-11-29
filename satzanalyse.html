@@ -85,6 +85,12 @@
 .rs-sub{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
 .rs-wrong ul{margin:0;padding-left:1.1rem;line-height:1.6;color:var(--text);text-align:left}
 .rs-kind{font-size:.75rem;color:var(--text-dim);margin-right:.3rem}
+.theme-head{grid-column:1/-1;width:100%;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:.6rem 0 .1rem;padding-top:.5rem;border-top:1px solid var(--line)}
+.theme-pill{border-style:dashed}
+.why-box{width:100%;max-width:560px;text-align:left;background:var(--wrong-soft);border:1px solid rgba(240,143,115,.4);border-radius:12px;padding:.6rem .8rem;font-size:.92rem;line-height:1.6;color:var(--text)}
+.why-title{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wrong);margin-bottom:.2rem}
+.why-box ul{margin:0;padding-left:1.1rem}
+.why-box .rs-rules{margin-top:.45rem}
 .rs-wrong li{margin-bottom:.45rem}
 .rs-rules{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.25rem}
 .rs-rule-link{background:var(--gold-soft);border:1px solid var(--line-strong);color:var(--gold-bright);border-radius:999px;padding:.25rem .7rem;font:600 .8rem var(--font-main);cursor:pointer;text-align:left;line-height:1.4;min-height:32px}
@@ -209,8 +215,11 @@ function arInline(text){
 function pickRandom(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
 function uniq(arr){ return [...new Set(arr.filter(Boolean))]; }
 function isPunct(t){ return /^[.،؟!?,:;]+$/.test(String(t).trim()); }
+function isThemeKey(key){ return typeof key === "string" && key.startsWith("t:"); }
+function themeOf(key){ return (isThemeKey(key) && typeof GRAMMATIK_THEMEN !== "undefined") ? GRAMMATIK_THEMEN[key.slice(2)] : null; }
 function lessonLabel(key){
   if(key === "alle") return "Alle Lektionen";
+  if(isThemeKey(key)){ const t = themeOf(key); return t ? "Thema: " + t.label : key; }
   return (typeof SATZANALYSE_LABELS !== "undefined" && SATZANALYSE_LABELS[key]) || `Lektion ${key}`;
 }
 
@@ -265,11 +274,203 @@ function pluralText(p, plural){
   return p.satz.map(t => typeof t === "string" ? t : (plural ? t[1] : t[0])).join(" ").replace(/\s+([.،؟!?])/g, "$1");
 }
 
+/* ==========================================================================
+   THEMEN-AUFGABEN (Daten: GRAMMATIK_THEMEN in main.js)
+   Alles wird aus den vorhandenen Sätzen abgeleitet – in main.js ändert sich nichts.
+   ========================================================================== */
+function arKey(t){ return stripArabicDiacritics(String(t || "")).replace(/[أإآٱ]/g, "ا").replace(/[^ء-ي]/g, ""); }
+/* Zarf: feste Liste (normalisiert). mudaf = hat ein Mudaf ilaihi danach */
+/* Schlüssel MIT Hamza-Form (sonst wäre إِمَامٌ = أَمَامَ) */
+function zKey(t){ return stripArabicDiacritics(String(t || "")).replace(/آ/g, "ا").replace(/[^ء-ي]/g, ""); }
+const ZARF_WORDS = {
+  "أمام": { art: "makan", mudaf: true }, "خلف": { art: "makan", mudaf: true }, "تحت": { art: "makan", mudaf: true },
+  "عند":  { art: "makan", mudaf: true }, "هنا": { art: "makan", mudaf: false }, "هناك": { art: "makan", mudaf: false },
+  "قبل":  { art: "zaman", mudaf: true }, "بعد": { art: "zaman", mudaf: true }, "الان": { art: "zaman", mudaf: false }
+};
+const ZARF_SUFFIXES = ["ي", "ك", "ه", "ها", "نا", "كم", "كن", "هم", "هن"];
+/* Liefert { art, mudaf, suffix } oder null – nur exakte Formen (kein startsWith!) */
+function zarfInfo(text){
+  const k = zKey(text);
+  if(ZARF_WORDS[k]) return { ...ZARF_WORDS[k], suffix: false };
+  for(const suf of ZARF_SUFFIXES){
+    const base = k.slice(0, -suf.length);
+    if(k.endsWith(suf) && ZARF_WORDS[base] && ZARF_WORDS[base].mudaf) return { ...ZARF_WORDS[base], suffix: true };
+  }
+  return null;
+}
+/* Präpositionen MIT Vokalen (sonst wäre مَنْ „wer“ = مِنْ „von“) */
+const JARR_WORDS = new Set(["فِي", "مِنْ", "مِنَ", "مِنِ", "إِلَى", "عَلَى", "عَنْ", "عَنِ"]);
+function allTags(w){ return Object.values(w.tags || {}); }
+function hasTag(w, ...roles){ return allTags(w).some(t => roles.includes(t)); }
+function isJarr(w){ return hasTag(w, "Harful Jarr") || JARR_WORDS.has(String(w.text).trim()); }
+function allSentences(){
+  const out = [];
+  Object.keys(SATZANALYSE).sort(lessonKeySort).forEach(k => (SATZANALYSE[k].sentences || []).forEach(sn => out.push({ lesson: k, s: sn })));
+  return out;
+}
+function themeItem(key, sn, words, extraKey){
+  const sk = sn.s.words.map(w => w.text).join("|");
+  return { kind: "satzbau", key: "th:" + key.slice(2) + ":" + sk + (extraKey || ""), lesson: key, srcLesson: sn.lesson, words, translation: sn.s.translation };
+}
+function themeItems(key){
+  const t = themeOf(key);
+  if(!t) return [];
+  const items = (t.questions || []).map(q => ({ kind: q.type, key: "th:" + key.slice(2) + ":" + (q.question || q.statement), lesson: key, ...q }));
+  if(t.roles) allSentences().forEach(sn => {
+    /* nur die Rollen dieses Themas, je Wort die erste passende Ebene */
+    const words = sn.s.words.map(w => {
+      const role = Object.keys(w.tags || {}).sort((a, b) => a - b).map(l => w.tags[l]).find(r => t.roles.includes(r));
+      return { text: w.text, tags: role ? { 1: role } : {} };
+    });
+    if(new Set(words.map(w => w.tags[1]).filter(Boolean)).size >= 2) items.push(themeItem(key, sn, words));
+  });
+  if(t.derived === "zarf") items.push(...zarfItems(key));
+  if(t.derived === "irab") items.push(...irabItems(key));
+  /* doppelte Sätze (gleicher Wortlaut in mehreren Lektionen) nur einmal */
+  const seen = new Set();
+  return items.filter(i => !seen.has(i.key) && seen.add(i.key));
+}
+
+/* Zarf: Zarf makan / Zarf zaman / Mudaf ilaihi */
+function zarfItems(key){
+  const items = [];
+  const qSeen = new Set();
+  allSentences().forEach(sn => {
+    const src = sn.s.words;
+    const words = src.map(w => ({ text: w.text, tags: {} }));
+    let found = false;
+    src.forEach((w, i) => {
+      const z = zarfInfo(w.text);
+      if(!z) return;
+      if(i > 0 && isJarr(src[i - 1])) return;            // مِنْ بَعْدِ … → majrûr, kein Zarf
+      words[i].tags[1] = z.art === "makan" ? "Zarf makan" : "Zarf zaman";
+      words[i].why = z.mudaf
+        ? (z.art === "makan" ? "Ortsangabe – mansûb (Fatha)." : "Zeitangabe – mansûb (Fatha).") + (z.suffix ? " Das angehängte Pronomen ist sein Mudâf ilaihi." : " Das Wort danach ist sein Mudâf ilaihi (Genitiv).")
+        : (z.art === "makan" ? "Ortsangabe" : "Zeitangabe") + " – mabnī, steht an der Stelle eines mansûb-Wortes (mahallan mansûb).";
+      found = true;
+      if(z.mudaf && !z.suffix && src[i + 1] && !isJarr(src[i + 1])){
+        words[i + 1].tags[1] = "Mudaf ilaihi";
+        words[i + 1].why = "steht direkt nach dem Zarf und ist sein Mudâf ilaihi – deshalb im Genitiv (Kasra).";
+      }
+    });
+    if(!found) return;
+    const roles = new Set(words.map(w => w.tags[1]).filter(Boolean));
+    if(roles.size >= 2){ items.push(themeItem(key, sn, words)); return; }
+    /* nur eine Rolle (z. B. nur الآنَ) → als Frage „Ort oder Zeit?“ */
+    words.forEach(w => {
+      if(!w.tags[1] || !w.tags[1].startsWith("Zarf")) return;
+      const k = arKey(w.text);
+      if(qSeen.has(k)) return;
+      qSeen.add(k);
+      items.push({ kind: "mc", key: "th:zarf:q:" + k, lesson: key,
+        question: `Ist <span class='ar'>${escHtml(w.text)}</span> in „${escHtml(String(sn.s.translation).replace(/<[^>]+>/g, ""))}“ ein Zarf des Ortes oder der Zeit?`,
+        choices: ["Zarf des Ortes (ظَرْفُ مَكَانٍ)", "Zarf der Zeit (ظَرْفُ زَمَانٍ)"],
+        correct: w.tags[1] === "Zarf makan" ? "Zarf des Ortes (ظَرْفُ مَكَانٍ)" : "Zarf der Zeit (ظَرْفُ زَمَانٍ)",
+        explanation: w.why });
+    });
+  });
+  /* allgemeine „Ort oder Zeit?“-Fragen zu allen Zarf-Wörtern */
+  [["أَمَامَ","makan"],["خَلْفَ","makan"],["تَحْتَ","makan"],["عِنْدَ","makan"],["هُنَا","makan"],["هُنَاكَ","makan"],["قَبْلَ","zaman"],["بَعْدَ","zaman"],["الآنَ","zaman"]].forEach(([w, art]) => {
+    items.push({ kind: "mc", key: "th:zarf:oz:" + w, lesson: key,
+      question: `<span class='ar'>${w}</span> – Zarf des Ortes oder der Zeit?`,
+      choices: ["Zarf des Ortes (ظَرْفُ مَكَانٍ)", "Zarf der Zeit (ظَرْفُ زَمَانٍ)"],
+      correct: art === "makan" ? "Zarf des Ortes (ظَرْفُ مَكَانٍ)" : "Zarf der Zeit (ظَرْفُ زَمَانٍ)" });
+  });
+  return items;
+}
+
+/* I'rab & Mahall: Ebene 1 Mabni/Mu'rab, Ebene 2 der Fall (bzw. Mahall).
+   Lektion 11 ist von Hand getaggt und wird direkt übernommen. Sonst wird nach festen
+   Regeln abgeleitet; Sätze, bei denen eine Regel nicht sicher greift, werden ausgelassen. */
+const MABNI_WORDS = new Set(["ماذا","هذا","هذه","ذلك","تلك","هؤلاء","اولئك","هو","هي","هم","هن","انا","انت","انتم","انتن","نحن","الذي","التي","من","ما","اين","متى","هنا","هناك","الان","كيف"].map(arKey));
+/* Präposition + angehängtes Pronomen in EINEM Wort (لَكَ، لِي، فِيهِ، عَلَيْهِ …) – solche Sätze werden ausgelassen */
+const JARR_STEMS = ["ل", "ب", "في", "من", "على", "علي", "الى", "الي", "عن", "مع"].map(arKey);
+function isJarrPlusPronoun(text){
+  const k = arKey(text);
+  return ZARF_SUFFIXES.some(suf => k.endsWith(suf) && JARR_STEMS.includes(k.slice(0, -suf.length)));
+}
+/* مَعَ ist immer mansûb (wie ein Zarf), wird aber nicht als Zarf abgefragt */
+const ALWAYS_MANSUB = new Set(["مع"].map(arKey));
+/* mabnī-Wörter, die als Khabar/Zarf an der Stelle eines mansûb-Wortes stehen */
+const MAHALL_NASB = new Set(["اين","متى","هنا","هناك","الان"].map(arKey));
+let _VOCAB_KEYS = null;
+function vocabKey(t){ return arKey(t).replace(/^ال/, ""); }
+function inVocab(t){
+  if(!_VOCAB_KEYS){
+    _VOCAB_KEYS = new Set();
+    if(typeof LESSONS !== "undefined") Object.values(LESSONS).flat().forEach(w => [w.arabic, w.alt && w.alt.arabic, w.plural].filter(Boolean).forEach(a => String(a).split(/[\/\s]+/).forEach(x => _VOCAB_KEYS.add(vocabKey(x)))));
+  }
+  return _VOCAB_KEYS.has(vocabKey(t));
+}
+const CASE_ROLE = { marfu: ["Marfu", "Mahallan Marfu"], majrur: ["Majrur", "Mahallan Majrur"], mansub: ["Mansub", "Mahallan Mansub"] };
+const CASE_WHY = {
+  marfu: "ist Mubtada, Khabar oder Fa'il",
+  majrur: "steht nach einer Präposition oder ist Mudâf ilaihi",
+  mansub: "ist ein Zarf (Orts-/Zeitangabe) bzw. steht an dessen Stelle"
+};
+function deriveIrab(src){
+  const n = src.length, cases = new Array(n).fill(null), kinds = new Array(n).fill(null);
+  for(let i = 0; i < n; i++){
+    const w = src[i], k = arKey(w.text);
+    const tags = allTags(w);
+    if(!tags.length) continue;                                   // Füllwort (وَ، يَا …)
+    if(k === arKey("كَيْفَ")) return null;                        // umstritten – auslassen
+    if(hasTag(w, "Badal", "Mubdal minhu")) return null;
+    if(isJarrPlusPronoun(w.text)) return null;
+    /* Partikel davor angehängt (لِلْإِمَامِ، بِالْجَامِعَةِ، أَهَذَا) → auslassen */
+    if(/^[لب]ِ/.test(w.text)){
+      const rest = k.slice(1);
+      if(k.startsWith("لل") || rest.startsWith("ال") || MABNI_WORDS.has(rest) || inVocab(rest)) return null;
+    }
+    if(/^لَ/.test(w.text) && !inVocab(w.text)) return null;
+    if(/^أَ/.test(w.text) && (MABNI_WORDS.has(k.slice(1)) || inVocab(w.text.slice(2)))) return null;
+    if(hasTag(w, "Harful Jarr") || hasTag(w, "Fi'l")){ kinds[i] = "Mabni"; continue; }
+    if(JARR_WORDS.has(String(w.text).trim())){ kinds[i] = "Mabni"; continue; }
+    kinds[i] = MABNI_WORDS.has(k) ? "Mabni" : "Mu'rab";
+    const prev = src[i - 1];
+    const z = zarfInfo(w.text);
+    if(hasTag(w, "Majrur", "Mudaf ilaihi", "Mahallan Majrur") || (prev && isJarr(prev))
+       || (prev && (hasTag(prev, "Mudaf") || (zarfInfo(prev.text) && zarfInfo(prev.text).mudaf && !zarfInfo(prev.text).suffix)))){
+      cases[i] = "majrur";
+    } else if(hasTag(w, "Marfu", "Mahallan Marfu")) cases[i] = "marfu";
+    else if(hasTag(w, "Mansub", "Mahallan Mansub")) cases[i] = "mansub";
+    else if((z || ALWAYS_MANSUB.has(k)) && !(prev && isJarr(prev))) cases[i] = "mansub";
+    else if(hasTag(w, "Na't")){
+      let j = i - 1;
+      while(j >= 0 && !hasTag(src[j], "Man'ut")) j--;
+      if(j < 0 || !cases[j]) return null;
+      cases[i] = cases[j];
+    }
+    else if(MAHALL_NASB.has(k) && hasTag(w, "Khabar")) cases[i] = "mansub";
+    else if(hasTag(w, "Mubtada", "Khabar", "Fa'il")) cases[i] = "marfu";
+    else return null;                                            // unklar → Satz auslassen
+  }
+  return src.map((w, i) => {
+    if(!kinds[i]) return { text: w.text, tags: {} };
+    if(!cases[i]) return { text: w.text, tags: { 1: kinds[i] }, why: kinds[i] === "Mabni" ? "Partikel und Verben der Vergangenheit sind mabnī – ihre Endung ändert sich nie; sie haben hier keinen Mahall." : undefined };
+    const role = CASE_ROLE[cases[i]][kinds[i] === "Mabni" ? 1 : 0];
+    return { text: w.text, tags: { 1: kinds[i], 2: role },
+      why: (kinds[i] === "Mabni" ? "ist mabnī (Endung ändert sich nie) und " : "ist mu'rab und ") + CASE_WHY[cases[i]] + (kinds[i] === "Mabni" ? " – deshalb steht es nur an dieser Stelle (mahallan)." : ".") };
+  });
+}
+function irabItems(key){
+  const items = [];
+  allSentences().forEach(sn => {
+    if(sn.lesson === "11"){ items.push(themeItem(key, sn, sn.s.words.map(w => ({ text: w.text, tags: { ...(w.tags || {}) } })))); return; }
+    const words = deriveIrab(sn.s.words);
+    if(!words) return;
+    if(!words.some(w => w.tags[2])) return;
+    items.push(themeItem(key, sn, words));
+  });
+  return items;
+}
+
 /* ---------- Aufgaben je Lektion ---------- */
 let selectedLesson = "alle";
 const ITEM_CACHE = {};
 function itemsForLesson(key){
   if(ITEM_CACHE[key]) return ITEM_CACHE[key];
+  if(isThemeKey(key)) return (ITEM_CACHE[key] = themeItems(key));
   const l = SATZANALYSE[key] || {};
   const items = [];
   (l.questions || []).forEach(q => items.push({ kind: q.type, key: (q.type === "mc" ? "q:" + q.question : "t:" + q.statement), lesson: key, ...q }));
@@ -425,7 +626,7 @@ function updateLessonCounts(){
     const key = btn.dataset.key;
     const items = buildItems(key === "alle" ? Object.keys(SATZANALYSE) : [key]);
     const known = items.filter(isMastered).length;
-    const base = key === "alle" ? "Alle" : lessonLabel(key);
+    const base = key === "alle" ? "Alle" : (isThemeKey(key) && themeOf(key) ? themeOf(key).label : lessonLabel(key));
     btn.textContent = items.length ? `${base} · ${known}/${items.length}` : base;
   });
 }
@@ -588,6 +789,21 @@ function buildLessonTabs(){
     if(!hasContent) btn.title = "noch keine Inhalte in dieser Lektion";
     wrap.appendChild(btn);
   });
+  /* Themen: eine bestimmte Regel gezielt üben (Sätze aus allen Lektionen) */
+  if(typeof GRAMMATIK_THEMEN_ORDER !== "undefined"){
+    const head = document.createElement("div");
+    head.className = "theme-head";
+    head.textContent = "Gezielt eine Regel üben";
+    wrap.appendChild(head);
+    GRAMMATIK_THEMEN_ORDER.forEach(id => {
+      const key = "t:" + id;
+      const btn = document.createElement("button");
+      btn.className = "lesson-pill theme-pill" + (selectedLesson === key ? " active" : "");
+      btn.textContent = lessonLabel(key);
+      btn.dataset.key = key;
+      wrap.appendChild(btn);
+    });
+  }
 
   /* onclick statt addEventListener: buildLessonTabs() läuft mehrfach */
   wrap.onclick = e => {
@@ -670,7 +886,13 @@ function ruleSrcHtml(c){
   if(c.quelle === null) return `<div class="rule-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div>`;
   return `<div class="rule-src"><span aria-hidden="true">📖</span> Madina-Buch 1 (deutsch) · ${escHtml(c.quelle)}</div>`;
 }
-function lessonConcepts(key){ return (SATZANALYSE[key] && SATZANALYSE[key].concepts) || []; }
+function lessonConcepts(key){
+  if(isThemeKey(key)){
+    const t = themeOf(key);
+    return t ? (t.concepts || []).map(c => Array.isArray(c) ? ((SATZANALYSE[c[0]] || {}).concepts || [])[c[1]] : c).filter(Boolean) : [];
+  }
+  return (SATZANALYSE[key] && SATZANALYSE[key].concepts) || [];
+}
 function renderRuleIntro(){
   const cs = lessonConcepts(introState.key);
   const i = introState.idx;
@@ -1265,7 +1487,9 @@ const ROLE_COLORS = {
   "Gesunder Plural": "#ffd27a",
   "Gebrochener Plural": "#e07fa0",
   "Badal": "#7fe0a8",
-  "Mubdal minhu": "#e0b07f"
+  "Mubdal minhu": "#e0b07f",
+  "Zarf makan": "#5fc9e0",
+  "Zarf zaman": "#e09a5f"
 };
 /* Anzeigename inkl. arabischem Original — wird für Rollen-Buttons und
    zugewiesene Wort-Badges verwendet. Der kurze Schlüssel (links) bleibt
@@ -1297,7 +1521,9 @@ const ROLE_LABELS = {
   "Gesunder Plural": "Gesunder Plural (جمع سالم)",
   "Gebrochener Plural": "Gebrochener Plural (جمع تكسير)",
   "Badal": "Badal (بَدَل)",
-  "Mubdal minhu": "Mubdal minhu (مُبْدَلٌ مِنْهُ)"
+  "Mubdal minhu": "Mubdal minhu (مُبْدَلٌ مِنْهُ)",
+  "Zarf makan": "Zarf des Ortes (ظَرْفُ مَكَانٍ)",
+  "Zarf zaman": "Zarf der Zeit (ظَرْفُ زَمَانٍ)"
 };
 const ROLE_FALLBACK_PALETTE = ["#e5ba73", "#7fd6c2", "#7fa8e8", "#c98af0", "#f0a8c9", "#9ee87a", "#f0935a", "#f0e07a"];
 function roleColor(role, idx){
@@ -1333,7 +1559,9 @@ const ROLE_HINTS = {
   "Gesunder Plural": "Mehrzahl durch angehängte Endung: ـُونَ (männlich) oder ـَاتٌ (weiblich).",
   "Gebrochener Plural": "Mehrzahl, bei der sich das Wortgerüst ändert (z. B. تَاجِرٌ ← تُجَّارٌ).",
   "Badal": "Das Wort, das für ein anderes steht und dessen I'rab (Fall) übernimmt.",
-  "Mubdal minhu": "Das Wort, für das das Badal steht."
+  "Mubdal minhu": "Das Wort, für das das Badal steht.",
+  "Zarf makan": "Gibt an, WO etwas ist (أَمَامَ، خَلْفَ، تَحْتَ، عِنْدَ، هُنَا، هُنَاكَ). Steht im Akkusativ (mansûb).",
+  "Zarf zaman": "Gibt an, WANN etwas geschieht (قَبْلَ، بَعْدَ، الآنَ). Steht im Akkusativ (mansûb)."
 };
 function roleHelpHtml(roles){
   const items = roles.filter(r => ROLE_HINTS[r]).map(r => `<li><b style="color:${roleColor(r)}">${roleLabel(r)}</b> – ${ROLE_HINTS[r]}</li>`);
@@ -1610,6 +1838,23 @@ function checkSatzbau(){
   } else {
     feedback.innerText = "Nicht ganz — die richtige Zuordnung ist jetzt markiert.";
     feedback.className = "feedback bad";
+    /* Erklärung: für jedes falsch zugeordnete Wort, warum es diese Rolle hat */
+    const why = [];
+    satzbauState.words.forEach((w, i) => {
+      const tag = wordTag(w, lvl);
+      if(tag === undefined || satzbauState.assignments[lvl][i] === tag) return;
+      const hint = w.why || ROLE_HINTS[tag];
+      if(hint) why.push(`<li><bdi class="ar-inline" dir="rtl">${escHtml(w.text)}</bdi> ist <b style="color:${roleColor(tag)}">${roleLabel(tag)}</b>: ${arInline(hint)}</li>`);
+    });
+    if(why.length){
+      const box = document.createElement("div");
+      box.className = "why-box";
+      box.innerHTML = `<div class="why-title">Warum?</div><ul>${why.join("")}</ul>`;
+      const rr = rulesForItem(item);
+      if(rr.length) box.innerHTML += `<div class="rs-rules">${rr.map(r => `<button type="button" class="rs-rule-link" data-k="${escHtml(r.key)}" data-i="${r.idx}">Regel: ${arInline(lessonConcepts(r.key)[r.idx].term.replace(/^Regel:\s*/, ""))}</button>`).join("")}</div>`;
+      feedback.after(box);
+      box.querySelectorAll(".rs-rule-link").forEach(b => { b.onclick = () => { if(window.autoAdvance) autoAdvance(null); openRules({ only: [{ key: b.dataset.k, idx: Number(b.dataset.i) }] }); }; });
+    }
   }
   /* Letzte Ebene geprüft -> Ergebnis sofort speichern. Vorher wurde erst beim Klick auf
      "Nächste Frage" gezählt; wer stattdessen "Andere Aufgabe" oder eine andere Lektion
@@ -1622,7 +1867,8 @@ function checkSatzbau(){
   checkBtn.innerText = satzbauState.levelIndex < satzbauState.levels.length - 1 ? "Nächste Ebene ➔" : "Nächste Aufgabe ➔";
   checkBtn.disabled = false;
   /* Bei Fehlern länger stehen lassen: die richtige Zuordnung ist dann markiert */
-  if(window.autoAdvance) autoAdvance(checkBtn, levelCorrect ? AUTO_DELAY.ok : AUTO_DELAY.long);
+  /* mit Erklärung nicht automatisch weiter – man soll sie lesen können */
+  if(window.autoAdvance && !document.querySelector(".why-box")) autoAdvance(checkBtn, levelCorrect ? AUTO_DELAY.ok : AUTO_DELAY.long);
 }
 
 document.getElementById("shuffle-btn").addEventListener("click", () => { Sound.click(); nextCard(); });
