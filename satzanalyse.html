@@ -456,41 +456,65 @@ function verbEndingItems(key){
 
 /* Zarf: Zarf makan / Zarf zaman / Mudaf ilaihi */
 function zarfItems(key){
+  /* Zwei Schritte, nichts wird vorgegeben:
+     Ebene 1: Ist das Wort ein Zarf oder nicht? (dazu Mudaf ilaihi)
+     Ebene 2: Ist der Zarf eine Orts- oder eine Zeitangabe?
+     Dazu Sätze mit Präposition, aber ohne Zarf – damit „Zarf oder nicht?“ eine echte Frage ist. */
   const items = [];
   const qSeen = new Set();
+  const noZarf = [];
   allSentences().forEach(sn => {
     const src = sn.s.words;
-    const words = src.map(w => ({ text: w.text, tags: {} }));
+    const words = src.map(w => ({ text: w.text, tags: Object.keys(w.tags || {}).length ? { 1: "Kein Zarf" } : {} }));
     let found = false;
     src.forEach((w, i) => {
       const z = zarfInfo(w.text);
       if(!z) return;
       if(i > 0 && isJarr(src[i - 1])) return;            // مِنْ بَعْدِ … → majrûr, kein Zarf
-      words[i].tags[1] = z.art === "makan" ? "Zarf makan" : "Zarf zaman";
-      words[i].why = z.mudaf
-        ? (z.art === "makan" ? "Ortsangabe – mansûb (Fatha)." : "Zeitangabe – mansûb (Fatha).") + (z.suffix ? " Das angehängte Pronomen ist sein Mudâf ilaihi." : " Das Wort danach ist sein Mudâf ilaihi (Genitiv).")
-        : (z.art === "makan" ? "Ortsangabe" : "Zeitangabe") + " – mabnī, steht an der Stelle eines mansûb-Wortes (mahallan mansûb).";
+      const art = z.art === "makan" ? "Zarf makan" : "Zarf zaman";
+      words[i].tags = { 1: "Zarf", 2: art };
+      words[i].why = {
+        1: (z.mudaf ? "gibt an, wo oder wann etwas ist, und steht im Akkusativ (mansûb, Fatha)." : "gibt an, wo oder wann etwas ist; es ist mabnī und steht an der Stelle eines mansûb-Wortes (mahallan mansûb).")
+           + (z.suffix ? " Das angehängte Pronomen ist sein Mudâf ilaihi." : (z.mudaf ? " Das Wort danach ist sein Mudâf ilaihi." : "")),
+        2: z.art === "makan" ? "beantwortet die Frage WO? – also eine Ortsangabe." : "beantwortet die Frage WANN? – also eine Zeitangabe."
+      };
       found = true;
       if(z.mudaf && !z.suffix && src[i + 1] && !isJarr(src[i + 1])){
-        words[i + 1].tags[1] = "Mudaf ilaihi";
-        words[i + 1].why = "steht direkt nach dem Zarf und ist sein Mudâf ilaihi – deshalb im Genitiv (Kasra).";
+        words[i + 1].tags = { 1: "Mudaf ilaihi" };
+        words[i + 1].why = { 1: "steht direkt nach dem Zarf und ist sein Mudâf ilaihi – deshalb im Genitiv (Kasra)." };
       }
     });
-    if(!found) return;
-    const roles = new Set(words.map(w => w.tags[1]).filter(Boolean));
-    if(roles.size >= 2){ items.push(themeItem(key, sn, words)); return; }
-    /* nur eine Rolle (z. B. nur الآنَ) → als Frage „Ort oder Zeit?“ */
+    if(!found){
+      /* Kandidat für „kein Zarf“: Satz mit Präposition */
+      if(src.some(w => hasTag(w, "Harful Jarr")) && src.length <= 7) noZarf.push({ sn, words });
+      return;
+    }
+    if(words.filter(w => w.tags[1]).length >= 2){
+      const l1 = ["Zarf", "Kein Zarf"];
+      if(words.some(w => w.tags[1] === "Mudaf ilaihi")) l1.push("Mudaf ilaihi");
+      items.push({ ...themeItem(key, sn, words), key: "th:zarf2:" + sn.s.words.map(w => w.text).join("|"),
+        levelRoles: { 1: l1, 2: ["Zarf makan", "Zarf zaman"] } });
+      return;
+    }
+    /* nur ein einziges Wort im Satz → Frage „Ort oder Zeit?“ (die Antwort ist nicht vorgegeben) */
     words.forEach(w => {
-      if(!w.tags[1] || !w.tags[1].startsWith("Zarf")) return;
+      if(w.tags[1] !== "Zarf") return;
       const k = arKey(w.text);
       if(qSeen.has(k)) return;
       qSeen.add(k);
-      items.push({ kind: "mc", key: "th:zarf:q:" + k, lesson: key,
+      items.push({ kind: "mc", key: "th:zarf2:q:" + k, lesson: key,
         question: `Ist <span class='ar'>${escHtml(w.text)}</span> in „${escHtml(String(sn.s.translation).replace(/<[^>]+>/g, ""))}“ ein Zarf des Ortes oder der Zeit?`,
         choices: ["Zarf des Ortes (ظَرْفُ مَكَانٍ)", "Zarf der Zeit (ظَرْفُ زَمَانٍ)"],
-        correct: w.tags[1] === "Zarf makan" ? "Zarf des Ortes (ظَرْفُ مَكَانٍ)" : "Zarf der Zeit (ظَرْفُ زَمَانٍ)",
-        explanation: w.why });
+        correct: w.tags[2] === "Zarf makan" ? "Zarf des Ortes (ظَرْفُ مَكَانٍ)" : "Zarf der Zeit (ظَرْفُ زَمَانٍ)",
+        explanation: w.why[2] });
     });
+  });
+  /* Sätze ohne Zarf (mit فِي، عَلَى، مِنْ …): höchstens so viele wie Zarf-Sätze */
+  const nZarf = items.filter(i => i.kind === "satzbau").length;
+  shuffle(noZarf).slice(0, Math.max(8, Math.round(nZarf * 0.6))).forEach(({ sn, words }) => {
+    words.forEach(w => { if(w.tags[1]) w.why = { 1: "ist keine Orts- oder Zeitangabe im Sinne eines Zarf. Präpositionen wie فِي، عَلَى، مِنْ sind Harf Jarr, kein Zarf." }; });
+    items.push({ ...themeItem(key, sn, words), key: "th:zarf2:nz:" + sn.s.words.map(w => w.text).join("|"),
+      levelRoles: { 1: ["Zarf", "Kein Zarf"] } });
   });
   /* allgemeine „Ort oder Zeit?“-Fragen zu allen Zarf-Wörtern */
   [["أَمَامَ","makan"],["خَلْفَ","makan"],["تَحْتَ","makan"],["عِنْدَ","makan"],["هُنَا","makan"],["هُنَاكَ","makan"],["قَبْلَ","zaman"],["بَعْدَ","zaman"],["الآنَ","zaman"]].forEach(([w, art]) => {
@@ -1613,7 +1637,9 @@ const ROLE_COLORS = {
   "Badal": "#7fe0a8",
   "Mubdal minhu": "#e0b07f",
   "Zarf makan": "#5fc9e0",
-  "Zarf zaman": "#e09a5f"
+  "Zarf zaman": "#e09a5f",
+  "Zarf": "#7fd6c2",
+  "Kein Zarf": "#a39782"
 };
 /* Anzeigename inkl. arabischem Original — wird für Rollen-Buttons und
    zugewiesene Wort-Badges verwendet. Der kurze Schlüssel (links) bleibt
@@ -1647,7 +1673,9 @@ const ROLE_LABELS = {
   "Badal": "Badal (بَدَل)",
   "Mubdal minhu": "Mubdal minhu (مُبْدَلٌ مِنْهُ)",
   "Zarf makan": "Zarf des Ortes (ظَرْفُ مَكَانٍ)",
-  "Zarf zaman": "Zarf der Zeit (ظَرْفُ زَمَانٍ)"
+  "Zarf zaman": "Zarf der Zeit (ظَرْفُ زَمَانٍ)",
+  "Zarf": "Zarf (ظَرْف)",
+  "Kein Zarf": "kein Zarf"
 };
 const ROLE_FALLBACK_PALETTE = ["#e5ba73", "#7fd6c2", "#7fa8e8", "#c98af0", "#f0a8c9", "#9ee87a", "#f0935a", "#f0e07a"];
 function roleColor(role, idx){
@@ -1684,8 +1712,10 @@ const ROLE_HINTS = {
   "Gebrochener Plural": "Mehrzahl, bei der sich das Wortgerüst ändert (z. B. تَاجِرٌ ← تُجَّارٌ).",
   "Badal": "Das Wort, das für ein anderes steht und dessen I'rab (Fall) übernimmt.",
   "Mubdal minhu": "Das Wort, für das das Badal steht.",
-  "Zarf makan": "Gibt an, WO etwas ist (أَمَامَ، خَلْفَ، تَحْتَ، عِنْدَ، هُنَا، هُنَاكَ). Steht im Akkusativ (mansûb).",
-  "Zarf zaman": "Gibt an, WANN etwas geschieht (قَبْلَ، بَعْدَ، الآنَ). Steht im Akkusativ (mansûb)."
+  "Zarf makan": "Beantwortet die Frage WO? – eine Ortsangabe.",
+  "Zarf zaman": "Beantwortet die Frage WANN? – eine Zeitangabe.",
+  "Zarf": "Ein Nomen, das angibt, wo oder wann etwas ist oder geschieht. Es steht im Akkusativ (mansûb) bzw. an der Stelle eines mansûb-Wortes.",
+  "Kein Zarf": "Alle anderen Wörter: z. B. Mubtada, Khabar, Präpositionen (فِي، عَلَى …) oder Verben."
 };
 function roleHelpHtml(roles){
   const items = roles.filter(r => ROLE_HINTS[r]).map(r => `<li><b style="color:${roleColor(r)}">${roleLabel(r)}</b> – ${ROLE_HINTS[r]}</li>`);
@@ -1717,7 +1747,9 @@ function usableLevels(item){
   const list = [];
   for(let lvl = 1; lvl <= raw; lvl++){
     const roles = new Set(item.words.map(w => wordTag(w, lvl)).filter(r => r !== undefined));
-    if(roles.size >= 2) list.push(lvl);
+    /* levelRoles: diese Rollen stehen immer zur Wahl (auch wenn im Satz nur eine vorkommt) */
+    const fixed = item.levelRoles && item.levelRoles[lvl];
+    if(roles.size && (roles.size >= 2 || (fixed && fixed.length >= 2))) list.push(lvl);
   }
   return list.length ? list : [1];
 }
@@ -1830,7 +1862,7 @@ function renderSatzbauLevel(){
   satzbauState.selected = null;
   satzbauState.checked = false;
 
-  const roles = [...new Set(item.words.map(w => wordTag(w, level)).filter(r => r !== undefined))];
+  const roles = (item.levelRoles && item.levelRoles[level]) || [...new Set(item.words.map(w => wordTag(w, level)).filter(r => r !== undefined))];
   const levelHint = satzbauState.levels.length > 1
     ? `<div class="level-hint">Ebene ${satzbauState.levelIndex + 1} von ${satzbauState.levels.length} — ${roles.map(roleLabel).join(" · ")}</div>`
     : "";
@@ -1967,7 +1999,7 @@ function checkSatzbau(){
     satzbauState.words.forEach((w, i) => {
       const tag = wordTag(w, lvl);
       if(tag === undefined || satzbauState.assignments[lvl][i] === tag) return;
-      const hint = w.why || ROLE_HINTS[tag];
+      const hint = (w.why && typeof w.why === "object" ? w.why[lvl] : w.why) || ROLE_HINTS[tag];
       if(hint) why.push(`<li><bdi class="ar-inline" dir="rtl">${escHtml(w.text)}</bdi> ist <b style="color:${roleColor(tag)}">${roleLabel(tag)}</b>: ${arInline(hint)}</li>`);
     });
     if(why.length){
