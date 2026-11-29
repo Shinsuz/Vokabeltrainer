@@ -324,9 +324,25 @@ function themeItems(key){
     });
     if(new Set(words.map(w => w.tags[1]).filter(Boolean)).size >= 2) items.push(themeItem(key, sn, words));
   });
+  /* mehrere Ebenen (z. B. Na't-Übereinstimmung: Rolle, Geschlecht, Bestimmtheit, Fall).
+     Alle Rollen einer Ebene stehen immer zur Wahl – auch wenn beide Wörter gleich sind. */
+  if(t.levels) allSentences().forEach(sn => {
+    const words = sn.s.words.map(w => ({ text: w.text, tags: {} }));
+    const levelRoles = {};
+    let lv = 0;
+    t.levels.forEach(set => {
+      const found = sn.s.words.map(w => Object.values(w.tags || {}).find(r => set.includes(r)));
+      if(!found.some(Boolean)) return;
+      lv++;
+      found.forEach((r, i) => { if(r) words[i].tags[lv] = r; });
+      levelRoles[lv] = set;
+    });
+    if(lv < 2 || !words.some(w => w.tags[1])) return;
+    items.push({ ...themeItem(key, sn, words), levelRoles });
+  });
   if(t.derived === "zarf") items.push(...zarfItems(key));
   if(key === "t:fiil") items.push(...verbEndingItems(key));
-  const gen = { endung: endungItems, mudaffehler: mudafFehlerItems, genus: genusItems, pluralart: pluralArtItems, aql: aqlItems, hinweis: hinweisItems, luecken: lueckenItems, sonne: sonneItems, frage: frageItems }[t.derived];
+  const gen = { besitz: besitzItems, eigennamen: eigennamenItems, dies: diesItems, endung: endungItems, mudaffehler: mudafFehlerItems, genus: genusItems, pluralart: pluralArtItems, aql: aqlItems, hinweis: hinweisItems, luecken: lueckenItems, sonne: sonneItems, frage: frageItems }[t.derived];
   if(gen) items.push(...gen(key));
   if(t.derived === "irab") items.push(...irabItems(key));
   /* doppelte Sätze (gleicher Wortlaut in mehreren Lektionen) nur einmal */
@@ -341,6 +357,64 @@ function mcItem(key, id, question, choices, correct, explanation){
 const arSpan = t => `<span class='ar'>${escHtml(t)}</span>`;
 function vocabWords(){ return typeof LESSONS === "undefined" ? [] : Object.entries(LESSONS).filter(([k]) => k !== "Grammatik").flatMap(([, ws]) => ws); }
 
+/* ---------- Besitz: لِ (untrennbar) / عِنْدَ (trennbar) / مَعَ ---------- */
+function besitzItems(key){
+  const items = [];
+  const P = [["ich habe", "لِي", "عِنْدِي"], ["du hast", "لَكَ", "عِنْدَكَ"], ["er hat", "لَهُ", "عِنْدَهُ"], ["sie hat", "لَهَا", "عِنْدَهَا"]];
+  const untrennbar = [["أَخٌ","einen Bruder"],["أُخْتٌ","eine Schwester"],["ابْنٌ","einen Sohn"],["بِنْتٌ","eine Tochter"],["عَمٌّ","einen Onkel (Bruder des Vaters)"],["خَالٌ","einen Onkel (Bruder der Mutter)"],["فَمٌ","einen Mund"],["رَأْسٌ","einen Kopf"]];
+  const trennbar = [["قَلَمٌ","einen Stift"],["كِتَابٌ","ein Buch"],["سَيَّارَةٌ","ein Auto"],["دَفْتَرٌ","ein Heft"],["مِفْتَاحٌ","einen Schlüssel"],["سَاعَةٌ","eine Uhr"],["بَيْتٌ","ein Haus"],["مِنْدِيلٌ","ein Tuch"]];
+  [[untrennbar, true], [trennbar, false]].forEach(([list, li]) => list.forEach(([ar, de], n) => {
+    const p = P[n % P.length];
+    const right = (li ? p[1] : p[2]) + " " + ar, wrong = (li ? p[2] : p[1]) + " " + ar;
+    items.push(mcItem(key, "bz:" + ar, `„${p[0][0].toUpperCase() + p[0].slice(1)} ${de}.“ – wie sagt man das?`, [arSpan(right), arSpan(wrong)], arSpan(right),
+      li ? "Verwandte und Körperteile sind untrennbar → لِ (Lektion 10, Punkt 4)." : "Dinge kann man weggeben, sie sind trennbar → عِنْدَ (Lektion 10, Punkt 3)."));
+  }));
+  items.push(mcItem(key, "bz:inda-maa1", `${arSpan("الْمُدَرِّسُ عِنْدَ الْمُدِيرِ")} – was ist gemeint?`,
+    ["Der Lehrer ist beim Direktor (in dessen Büro).", "Der Lehrer ist irgendwo mit dem Direktor zusammen."],
+    "Der Lehrer ist beim Direktor (in dessen Büro).", "عِنْدَ legt den Ort fest, مَعَ nicht (Lektion 10, Punkt 7)."));
+  items.push(mcItem(key, "bz:inda-maa2", `${arSpan("الْمُدَرِّسُ مَعَ الْمُدِيرِ")} – was ist gemeint?`,
+    ["Der Lehrer ist irgendwo mit dem Direktor zusammen.", "Der Lehrer ist beim Direktor (in dessen Büro)."],
+    "Der Lehrer ist irgendwo mit dem Direktor zusammen.", "مَعَ legt den Ort nicht fest (Lektion 10, Punkt 7)."));
+  items.push(mcItem(key, "bz:li-mir", "Wie heißt „gehört mir“?", [arSpan("لِي"), arSpan("لَي"), arSpan("لَكَ"), arSpan("لِيَ")], arSpan("لِي"),
+    "لِ bekommt vor Pronomen ein Fatha (لَكَ، لَهُ، لَهَا) – nur bei „mir“ bleibt es Kasra: لِي."));
+  items.push(mcItem(key, "bz:ma", `${arSpan("مَا عِنْدِي سَيَّارَةٌ")} bedeutet …`, ["Ich habe kein Auto.", "Was ist mein Auto?", "Ich habe ein Auto.", "Wo ist mein Auto?"], "Ich habe kein Auto.",
+    "مَا wird hier als Verneinung gebraucht (Lektion 10, Punkt 9)."));
+  return items;
+}
+/* ---------- Eigennamen & Tanwîn ---------- */
+function eigennamenItems(key){
+  const groups = [
+    [["مُحَمَّدٌ","مُحَمَّدُ"],["حَامِدٌ","حَامِدُ"],["بِلَالٌ","بِلَالُ"],["عَلِيٌّ","عَلِيُّ"]], "Männlicher arabischer Name – mit Tanwîn (es heißt trotzdem nicht „ein …“).",
+    [["آمِنَةُ","آمِنَةٌ"],["مَرْيَمُ","مَرْيَمٌ"],["فَاطِمَةُ","فَاطِمَةٌ"],["خَدِيجَةُ","خَدِيجَةٌ"],["زَيْنَبُ","زَيْنَبٌ"]], "Weiblicher Name – kein Tanwîn.",
+    [["حَمْزَةُ","حَمْزَةٌ"],["أُسَامَةُ","أُسَامَةٌ"],["مُعَاوِيَةُ","مُعَاوِيَةٌ"]], "Männlicher Name mit ة-Endung – kein Tanwîn.",
+    [["إِبْرَاهِيمُ","إِبْرَاهِيمٌ"],["إِسْمَاعِيلُ","إِسْمَاعِيلٌ"],["يُوسُفُ","يُوسُفٌ"],["لَنْدَنُ","لَنْدَنٌ"],["بَاكِسْتَانُ","بَاكِسْتَانٌ"]], "Nicht-arabischer Name – kein Tanwîn.",
+    [["نُوحٌ","نُوحُ"],["لُوطٌ","لُوطُ"]], "Nicht-arabisch, aber männlich mit nur drei Buchstaben (der zweite mit Sukûn) – deshalb doch mit Tanwîn."
+  ];
+  const items = [];
+  for(let g = 0; g < groups.length; g += 2) groups[g].forEach(([right, wrong]) =>
+    items.push(mcItem(key, "en:" + right, "Welche Form ist richtig?", [arSpan(right), arSpan(wrong)], arSpan(right), groups[g + 1])));
+  return items;
+}
+/* ---------- هَذَا كِتَابٌ (Satz) oder هَذَا الْكِتَابُ (nur „dieses Buch“)? ---------- */
+function diesItems(key){
+  const N = [["هَذَا","كِتَابٌ","الْكِتَابُ","ein Buch","dieses Buch","Buch"],["هَذَا","قَلَمٌ","الْقَلَمُ","ein Stift","dieser Stift","Stift"],
+    ["هَذَا","بَيْتٌ","الْبَيْتُ","ein Haus","dieses Haus","Haus"],["هَذَا","وَلَدٌ","الْوَلَدُ","ein Junge","dieser Junge","Junge"],
+    ["هَذَا","رَجُلٌ","الرَّجُلُ","ein Mann","dieser Mann","Mann"],["هَذَا","طَالِبٌ","الطَّالِبُ","ein Student","dieser Student","Student"],
+    ["هَذِهِ","سَيَّارَةٌ","السَّيَّارَةُ","ein Auto","dieses Auto","Auto"],["هَذِهِ","سَاعَةٌ","السَّاعَةُ","eine Uhr","diese Uhr","Uhr"],
+    ["هَذِهِ","مَدْرَسَةٌ","الْمَدْرَسَةُ","eine Schule","diese Schule","Schule"]];
+  const items = [];
+  N.forEach(([d, ind, def, deInd, deDef]) => {
+    const satz = `Dies ist ${deInd}.`, nur = `nur „${deDef}“ – noch kein Satz`;
+    items.push(mcItem(key, "di:a:" + ind, `Was bedeutet ${arSpan(d + " " + ind)}?`, [satz, nur], satz, "Ohne ال ist das Nomen das Khabar: ein ganzer Satz."));
+    items.push(mcItem(key, "di:b:" + def, `Was bedeutet ${arSpan(d + " " + def)}?`, [nur, satz], nur, "Mit ال gehört das Nomen zum Hinweiswort: „dies …“. Für einen Satz fehlt noch die Aussage (Khabar), z. B. … جَدِيدٌ (Lektion 8, Punkt 1)."));
+    const adj = d === "هَذَا" ? ["جَدِيدٌ","الْجَدِيدُ","neu"] : ["جَدِيدَةٌ","الْجَدِيدَةُ","neu"];
+    const G = deDef.charAt(0).toUpperCase() + deDef.slice(1);
+    items.push(mcItem(key, "di:c:" + def, `„${G} ist ${adj[2]}.“ – wie heißt das?`,
+      [arSpan(`${d} ${def} ${adj[0]}`), arSpan(`${d} ${ind} ${adj[0]}`), arSpan(`${d} ${def} ${adj[1]}`)], arSpan(`${d} ${def} ${adj[0]}`),
+      `${d} ${def} = „${deDef}“, dazu die Aussage ${adj[0]} („ist ${adj[2]}“). Ohne ال (${d} ${ind} ${adj[0]}) hieße es „Dies ist ${deInd.startsWith("eine") ? "eine neue" : "ein neues/neuer"} …“; mit ${adj[1]} fehlt die Aussage.`));
+  });
+  return items;
+}
 /* Die richtige Endung (Schlüssel L4/L5: „Lies und schreibe mit der richtigen Endung“).
    Fall aus der I'rab-Ableitung; angeboten werden die drei Endungen desselben Worts. */
 const ENDS_DEF = { marfu: "ُ", majrur: "ِ", mansub: "َ" };

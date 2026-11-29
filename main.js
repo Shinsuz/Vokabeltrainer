@@ -1989,5 +1989,50 @@ Object.assign(GRAMMATIK_THEMEN, {
     concepts: [["5", 0], ["5", 1], ["14", 7]]
   }
 });
-const GRAMMATIK_THEMEN_ORDER = ["mubtada", "fiil", "idafa", "jarr", "naat", "relativ", "zarf", "irab", "endung", "mudaffehler",
-  "bestimmt", "sonne", "genus", "numerus", "aql", "hinweis", "suffixe", "frage"];
+/* Große Regeln aus den Lektionen, die ein eigenes Thema bekommen */
+Object.assign(GRAMMATIK_THEMEN, {
+  kasus: {
+    label: "Fall: Marfû' & Majrûr",
+    roles: ["Marfu", "Majrur"],
+    concepts: [["4", 0], ["4", 1], ["5", 1], ["5", 6], ["9a", 3], ["8", 1]]
+  },
+  kongruenz: {
+    label: "Adjektiv: Übereinstimmung (Na't)",
+    levels: [["Na't", "Man'ut"], ["Mudhakkar", "Muannath"], ["Bestimmt", "Unbestimmt"], ["Marfu", "Majrur"]],
+    concepts: [["9a", 0], ["9a", 1], ["9a", 2], ["9a", 3], ["14", 7]]
+  },
+  besitz: {
+    label: "Besitz: لِ، عِنْدَ، مَعَ",
+    derived: "besitz",
+    concepts: [["6", 3], ["10", 2], ["10", 3], ["10", 4], ["9b", 4], ["10", 6]]
+  },
+  eigennamen: {
+    label: "Eigennamen & Tanwîn",
+    derived: "eigennamen",
+    concepts: [["4", 5], ["10", 7], ["14", 6], ["5", 4]]
+  },
+  dies: {
+    label: "هَذَا كِتَابٌ oder هَذَا الْكِتَابُ?",
+    derived: "dies",
+    concepts: [["8", 0], ["1", 0], ["2", 0]]
+  }
+});
+/* übrige Regeln der Lektionen den passenden Themen zuordnen */
+[["mubtada", [["1", 3], ["13", 16], ["12", 6]]],
+ ["fiil", [["4", 8], ["10", 9], ["12", 2], ["13", 8], ["13", 12], ["14", 4], ["14", 5], ["15", 2], ["15", 4], ["8", 3]]],
+ ["idafa", [["5", 3], ["5", 5], ["10", 8], ["15", 3]]],
+ ["jarr", [["4", 3], ["4", 6], ["11", 7], ["12", 3], ["8", 4]]],
+ ["zarf", [["8", 2], ["15", 3]]],
+ ["hinweis", [["1", 2], ["2", 3]]],
+ ["genus", [["4", 4], ["6", 4]]],
+ ["bestimmt", [["4", 5], ["2", 4]]],
+ ["naat", [["9a", 4]]],
+ ["irab", [["11", 3], ["11", 6]]],
+ ["suffixe", [["10", 3], ["12", 6]]],
+ ["frage", [["1", 3], ["9b", 4]]]
+].forEach(([id, refs]) => {
+  const t = GRAMMATIK_THEMEN[id];
+  refs.forEach(r => { if(!t.concepts.some(c => Array.isArray(c) && c[0] === r[0] && c[1] === r[1])) t.concepts.push(r); });
+});
+const GRAMMATIK_THEMEN_ORDER = ["mubtada", "fiil", "idafa", "jarr", "naat", "kongruenz", "relativ", "zarf", "kasus", "endung", "irab", "mudaffehler",
+  "dies", "besitz", "eigennamen", "bestimmt", "sonne", "genus", "numerus", "aql", "hinweis", "suffixe", "frage"];
