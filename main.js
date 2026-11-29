@@ -62,6 +62,16 @@ const SATZANALYSE = {
         term: "Fragepartikel أَ",
         explanation: "Wird أَ vor einen Aussagesatz gesetzt, wird daraus eine Ja/Nein-Frage: هَذَا بَيْتٌ. (Dies ist ein Haus.) → أَهَذَا بَيْتٌ؟ (Ist dies ein Haus?)",
         quelle: "Lektion 1, Punkt 4, S. 6"
+      },
+      {
+              "term": "هَذَا – ohne erstes Alif geschrieben",
+              "explanation": "هَذَا wird 'hâdhâ' gesprochen, also mit langem â nach dem ه – dieses erste Alif wird aber nicht geschrieben.",
+              "quelle": "Lektion 1, Merke 1, S. 6"
+      },
+      {
+              "term": "Fragen: مَا هَذَا؟ und مَنْ هَذَا؟",
+              "explanation": "مَا هَذَا؟ (Was ist dies?) fragt nach Dingen, مَنْ هَذَا؟ (Wer ist dies?) nach Personen. Auf eine أَ-Frage antwortet man mit نَعَمْ (ja) oder لَا (nein): أَهَذَا بَيْتٌ؟ – نَعَمْ، هَذَا بَيْتٌ. / لَا، هَذَا مَسْجِدٌ.",
+              "quelle": "Lektion 1, S. 6"
       }
     ],
     questions: [
@@ -75,6 +85,23 @@ const SATZANALYSE = {
         type: "tf",
         statement: "<span class='ar'>أَهَذَا بَيْتٌ؟</span> bedeutet 'Ist dies ein Haus?'",
         correct: true
+      },
+      {
+              "type": "tf",
+              "statement": "<span class='ar'>هَذَا</span> wird mit langem â gesprochen, das erste Alif aber nicht geschrieben.",
+              "correct": true
+      },
+      {
+              "type": "mc",
+              "question": "Womit fragt man nach einer Person?",
+              "choices": [
+                      "<span class='ar'>مَنْ هَذَا؟</span>",
+                      "<span class='ar'>مَا هَذَا؟</span>",
+                      "<span class='ar'>أَهَذَا؟</span>",
+                      "<span class='ar'>أَيْنَ هَذَا؟</span>"
+              ],
+              "correct": "<span class='ar'>مَنْ هَذَا؟</span>",
+              "explanation": "مَنْ = wer (Personen), مَا = was (Dinge)."
       }
     ],
     sentences: [
@@ -109,6 +136,16 @@ const SATZANALYSE = {
         term: "Adjektive ohne Tanwîn-Regel",
         explanation: "Adjektive wie مَفْتُوحٌ ('offen') oder مَكْسُورٌ ('kaputt') folgen der Tanwîn-Regel nicht wie normale Substantive – sie behalten ihr eigenes Muster unabhängig vom Artikel des Substantivs, das sie beschreiben.",
         quelle: "Lektion 3, Merke, S. 10"
+      },
+      {
+              "term": "ذَلِكَ – das, jenes",
+              "explanation": "ذَلِكَ bedeutet 'das (dort), jenes'. Gesprochen 'dhâlika', aber ohne das Alif nach ذ geschrieben: هَذَا بَيْتٌ وَذَلِكَ مَسْجِدٌ (Dies ist ein Haus und jenes ist eine Moschee).",
+              "quelle": "Lektion 2, S. 8 und Merke 1"
+      },
+      {
+              "term": "وَ – und",
+              "explanation": "وَ ('und') wird immer mit dem folgenden Wort zusammengeschrieben: وَذَلِكَ، وَالْبَيْتُ.",
+              "quelle": "Lektion 2, Merke 2, S. 8"
       }
     ],
     questions: [
@@ -123,6 +160,24 @@ const SATZANALYSE = {
         statement: "Das 'a' von 'al' wird immer ausgesprochen, egal was davorsteht.",
         correct: false,
         explanation: "Steht ein Wort davor (z. B. وَ), entfällt das 'a' in der Aussprache – das nennt man Hamzatu l-wasl."
+      },
+      {
+              "type": "tf",
+              "statement": "<span class='ar'>وَ</span> wird als eigenes Wort mit Abstand zum nächsten Wort geschrieben.",
+              "correct": false,
+              "explanation": "وَ wird immer mit dem folgenden Wort zusammengeschrieben (Lektion 2, Merke 2)."
+      },
+      {
+              "type": "mc",
+              "question": "Wie spricht man <span class='ar'>ذَلِكَ</span> aus?",
+              "choices": [
+                      "dhâlika",
+                      "dhalika",
+                      "dâlika",
+                      "dhâlik"
+              ],
+              "correct": "dhâlika",
+              "explanation": "Gesprochen mit langem â – geschrieben ohne Alif."
       }
     ],
     sentences: [
@@ -203,6 +258,36 @@ const SATZANALYSE = {
         term: "هُوَ / هِيَ",
         explanation: "هُوَ ('er/es') steht für männliche, هِيَ ('sie/es') für weibliche Substantive – egal ob Mensch, Tier oder Sache.",
         quelle: "Lektion 4, Punkt 2, S. 14"
+      },
+      {
+              "term": "فِي vor ال: kurzes i",
+              "explanation": "فِي hat ein langes î. Folgt ال, wird es kurz gesprochen: fî + al-baiti → fi l-baiti (فِي الْبَيْتِ), weil im Arabischen auf einen langen Vokal kein vokalloser Konsonant folgt.",
+              "quelle": "Lektion 4, Punkt 1, S. 13"
+      },
+      {
+              "term": "Weiblich – meist mit ة",
+              "explanation": "Die meisten weiblichen Substantive enden auf ة (Ta marbûta), einige aber nicht. Ob ein Wort männlich oder weiblich ist, lernt man deshalb mit.",
+              "quelle": "Lektion 4, Punkt 2, S. 14"
+      },
+      {
+              "term": "Eigennamen und Tanwîn",
+              "explanation": "Bei Eigennamen bedeutet das Tanwîn nicht 'ein': حَامِدٌ heißt einfach 'Hamid', nicht 'ein Hamid'. Weibliche Namen haben gar kein Tanwîn: آمِنَةُ، مَرْيَمُ.",
+              "quelle": "Lektion 4, Merke 1–2, S. 15"
+      },
+      {
+              "term": "مِنْ und إِلَى",
+              "explanation": "مِنْ heißt 'von, aus', إِلَى heißt 'nach, zu'. Das Nomen danach steht im Genitiv: مِنَ الْمَسْجِدِ، إِلَى الْمَدْرَسَةِ. Vor ال wird مِنْ zu مِنَ.",
+              "quelle": "Lektion 4A, S. 16–17"
+      },
+      {
+              "term": "أَنَا und أَنْتَ",
+              "explanation": "أَنَا ('ich') gilt für Männer und Frauen: أَنَا مُحَمَّدٌ، أَنَا آمِنَةُ. أَنْتَ ('du') ist hier nur männlich – die weibliche Form und die Plurale kommen später.",
+              "quelle": "Lektion 4A, S. 16"
+      },
+      {
+              "term": "ذَهَبَ – das 'er' fällt weg",
+              "explanation": "ذَهَبَ heißt 'er ging'. Folgt das Subjekt als Nomen, fällt das 'er' weg: أَيْنَ بِلَالٌ؟ ذَهَبَ إِلَى الْمَسْجِدِ. – ذَهَبَ بِلَالٌ إِلَى الْمَسْجِدِ (Bilal ging zur Moschee).",
+              "quelle": "Lektion 4A, S. 16"
       }
     ],
     questions: [
@@ -217,6 +302,47 @@ const SATZANALYSE = {
         statement: "<span class='ar'>هُوَ</span> wird für weibliche Substantive verwendet.",
         correct: false,
         explanation: "هُوَ steht für männliche, هِيَ für weibliche Substantive."
+      },
+      {
+              "type": "tf",
+              "statement": "<span class='ar'>حَامِدٌ</span> bedeutet 'ein Hamid'.",
+              "correct": false,
+              "explanation": "Bei Namen bedeutet das Tanwîn nicht 'ein' (Lektion 4, Merke 1)."
+      },
+      {
+              "type": "tf",
+              "statement": "<span class='ar'>مَرْيَمُ</span> hat kein Tanwîn, weil es ein weiblicher Name ist.",
+              "correct": true
+      },
+      {
+              "type": "mc",
+              "question": "Wie spricht man <span class='ar'>فِي الْبَيْتِ</span>?",
+              "choices": [
+                      "fi l-baiti",
+                      "fî al-baiti",
+                      "fîl-baitu",
+                      "fî l-baitun"
+              ],
+              "correct": "fi l-baiti",
+              "explanation": "Vor ال wird das lange î von فِي kurz, das a von al- fällt weg."
+      },
+      {
+              "type": "mc",
+              "question": "<span class='ar'>مِنْ</span> wird vor ال zu …",
+              "choices": [
+                      "<span class='ar'>مِنَ</span>",
+                      "<span class='ar'>مِنِ</span>",
+                      "<span class='ar'>مِنُ</span>",
+                      "<span class='ar'>مِنْ</span>"
+              ],
+              "correct": "<span class='ar'>مِنَ</span>",
+              "explanation": "مِنَ الْمَسْجِدِ (aus der Moschee)."
+      },
+      {
+              "type": "tf",
+              "statement": "<span class='ar'>أَنَا</span> wird nur von Männern benutzt.",
+              "correct": false,
+              "explanation": "أَنَا gilt für Männer und Frauen (Lektion 4A)."
       }
     ],
     sentences: [
@@ -249,6 +375,26 @@ const SATZANALYSE = {
         term: "مَنْ – undeklinierbar",
         explanation: "In كِتَابُ مَنْ؟ ('Wessen Buch?') hat مَنْ keine Genitivendung, da es undeklinierbar ist – es verändert sich nie, egal welche Funktion es im Satz hat.",
         quelle: "Lektion 5, Merke c), S. 18"
+      },
+      {
+              "term": "تَحْتَ – unter",
+              "explanation": "Das Nomen nach تَحْتَ ist Mudâf ilaihi und steht im Genitiv: تَحْتَ الْمَكْتَبِ (unter dem Schreibtisch).",
+              "quelle": "Lektion 5, Punkt 2, S. 19"
+      },
+      {
+              "term": "يَا – Anrede",
+              "explanation": "يَا ist eine Anredepartikel (Vokativ). Das Nomen danach hat nur ein Damma, kein Tanwîn: يَا مُحَمَّدُ (nicht يَا مُحَمَّدٌ).",
+              "quelle": "Lektion 5, Punkt 3, S. 19"
+      },
+      {
+              "term": "اِسْمٌ und اِبْنٌ – Hamzatu l-wasl",
+              "explanation": "اِسْمٌ (Name) und اِبْنٌ (Sohn) beginnen mit Hamzatu l-wasl. Steht ein Wort davor, fällt das 'i' in der Aussprache weg: وَاسْمُ الْبِنْتِ آمِنَةُ (wa smu l-binti âminatu), أَيْنَ ابْنُ حَامِدٍ؟ (aina bnu hâmidin).",
+              "quelle": "Lektion 5, Punkt 4, S. 19"
+      },
+      {
+              "term": "Zwei Gründe für den Genitiv",
+              "explanation": "In فِي غُرْفَةِ الْمُدَرِّسِ steht غُرْفَةِ im Genitiv, weil davor die Präposition فِي steht – und الْمُدَرِّسِ, weil es Mudâf ilaihi ist.",
+              "quelle": "Lektion 5, Merke d), S. 19"
       }
     ],
     questions: [
@@ -262,6 +408,36 @@ const SATZANALYSE = {
         type: "tf",
         statement: "Der Mudâf ilaihi (Besitzer) steht immer im Genitiv.",
         correct: true
+      },
+      {
+              "type": "mc",
+              "question": "Wie ruft man Muhammad?",
+              "choices": [
+                      "<span class='ar'>يَا مُحَمَّدُ</span>",
+                      "<span class='ar'>يَا مُحَمَّدٌ</span>",
+                      "<span class='ar'>يَا مُحَمَّدِ</span>",
+                      "<span class='ar'>يَا الْمُحَمَّدُ</span>"
+              ],
+              "correct": "<span class='ar'>يَا مُحَمَّدُ</span>",
+              "explanation": "Nach يَا nur ein Damma, kein Tanwîn (Lektion 5, Punkt 3)."
+      },
+      {
+              "type": "tf",
+              "statement": "In <span class='ar'>أَيْنَ ابْنُ حَامِدٍ؟</span> wird das i von <span class='ar'>ابْن</span> nicht gesprochen.",
+              "correct": true,
+              "explanation": "Hamzatu l-wasl: aina bnu hâmidin."
+      },
+      {
+              "type": "mc",
+              "question": "Warum steht <span class='ar'>الْمُدَرِّسِ</span> in <span class='ar'>فِي غُرْفَةِ الْمُدَرِّسِ</span> im Genitiv?",
+              "choices": [
+                      "weil es Mudâf ilaihi ist",
+                      "weil davor فِي steht",
+                      "weil es Mubtada ist",
+                      "weil es ein Name ist"
+              ],
+              "correct": "weil es Mudâf ilaihi ist",
+              "explanation": "غُرْفَةِ ist Genitiv wegen فِي, الْمُدَرِّسِ wegen Idafa."
       }
     ],
     sentences: [
@@ -294,6 +470,21 @@ const SATZANALYSE = {
         term: "هَذِهِ",
         explanation: "هَذِهِ ist die weibliche Form von هَذَا. Ausgesprochen 'hâdhihi', wobei das Alif in der Schrift entfällt.",
         quelle: "Lektion 6, Punkt 1, S. 22"
+      },
+      {
+              "term": "لِ – gehören, für",
+              "explanation": "لِ bedeutet 'gehören, für' und wird mit dem Wort zusammengeschrieben: هَذَا لِبِلَالٍ (Dies gehört Bilal). Bei اللهُ fällt nur das Alif weg: لِلَّهِ (Allah gehörend). Aus لِ + الْ wird لِلْ. لِمَنْ heißt 'wessen / wem gehört': لِمَنْ هَذَا؟",
+              "quelle": "Lektion 6, Punkt 3, S. 23"
+      },
+      {
+              "term": "Körperteile: männlich oder weiblich",
+              "explanation": "Körperteile, die doppelt vorkommen, sind meist weiblich – auch ohne ة: يَدٌ (Hand), رِجْلٌ (Bein), عَيْنٌ (Auge), أُذُنٌ (Ohr). Einzelne Körperteile sind männlich: رَأْسٌ (Kopf), أَنْفٌ (Nase), فَمٌ (Mund), وَجْهٌ (Gesicht).",
+              "quelle": "Lektion 6, Punkt 2, S. 22–23"
+      },
+      {
+              "term": "أَيْضًا und جِدًّا",
+              "explanation": "أَيْضًا heißt 'auch': هَذَا جَمِيلٌ وَذَلِكَ أَيْضًا جَمِيلٌ. جِدًّا heißt 'sehr' und steht hinter dem Adjektiv: هَذَا كَبِيرٌ جِدًّا (Dies ist sehr groß).",
+              "quelle": "Lektion 6, Punkt 4–5, S. 24"
       }
     ],
     questions: [
@@ -308,6 +499,42 @@ const SATZANALYSE = {
         statement: "Jedes weibliche Substantiv im Arabischen endet auf ة.",
         correct: false,
         explanation: "Manche weiblichen Wörter (z. B. أُخْتٌ – Schwester) haben eine eigene Form ohne ة-Endung."
+      },
+      {
+              "type": "tf",
+              "statement": "<span class='ar'>عَيْنٌ</span> (Auge) ist weiblich, obwohl es kein ة hat.",
+              "correct": true,
+              "explanation": "Doppelt vorhandene Körperteile sind meist weiblich."
+      },
+      {
+              "type": "tf",
+              "statement": "<span class='ar'>رَأْسٌ</span> (Kopf) ist weiblich.",
+              "correct": false,
+              "explanation": "Einzelne Körperteile sind männlich."
+      },
+      {
+              "type": "mc",
+              "question": "Wie heißt 'Dies ist sehr groß'?",
+              "choices": [
+                      "<span class='ar'>هَذَا كَبِيرٌ جِدًّا</span>",
+                      "<span class='ar'>هَذَا جِدًّا كَبِيرٌ</span>",
+                      "<span class='ar'>هَذَا أَيْضًا كَبِيرٌ</span>",
+                      "<span class='ar'>جِدًّا هَذَا كَبِيرٌ</span>"
+              ],
+              "correct": "<span class='ar'>هَذَا كَبِيرٌ جِدًّا</span>",
+              "explanation": "جِدًّا steht hinter dem Adjektiv."
+      },
+      {
+              "type": "mc",
+              "question": "Wie schreibt man 'Allah gehörend'?",
+              "choices": [
+                      "<span class='ar'>لِلَّهِ</span>",
+                      "<span class='ar'>لِاللَّهِ</span>",
+                      "<span class='ar'>لِلْاللَّهِ</span>",
+                      "<span class='ar'>لَلَّهِ</span>"
+              ],
+              "correct": "<span class='ar'>لِلَّهِ</span>",
+              "explanation": "Nur das Alif fällt weg (Lektion 6, Punkt 3)."
       }
     ],
     sentences: [
@@ -370,6 +597,21 @@ const SATZANALYSE = {
         term: "Langes Alif ohne Endung",
         explanation: "An Substantive, die auf ein langes 'â' enden (z. B. أَمْرِيكَا), wird keine Fallendung angehängt – sie bleiben in jedem Fall unverändert.",
         quelle: "Lektion 8, Punkt 2, S. 27–28"
+      },
+      {
+              "term": "أَمَامَ und خَلْفَ",
+              "explanation": "أَمَامَ (vor) und خَلْفَ (hinter): Das Nomen danach hat eine Kasra-Endung: الْبَيْتُ خَلْفَ الْمَسْجِدِ (Das Haus ist hinter der Moschee).",
+              "quelle": "Lektion 8, Punkt 3, S. 28"
+      },
+      {
+              "term": "جَلَسَ – er saß",
+              "explanation": "أَيْنَ جَلَسَ مُحَمَّدٌ؟ (Wo saß Muhammad?) – جَلَسَ أَمَامَ الْمُدَرِّسِ (Er saß vor dem Lehrer).",
+              "quelle": "Lektion 8, Punkt 4, S. 28"
+      },
+      {
+              "term": "ى am Wortende (Alif maqsûra)",
+              "explanation": "Das ى am Wortende, das wie ein Alif gesprochen wird, hat keine Punkte: عَلَى ('alâ). Anders das ي in فِي (fî) – das hat Punkte.",
+              "quelle": "Lektion 8, Wörter, S. 29"
       }
     ],
     questions: [
@@ -384,6 +626,23 @@ const SATZANALYSE = {
         statement: "<span class='ar'>هَذَا الْكِتَابُ</span> allein ist bereits ein vollständiger Satz.",
         correct: false,
         explanation: "Es fehlt ein Prädikat (eine Satzaussage), um daraus einen vollständigen Satz zu machen."
+      },
+      {
+              "type": "tf",
+              "statement": "Nach <span class='ar'>خَلْفَ</span> hat das Nomen eine Kasra-Endung.",
+              "correct": true
+      },
+      {
+              "type": "mc",
+              "question": "Welche Schreibung ist richtig für 'auf'?",
+              "choices": [
+                      "<span class='ar'>عَلَى</span>",
+                      "<span class='ar'>عَلَي</span>",
+                      "<span class='ar'>عَلَا</span>",
+                      "<span class='ar'>عَلِي</span>"
+              ],
+              "correct": "<span class='ar'>عَلَى</span>",
+              "explanation": "ى ohne Punkte, gesprochen wie Alif."
       }
     ],
     sentences: [
@@ -421,6 +680,11 @@ const SATZANALYSE = {
         term: "Übereinstimmung im Fall",
         explanation: "Das Adjektiv steht immer im gleichen grammatikalischen Fall (Nominativ/Genitiv/Akkusativ) wie das Substantiv, das es beschreibt.",
         quelle: "Lektion 9 Teil A, Punkt 1, S. 30"
+      },
+      {
+              "term": "Adjektive auf ـَانُ – ohne Tanwîn",
+              "explanation": "Adjektive, die auf 'ân' enden, haben kein Tanwîn: كَسْلَانُ (faul), جَوْعَانُ (hungrig), عَطْشَانُ (durstig), غَضْبَانُ (ärgerlich), مَلْآنُ (voll).",
+              "quelle": "Lektion 9 Teil A, Punkt 2, S. 31"
       }
     ],
     questions: [
@@ -441,6 +705,18 @@ const SATZANALYSE = {
         type: "tf",
         statement: "Das Adjektiv muss immer im gleichen grammatikalischen Fall stehen wie das Substantiv, das es beschreibt.",
         correct: true
+      },
+      {
+              "type": "mc",
+              "question": "Welche Form ist richtig?",
+              "choices": [
+                      "<span class='ar'>هُوَ كَسْلَانُ</span>",
+                      "<span class='ar'>هُوَ كَسْلَانٌ</span>",
+                      "<span class='ar'>هُوَ كَسْلَانِ</span>",
+                      "<span class='ar'>هُوَ الْكَسْلَانٌ</span>"
+              ],
+              "correct": "<span class='ar'>هُوَ كَسْلَانُ</span>",
+              "explanation": "Adjektive auf ـَانُ haben kein Tanwîn."
       }
     ],
     sentences: [
@@ -559,6 +835,16 @@ const SATZANALYSE = {
         term: "Eigennamen ohne Tanwîn",
         explanation: "Weibliche Eigennamen (مَرْيَمُ، آمِنَةُ) sowie männliche Eigennamen mit ة-Endung (حَمْزَةُ، أُسَامَةُ، مُعَاوِيَةُ) haben kein Tanwîn.",
         quelle: "Lektion 10, Punkt 6, S. 37"
+      },
+      {
+              "term": "أَبِي und أَخِي – ohne extra و",
+              "explanation": "Bei 'mein Vater' und 'mein Bruder' wird kein و eingeschoben: أَبِي، أَخِي. Insgesamt bekommen vier Nomen als Mudâf das extra و – zwei davon (أَبٌ، أَخٌ) kennen wir schon.",
+              "quelle": "Lektion 10, Punkt 2, S. 36"
+      },
+      {
+              "term": "ذَهَبْتَ und ذَهَبْتُ",
+              "explanation": "ذَهَبْتَ = du gingst (m.), ذَهَبْتُ = ich ging (m. und f.): أَذَهَبْتَ إِلَى الْمَدْرَسَةِ الْيَوْمَ؟ – نَعَمْ، ذَهَبْتُ.",
+              "quelle": "Lektion 10, Punkt 5, S. 36"
       }
     ],
     questions: [
@@ -584,6 +870,29 @@ const SATZANALYSE = {
         type: "tf",
         statement: "<span class='ar'>لِي</span> ('gehört mir') bekommt ausnahmsweise ein Kasra statt eines Fatha.",
         correct: true
+      },
+      {
+              "type": "mc",
+              "question": "Wie heißt 'mein Bruder'?",
+              "choices": [
+                      "<span class='ar'>أَخِي</span>",
+                      "<span class='ar'>أَخُوِي</span>",
+                      "<span class='ar'>أَخُوكَ</span>",
+                      "<span class='ar'>أَخُوهُ</span>"
+              ],
+              "correct": "<span class='ar'>أَخِي</span>",
+              "explanation": "Bei 'mein' kein extra و (Lektion 10, Punkt 2)."
+      },
+      {
+              "type": "mc",
+              "question": "Wie heißt 'ich ging'?",
+              "choices": [
+                      "<span class='ar'>ذَهَبْتُ</span>",
+                      "<span class='ar'>ذَهَبْتَ</span>",
+                      "<span class='ar'>ذَهَبَتْ</span>",
+                      "<span class='ar'>ذَهَبَ</span>"
+              ],
+              "correct": "<span class='ar'>ذَهَبْتُ</span>"
       }
     ],
     sentences: [
@@ -645,6 +954,16 @@ const SATZANALYSE = {
         term: "So gehst du vor",
         explanation: "Ebene 1: Ändert sich die Endung des Wortes je nach Funktion (mu'rab) oder nie (mabnī)? Ebene 2: Welche Funktion hat das Wort — bei mu'rab-Wörtern marfû', majrûr oder mansûb, bei mabnī-Wörtern mahallan marfû', majrûr oder mansûb (Partikel und Vergangenheitsverben haben keinen Mahall).",
         quelle: null
+      },
+      {
+              "term": "فِيهِ und فِيهَا – darin",
+              "explanation": "فِيهِ heißt 'darin' (für ein männliches Wort), فِيهَا für ein weibliches: مَنْ فِي الْبَيْتِ؟ – أَبِي وَأُمِّي فِيهِ. / مَنْ فِي الْغُرْفَةِ؟ – أَخِي فِيهَا.",
+              "quelle": "Lektion 11, Punkt 1–2, S. 39"
+      },
+      {
+              "term": "أُحِبُّ und وَ bei Aufzählungen",
+              "explanation": "أُحِبُّ heißt 'ich liebe, ich mag'. Bei Aufzählungen steht وَ vor JEDEM Glied (im Deutschen nur vor dem letzten): أُحِبُّ أَبِي وَأُمِّي وَأَخِي وَأُخْتِي.",
+              "quelle": "Lektion 11, Punkt 3, S. 39"
       }
     ],
     questions: [
@@ -682,6 +1001,24 @@ const SATZANALYSE = {
         type: "tf",
         statement: "Präpositionen wie <span class='ar'>فِي</span> sind mabnī.",
         correct: true
+      },
+      {
+              "type": "mc",
+              "question": "مَنْ فِي الْغُرْفَةِ؟ – أَخِي … (Wer ist im Zimmer? – Mein Bruder ist darin.)",
+              "choices": [
+                      "<span class='ar'>فِيهَا</span>",
+                      "<span class='ar'>فِيهِ</span>",
+                      "<span class='ar'>فِيهِمْ</span>",
+                      "<span class='ar'>فِي</span>"
+              ],
+              "correct": "<span class='ar'>فِيهَا</span>",
+              "explanation": "غُرْفَةٌ ist weiblich → فِيهَا."
+      },
+      {
+              "type": "tf",
+              "statement": "Im Arabischen steht <span class='ar'>وَ</span> bei Aufzählungen nur vor dem letzten Wort.",
+              "correct": false,
+              "explanation": "وَ steht vor jedem Glied (Lektion 11, Punkt 3)."
       }
     ],
     sentences: [
@@ -1640,5 +1977,17 @@ Object.assign(GRAMMATIK_THEMEN, {
     concepts: [["1", 1], ["5", 2], ["14", 8]]
   }
 });
-const GRAMMATIK_THEMEN_ORDER = ["mubtada", "fiil", "idafa", "jarr", "naat", "relativ", "zarf", "irab",
+Object.assign(GRAMMATIK_THEMEN, {
+  endung: {
+    label: "Die richtige Endung (u / i / a)",
+    derived: "endung",
+    concepts: [["4", 0], ["4", 1], ["5", 1], ["5", 6], ["9a", 3], ["8", 0]]
+  },
+  mudaffehler: {
+    label: "Mudâf: Fehler berichtigen",
+    derived: "mudaffehler",
+    concepts: [["5", 0], ["5", 1], ["14", 7]]
+  }
+});
+const GRAMMATIK_THEMEN_ORDER = ["mubtada", "fiil", "idafa", "jarr", "naat", "relativ", "zarf", "irab", "endung", "mudaffehler",
   "bestimmt", "sonne", "genus", "numerus", "aql", "hinweis", "suffixe", "frage"];

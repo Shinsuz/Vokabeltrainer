@@ -326,7 +326,7 @@ function themeItems(key){
   });
   if(t.derived === "zarf") items.push(...zarfItems(key));
   if(key === "t:fiil") items.push(...verbEndingItems(key));
-  const gen = { genus: genusItems, pluralart: pluralArtItems, aql: aqlItems, hinweis: hinweisItems, luecken: lueckenItems, sonne: sonneItems, frage: frageItems }[t.derived];
+  const gen = { endung: endungItems, mudaffehler: mudafFehlerItems, genus: genusItems, pluralart: pluralArtItems, aql: aqlItems, hinweis: hinweisItems, luecken: lueckenItems, sonne: sonneItems, frage: frageItems }[t.derived];
   if(gen) items.push(...gen(key));
   if(t.derived === "irab") items.push(...irabItems(key));
   /* doppelte Sätze (gleicher Wortlaut in mehreren Lektionen) nur einmal */
@@ -341,6 +341,60 @@ function mcItem(key, id, question, choices, correct, explanation){
 const arSpan = t => `<span class='ar'>${escHtml(t)}</span>`;
 function vocabWords(){ return typeof LESSONS === "undefined" ? [] : Object.entries(LESSONS).filter(([k]) => k !== "Grammatik").flatMap(([, ws]) => ws); }
 
+/* Die richtige Endung (Schlüssel L4/L5: „Lies und schreibe mit der richtigen Endung“).
+   Fall aus der I'rab-Ableitung; angeboten werden die drei Endungen desselben Worts. */
+const ENDS_DEF = { marfu: "ُ", majrur: "ِ", mansub: "َ" };
+const ENDS_INDEF = { marfu: "ٌ", majrur: "ٍ" };
+function endungItems(key){
+  const items = [];
+  allSentences().forEach(sn => {
+    if(sn.lesson === "11") return;
+    const derived = deriveIrab(sn.s.words);
+    if(!derived) return;
+    derived.forEach((w, i) => {
+      const role = w.tags[2];
+      if(w.tags[1] !== "Mu'rab" || !role) return;
+      const cas = { "Marfu": "marfu", "Majrur": "majrur", "Mansub": "mansub" }[role];
+      const t = w.text, last = t.slice(-1), stem = t.slice(0, -1);
+      /* nur Wörter, deren Fall man direkt am letzten Vokal sieht (kein Suffix, kein Tanwîn-Akkusativ) */
+      if(/[كهينم]ُ?ْ?$/.test(stripArabicDiacritics(t)) && !/^ال/.test(stripArabicDiacritics(t))) return;
+      let opts;
+      if(Object.values(ENDS_DEF).includes(last) && /^ال/.test(stripArabicDiacritics(t))) opts = Object.values(ENDS_DEF).map(e => stem + e);
+      else if(Object.values(ENDS_INDEF).includes(last) && cas !== "mansub") opts = Object.values(ENDS_INDEF).map(e => stem + e);
+      else return;
+      if(!opts.includes(t)) return;
+      const shown = sn.s.words.map((x, j) => j === i ? "……" : x.text).join(" ");
+      const why = { marfu: "marfû' (Damma): Es ist Mubtada, Khabar oder Fa'il.", majrur: "majrûr (Kasra): Es steht nach einer Präposition oder ist Mudâf ilaihi.", mansub: "mansûb (Fatha): Es ist ein Zarf bzw. steht an dessen Stelle." }[cas];
+      items.push(mcItem(key, "en:" + sn.s.words.map(x => x.text).join("|") + ":" + i,
+        `${arSpan(shown)}<br><small>${String(sn.s.translation).replace(/<[^>]+>/g, "")}</small><br>Welche Endung ist richtig?`,
+        opts.map(arSpan), arSpan(t), `${t} ist ${why}`));
+    });
+  });
+  return items;
+}
+/* Mudâf-Fehler berichtigen (Schlüssel L5 Ü6): Der Mudâf darf weder ال noch Tanwîn haben. */
+const MOON = new Set("بجحخعغفقكمهويءأإ".split(""));   // ohne ا (اِسْم، اِبْن: Hamzatu l-wasl)
+function mudafFehlerItems(key){
+  const items = [], seen = new Set();
+  allSentences().forEach(sn => {
+    const ws = sn.s.words;
+    ws.forEach((w, i) => {
+      const nxt = ws[i + 1];
+      if(!nxt || !hasTag(w, "Mudaf") || !hasTag(nxt, "Mudaf ilaihi")) return;
+      const t = w.text, bare = stripArabicDiacritics(t);
+      if(/^ال/.test(bare) || zarfInfo(t) || /[كهي]$/.test(bare)) return;
+      const pair = t + " " + nxt.text;
+      if(seen.has(pair)) return; seen.add(pair);
+      const wrong = [];
+      if(MOON.has(bare[0])) wrong.push("الْ" + t + " " + nxt.text);
+      if(t.endsWith("ُ")) wrong.push(t.slice(0, -1) + "ٌ " + nxt.text);
+      if(!wrong.length) return;
+      items.push(mcItem(key, "mf:" + pair, `Welche Idafa ist richtig?<br><small>${String(sn.s.translation).replace(/<[^>]+>/g, "")}</small>`,
+        [pair, ...wrong].map(arSpan), arSpan(pair), "Der Mudâf hat weder ال noch Tanwîn – er ist durch seine Position schon bestimmt (Lektion 5, Merke a)."));
+    });
+  });
+  return items;
+}
 /* Männlich oder weiblich? Nur Wörter, deren Geschlecht feststeht: in den Sätzen als
    Mudhakkar/Muannath markiert, oder aus den Personen-Formen (m / f). */
 function genusItems(key){
