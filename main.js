@@ -1590,4 +1590,55 @@ const GRAMMATIK_THEMEN = {
     ]
   }
 };
-const GRAMMATIK_THEMEN_ORDER = ["mubtada", "idafa", "jarr", "naat", "fiil", "zarf", "irab"];
+/* Weitere Themen (hängen an GRAMMATIK_THEMEN an) */
+Object.assign(GRAMMATIK_THEMEN, {
+  bestimmt: {
+    label: "Bestimmt & unbestimmt (ال / Tanwîn)",
+    roles: ["Bestimmt", "Unbestimmt"],
+    concepts: [["1", 0], ["2", 0], ["9a", 2]]
+  },
+  genus: {
+    label: "Männlich & weiblich",
+    roles: ["Mudhakkar", "Muannath"],
+    derived: "genus",
+    concepts: [["6", 0], ["6", 1], ["4", 2], ["9a", 1]]
+  },
+  numerus: {
+    label: "Einzahl & Mehrzahl (gesund / gebrochen)",
+    roles: ["Singular", "Gesunder Plural", "Gebrochener Plural"],
+    derived: "pluralart",
+    concepts: [["13", 0], ["13", 1], ["13", 2], ["13", 3], ["13", 4], ["13", 13], ["16", 4]]
+  },
+  aql: {
+    label: "Plural: Menschen vs. Sachen (عَاقِل)",
+    derived: "aql",
+    concepts: [["16", 0], ["16", 1], ["16", 2], ["16", 3], ["13", 5], ["13", 6]]
+  },
+  hinweis: {
+    label: "Hinweiswörter (هَذَا، ذَلِكَ …)",
+    derived: "hinweis",
+    concepts: [["6", 2], ["7", 0], ["8", 0], ["13", 5], ["13", 14], ["16", 2]]
+  },
+  suffixe: {
+    label: "Pronomen & Endungen (ـكَ، ـهُ، ـنَا …)",
+    derived: "luecken",
+    concepts: [["10", 0], ["12", 0], ["12", 1], ["13", 6], ["13", 7], ["13", 10], ["13", 11], ["14", 0], ["14", 1], ["14", 2], ["14", 3], ["15", 0], ["15", 1]]
+  },
+  relativ: {
+    label: "Relativsatz (الَّذِي / الَّتِي)",
+    roles: ["Relativpronomen", "Man'ut"],
+    concepts: [["9b", 0], ["9b", 1], ["9b", 2], ["12", 5]]
+  },
+  sonne: {
+    label: "Sonnen- & Mondbuchstaben",
+    derived: "sonne",
+    concepts: [["3", 0], ["3", 1], ["3", 2], ["2", 1]]
+  },
+  frage: {
+    label: "Fragewörter (مَنْ، أَيْنَ، مَتَى …)",
+    derived: "frage",
+    concepts: [["1", 1], ["5", 2], ["14", 8]]
+  }
+});
+const GRAMMATIK_THEMEN_ORDER = ["mubtada", "fiil", "idafa", "jarr", "naat", "relativ", "zarf", "irab",
+  "bestimmt", "sonne", "genus", "numerus", "aql", "hinweis", "suffixe", "frage"];

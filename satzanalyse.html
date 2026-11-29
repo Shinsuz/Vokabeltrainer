@@ -326,10 +326,111 @@ function themeItems(key){
   });
   if(t.derived === "zarf") items.push(...zarfItems(key));
   if(key === "t:fiil") items.push(...verbEndingItems(key));
+  const gen = { genus: genusItems, pluralart: pluralArtItems, aql: aqlItems, hinweis: hinweisItems, luecken: lueckenItems, sonne: sonneItems, frage: frageItems }[t.derived];
+  if(gen) items.push(...gen(key));
   if(t.derived === "irab") items.push(...irabItems(key));
   /* doppelte Sätze (gleicher Wortlaut in mehreren Lektionen) nur einmal */
   const seen = new Set();
   return items.filter(i => !seen.has(i.key) && seen.add(i.key));
+}
+
+/* ---------- weitere Themen: Aufgaben-Generatoren ---------- */
+function mcItem(key, id, question, choices, correct, explanation){
+  return { kind: "mc", key: "th:" + key.slice(2) + ":" + id, lesson: key, question, choices: shuffle([...new Set(choices)]), correct, explanation };
+}
+const arSpan = t => `<span class='ar'>${escHtml(t)}</span>`;
+function vocabWords(){ return typeof LESSONS === "undefined" ? [] : Object.entries(LESSONS).filter(([k]) => k !== "Grammatik").flatMap(([, ws]) => ws); }
+
+/* Männlich oder weiblich? Nur Wörter, deren Geschlecht feststeht: in den Sätzen als
+   Mudhakkar/Muannath markiert, oder aus den Personen-Formen (m / f). */
+function genusItems(key){
+  const M = "männlich (مُذَكَّر)", F = "weiblich (مُؤَنَّث)";
+  const map = new Map();
+  allSentences().forEach(sn => sn.s.words.forEach(w => {
+    if(hasTag(w, "Mudhakkar")) map.set(w.text, "m");
+    else if(hasTag(w, "Muannath")) map.set(w.text, "f");
+  }));
+  if(typeof PERSONEN_FORMEN !== "undefined") PERSONEN_FORMEN.forEach(p => { if(!map.has(p.m)) map.set(p.m, "m"); if(!map.has(p.f)) map.set(p.f, "f"); });
+  return [...map.entries()].map(([w, g]) => mcItem(key, "gn:" + w, `Ist ${arSpan(w)} männlich oder weiblich?`, [M, F], g === "m" ? M : F,
+    g === "f" ? (/ة[ًٌٍَُِ]*$/.test(w) ? "Weiblich – erkennbar an der Endung ة (Ta marbûta)." : "Weiblich – auch ohne ة-Endung.") : "Männlich – keine weibliche Endung ة."));
+}
+/* Pluralart: gesund oder gebrochen? (nur Plurale aus dem Buch) */
+function pluralArtItems(key){
+  const seen = new Set(), items = [];
+  vocabWords().forEach(w => {
+    if(!w.plural || typeof isBookPlural !== "function" || !isBookPlural(w)) return;
+    const typ = getPluralType(w);
+    if(typ !== "gesund" && typ !== "gebrochen") return;
+    const pl = w.plural.split("/")[0].trim();
+    if(seen.has(pl)) return; seen.add(pl);
+    const G = "gesunder Plural (Endung angehängt)", B = "gebrochener Plural (Wort verändert)";
+    items.push(mcItem(key, "pa:" + pl, `${arSpan(w.arabic)} → ${arSpan(pl)} – welche Pluralart?`, [G, B], typ === "gesund" ? G : B,
+      typ === "gesund" ? "Gesund: Die Endung ـُونَ bzw. ـَاتٌ wird angehängt (bei ـَاتٌ wird ة zu ت)." : "Gebrochen: Das Wortgerüst ändert sich – den Plural mit dem Wort lernen."));
+  });
+  return items;
+}
+/* Lektion 16: Umformen/Fehler mit Menschen vs. Sachen + Quizfragen */
+function aqlItems(key){
+  return itemsForLesson("16").filter(i => i.kind === "umformen" || (i.kind === "fehler" && i.src === "plural") || i.kind === "mc" || i.kind === "tf")
+    .map(i => ({ ...i, key: "th:aql:" + i.key, lesson: key }));
+}
+/* Hinweiswörter: im Satz fehlt das Hinweiswort */
+const DEMS = ["هَذَا", "هَذِهِ", "ذَلِكَ", "تِلْكَ", "هَؤُلَاءِ", "أُولَئِكَ"];
+const DEM_WHY = { "هَذَا": "nah, männlich Einzahl", "هَذِهِ": "nah, weiblich Einzahl – auch für den Plural von Sachen", "ذَلِكَ": "fern, männlich Einzahl", "تِلْكَ": "fern, weiblich Einzahl – auch für den Plural von Sachen", "هَؤُلَاءِ": "nah, Plural von Menschen", "أُولَئِكَ": "fern, Plural von Menschen" };
+function hinweisItems(key){
+  const items = [], seen = new Set();
+  allSentences().forEach(sn => {
+    const ws = sn.s.words.map(w => w.text);
+    ws.forEach((t, i) => {
+      if(!DEMS.includes(t)) return;
+      const shown = ws.map((x, j) => j === i ? "……" : x).join(" ");
+      const id = "hw:" + ws.join("|") + ":" + i;
+      if(seen.has(id)) return; seen.add(id);
+      const others = shuffle(DEMS.filter(d => d !== t)).slice(0, 3);
+      items.push(mcItem(key, id, `${arSpan(shown)}<br><small>${String(sn.s.translation).replace(/<[^>]+>/g, "")}</small><br>Welches Hinweiswort fehlt?`,
+        [t, ...others].map(arSpan), arSpan(t), `${t}: ${DEM_WHY[t]}.`));
+    });
+  });
+  return items;
+}
+/* Pronomen & Endungen: Lücken aus den Sätzen (blank-Felder) */
+function lueckenItems(key){
+  const items = [];
+  allSentences().forEach(sn => {
+    const ws = sn.s.words;
+    ws.forEach((w, i) => {
+      if(!w.blank || !w.blank.options.some(o => o !== w.text)) return;
+      const shown = ws.map((x, j) => j === i ? "……" : x.text).join(" ");
+      items.push(mcItem(key, "lk:" + ws.map(x => x.text).join("|") + ":" + i,
+        `${arSpan(shown)}<br><small>${String(sn.s.translation).replace(/<[^>]+>/g, "")}</small><br>Welche Form passt?`,
+        w.blank.options.map(arSpan), arSpan(w.text)));
+    });
+  });
+  return items;
+}
+/* Sonnen- und Mondbuchstaben (aus allen Vokabeln mit ال) */
+const SUN = new Set("تثدذرزسشصضطظلن".split(""));
+function sonneItems(key){
+  const items = [], seen = new Set();
+  vocabWords().forEach(w => [w.arabic, w.alt && w.alt.arabic].filter(Boolean).forEach(a => {
+    const bare = stripArabicDiacritics(a).trim();
+    if(!/^ال/.test(bare) || /\s/.test(bare) || bare.startsWith("الله")) return;
+    const ch = bare[2];
+    if(!ch || seen.has(bare)) return; seen.add(bare);
+    const sun = SUN.has(ch);
+    const S = "Sonnenbuchstabe – das ل wird nicht gesprochen", M = "Mondbuchstabe – das ل wird gesprochen";
+    items.push(mcItem(key, "sm:" + bare, `${arSpan(a)} – Sonnen- oder Mondbuchstabe?`, [S, M], sun ? S : M,
+      sun ? `${ch} ist ein Sonnenbuchstabe: Das ل von ال wird an ihn angeglichen, man erkennt es am Shadda.` : `${ch} ist ein Mondbuchstabe: al- wird ganz normal gesprochen (Sukûn auf dem ل).`));
+  }));
+  return items;
+}
+/* Fragewörter: Bedeutung */
+function frageItems(key){
+  const seen = new Map();
+  vocabWords().forEach(w => { if((w.categories || []).includes("ismistifham") && !seen.has(w.arabic)) seen.set(w.arabic, w.german); });
+  const list = [...seen.entries()];
+  return list.map(([ar, de]) => mcItem(key, "fw:" + ar, `Was bedeutet ${arSpan(ar)}?`,
+    [de, ...shuffle(list.filter(x => x[1] !== de).map(x => x[1])).slice(0, 3)], de));
 }
 
 /* Verb-Endungen der Vergangenheit (Daten: VERB_FORMEN in vocab.js): Pronomen + Deutsch →
