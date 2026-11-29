@@ -129,6 +129,22 @@ function formenMatches(p){
   if(!glossaryQuery) return true;
   return FORM_SLOTS.some(s => glossaryNorm(p[s.key]).includes(glossaryQuery)) || p.de.some(d => glossaryNorm(d).includes(glossaryQuery));
 }
+/* Verben: alle Formen der Vergangenheit (VERB_FORMEN in vocab.js) – immer mit Haraket */
+function verbMatches(v){
+  if(!glossaryQuery) return true;
+  return VERB_PERSONEN.some(p => glossaryNorm(verbForm(v, p.key)).includes(glossaryQuery) || glossaryNorm(v.de[p.key]).includes(glossaryQuery))
+    || glossaryNorm(v.bed).includes(glossaryQuery);
+}
+function verbGroupHtml(){
+  if(typeof VERB_FORMEN === "undefined") return "";
+  const list = VERB_FORMEN.filter(verbMatches);
+  if(!list.length) return "";
+  return `<section class="glossary-group">
+    <h2 class="glossary-group-title">Verben: alle Formen (Vergangenheit)<span class="count">${list.length}</span></h2>
+    <p class="formen-note">Links Einzahl, rechts die passende Mehrzahl. Gestrichelt und „ergänzt“ = steht nicht in der Wörterliste des Buchs.</p>
+    ${list.map(v => `<div class="glossary-word-row"><span class="ar" lang="ar">${v.inf}</span><span class="de">${v.bed}${verbTableHtml(v)}</span></div>`).join("")}
+  </section>`;
+}
 function formenGroupHtml(){
   if(typeof PERSONEN_FORMEN === "undefined") return "";
   const list = PERSONEN_FORMEN.filter(formenMatches);
@@ -178,7 +194,7 @@ function render(){
       <h2 class="glossary-group-title">Alle Vokabeln<span class="count">${words.length}</span></h2>
       ${words.map(w => rowHtml(w, true)).join("")}
     </section>` : "";
-    html += formenGroupHtml();
+    html += formenGroupHtml() + verbGroupHtml();
   } else {
     html = groupHtml(glossaryFilter, CATEGORIES[glossaryFilter].de, CATEGORIES[glossaryFilter].ar);
   }
