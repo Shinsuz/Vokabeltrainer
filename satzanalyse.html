@@ -1678,11 +1678,11 @@ function selectMC(choice, btn, correctAnswer, explanation){
     feedback.className = "feedback ok";
   } else {
     btn.classList.add("wrong");
-    feedback.innerText = `Falsch — richtig wäre: ${correctAnswer}`;
+    feedback.innerHTML = `Falsch — richtig wäre: ${correctAnswer}`;   // Antwort kann <span class="ar"> enthalten
     feedback.className = "feedback bad";
     buttons.forEach(b => { if(b.dataset.choice === correctAnswer) b.classList.add("correct"); });
   }
-  if(explanation){ explainEl.innerText = explanation; explainEl.style.display = "block"; }
+  if(explanation){ explainEl.innerHTML = arInline(explanation); explainEl.style.display = "block"; }
   const nb = document.getElementById("next-btn");
   nb.style.display = "block";
   /* mit Erklärung länger stehen lassen, damit man sie lesen kann */
@@ -1724,7 +1724,7 @@ function selectTF(choice, btn, correctAnswer, explanation){
     feedback.className = "feedback bad";
     document.getElementById(correctAnswer ? "tf-true" : "tf-false").classList.add("correct");
   }
-  if(explanation){ explainEl.innerText = explanation; explainEl.style.display = "block"; }
+  if(explanation){ explainEl.innerHTML = arInline(explanation); explainEl.style.display = "block"; }
   const nb = document.getElementById("next-btn");
   nb.style.display = "block";
   /* mit Erklärung länger stehen lassen, damit man sie lesen kann */
