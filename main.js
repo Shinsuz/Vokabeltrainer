@@ -1529,13 +1529,16 @@ const GRAMMATIK_THEMEN = {
     concepts: [["9a", 0], ["9a", 1], ["9a", 2], ["9a", 3], ["9b", 2]]
   },
   fiil: {
-    label: "Fi'l & Fa'il (Verbalsatz)",
+    label: "Verben: Fi'l, Fa'il & Endungen",
     roles: ["Fi'l", "Fa'il"],
     concepts: [
       { term: "Fi'l & Fa'il – der Verbalsatz",
         explanation: "Beginnt ein Satz mit einem Verb (فِعْل), ist es ein Verbalsatz. Wer die Handlung ausführt, ist der Fa'il (فَاعِل); er steht im Nominativ (marfû'): ذَهَبَ الطَّالِبُ (Der Student ging).",
         quelle: "Lektion 12, Punkt 2, S. 41 – Begriffe ergänzt" },
-      ["12", 4]
+      ["12", 4],
+      { term: "Endungen der Vergangenheit",
+        explanation: "An den Stamm (z. B. ذَهَب) wird je nach Person eine Endung gehängt: هُوَ ذَهَبَ، هِيَ ذَهَبَتْ، هُمْ ذَهَبُوا، هُنَّ ذَهَبْنَ، أَنْتَ ذَهَبْتَ، أَنْتِ ذَهَبْتِ، أَنْتُمْ ذَهَبْتُمْ، أَنْتُنَّ ذَهَبْتُنَّ، أَنَا ذَهَبْتُ، نَحْنُ ذَهَبْنَا. Achtung: ذَهَبْتَ (du, m.), ذَهَبْتِ (du, f.), ذَهَبْتُ (ich) und ذَهَبَتْ (sie) unterscheiden sich nur durch die Vokale.",
+        quelle: "Lektion 10, Punkt 5, S. 36; Lektion 12, Punkt 2, S. 41; Lektion 13, Punkt 4 und Teil B Punkt 3; Lektion 14, Punkt 3–4; Lektion 15, Punkt 3 – Übersicht ergänzt" }
     ]
   },
   zarf: {

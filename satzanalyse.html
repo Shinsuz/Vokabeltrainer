@@ -325,10 +325,32 @@ function themeItems(key){
     if(new Set(words.map(w => w.tags[1]).filter(Boolean)).size >= 2) items.push(themeItem(key, sn, words));
   });
   if(t.derived === "zarf") items.push(...zarfItems(key));
+  if(key === "t:fiil") items.push(...verbEndingItems(key));
   if(t.derived === "irab") items.push(...irabItems(key));
   /* doppelte Sätze (gleicher Wortlaut in mehreren Lektionen) nur einmal */
   const seen = new Set();
   return items.filter(i => !seen.has(i.key) && seen.add(i.key));
+}
+
+/* Verb-Endungen der Vergangenheit (Daten: VERB_FORMEN in vocab.js): Pronomen + Deutsch →
+   richtige Form. Falsche Antworten aus den Formen, die man leicht verwechselt
+   (ذَهَبْتَ / ذَهَبْتِ / ذَهَبْتُ / ذَهَبَتْ …). Immer mit Haraket. */
+function verbEndingItems(key){
+  if(typeof VERB_FORMEN === "undefined") return [];
+  const items = [];
+  VERB_FORMEN.forEach(v => VERB_PERSONEN.forEach(p => {
+    const group = VERB_VERWECHSLER.find(g => g.includes(p.key)) || [p.key];
+    let keys = group.slice();
+    const others = shuffle(VERB_PERSONEN.map(x => x.key).filter(k => !keys.includes(k)));
+    while(keys.length < 4 && others.length) keys.push(others.shift());
+    const right = verbForm(v, p.key);
+    items.push({ kind: "mc", key: "th:fiil:v:" + v.stem + "|" + p.key, lesson: key,
+      question: `<span class='ar'>${p.pron}</span> = ${p.de} – wie heißt „${v.de[p.key]}“? <small>(von <span class='ar'>${v.inf}</span>)</small>`,
+      choices: keys.map(k => `<span class='ar'>${verbForm(v, k)}</span>`),
+      correct: `<span class='ar'>${right}</span>`,
+      explanation: `${p.pron} → Endung ـ${p.end} : ${right}` });
+  }));
+  return items;
 }
 
 /* Zarf: Zarf makan / Zarf zaman / Mudaf ilaihi */
@@ -1380,7 +1402,8 @@ function renderMC(){
   const grid = document.getElementById("mc-grid");
   item.choices.forEach(choice => {
     const btn = document.createElement("button");
-    btn.className = "opt-btn" + (isArabicText(choice) ? " ar" : "");
+    /* arabische Schrift nur, wenn die Antwort ganz arabisch ist (nicht bei „Zarf des Ortes (ظَرْفُ مَكَانٍ)“) */
+    btn.className = "opt-btn" + (isArabicText(choice) && !/[A-Za-zÄÖÜäöü]/.test(choice.replace(/<[^>]+>/g, "")) ? " ar" : "");
     btn.innerHTML = choice;
     btn.dataset.choice = choice;
     btn.onclick = () => selectMC(choice, btn, item.correct, item.explanation);
