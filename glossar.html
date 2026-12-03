@@ -145,6 +145,18 @@ function verbGroupHtml(){
     ${list.map(v => `<div class="glossary-word-row"><span class="ar" lang="ar">${v.inf}</span><span class="de">${v.bed}${verbTableHtml(v)}</span></div>`).join("")}
   </section>`;
 }
+/* Grammatik-Begriffe (LESSONS.Grammatik in vocab.js) – eigener Block im Glossar */
+function grammatikGroupHtml(){
+  if(typeof LESSONS === "undefined" || !LESSONS.Grammatik) return "";
+  const seen = new Set();
+  const list = LESSONS.Grammatik.filter(w => !seen.has(w.arabic.trim()) && seen.add(w.arabic.trim())).filter(w => !glossaryQuery
+    || glossaryNorm(w.arabic).includes(glossaryQuery) || glossaryNorm(w.german).includes(glossaryQuery));
+  if(!list.length) return "";
+  return `<section class="glossary-group">
+    <h2 class="glossary-group-title">Grammatik-Begriffe<span class="count">${list.length}</span></h2>
+    ${list.map(w => `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(w.arabic)}</span><span class="de">${w.german}</span></div>`).join("")}
+  </section>`;
+}
 function formenGroupHtml(){
   if(typeof PERSONEN_FORMEN === "undefined") return "";
   const list = PERSONEN_FORMEN.filter(formenMatches);
@@ -194,7 +206,7 @@ function render(){
       <h2 class="glossary-group-title">Alle Vokabeln<span class="count">${words.length}</span></h2>
       ${words.map(w => rowHtml(w, true)).join("")}
     </section>` : "";
-    html += formenGroupHtml() + verbGroupHtml();
+    html += grammatikGroupHtml() + formenGroupHtml() + verbGroupHtml();
   } else {
     html = groupHtml(glossaryFilter, CATEGORIES[glossaryFilter].de, CATEGORIES[glossaryFilter].ar);
   }

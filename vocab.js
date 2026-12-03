@@ -487,6 +487,7 @@ const LESSONS = {
     { arabic: "اِسْمٌ مَوْصُولٌ", german: "Relativpronomen"},
     { arabic: "جُمْلَةُ صِلَةٍ", german: "Relativsatz" },
     { arabic: "مَنْصُوبٌ", german: "Akkusativ" },
+    { arabic: "حَرْفُ نِدَاءٍ", german: "Vokativpartikel (Anredepartikel), z. B. يَا – ḥarfu nidāʾin" },
   ]
 
 };

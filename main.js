@@ -382,8 +382,8 @@ const SATZANALYSE = {
               "quelle": "Lektion 5, Punkt 2, S. 19"
       },
       {
-              "term": "يَا – Anrede",
-              "explanation": "يَا ist eine Anredepartikel (Vokativ). Das Nomen danach hat nur ein Damma, kein Tanwîn: يَا مُحَمَّدُ (nicht يَا مُحَمَّدٌ).",
+              "term": "يَا – Anrede (حَرْفُ نِدَاءٍ)",
+              "explanation": "يَا ist eine Anredepartikel (Vokativpartikel), auf Arabisch حَرْفُ نِدَاءٍ (ḥarfu nidāʾin). Das Nomen danach hat nur ein Damma, kein Tanwîn: يَا مُحَمَّدُ (nicht يَا مُحَمَّدٌ).",
               "quelle": "Lektion 5, Punkt 3, S. 19"
       },
       {
