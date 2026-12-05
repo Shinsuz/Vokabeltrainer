@@ -462,6 +462,21 @@ const LESSONS = {
       { arabic: "بَحْرٌ", german: "ein Meer", plural: "بِحَارٌ", alt: { arabic: "الْبَحْرُ", german: "das Meer" }, categories: ["ism"] },
       { arabic: "فُنْدُقٌ", german: "ein Hotel", plural: "فَنَادِقُ", alt: { arabic: "الْفُنْدُقُ", german: "das Hotel" }, categories: ["ism"] },
       { arabic: "طَائِرَةٌ", german: "ein Flugzeug", plural: "طَائِرَاتٌ", alt: { arabic: "الطَّائِرَةُ", german: "das Flugzeug" }, categories: ["ism"] },
+      /* ---- Plurale aus Übung 2 (حَوِّلِ الْمُبْتَدَأَ إِلَى جَمْعٍ): هَذَا بَيْتٌ → هَذِهِ بُيُوتٌ ----
+         gleiche Einträge wie in den früheren Lektionen, damit sie auch hier in der Wortliste stehen */
+      { arabic: "بَيْتٌ", german: "ein Haus", plural: "بُيُوتٌ", pluralBook: true, alt: { arabic: "الْبَيْتُ", german: "das Haus" }, categories: ["ism"] },
+      { arabic: "نَجْمٌ", german: "ein Stern", plural: "نُجُومٌ", pluralBook: true, alt: { arabic: "النَّجْمُ", german: "der Stern" }, categories: ["ism"] },
+      { arabic: "الدَّرْسُ", german: "die Lektion, die Unterrichtsstunde", plural: "الدُّرُوسُ", alt: { arabic: "دَرْسٌ", german: "eine Lektion, eine Unterrichtsstunde" }, categories: ["ism"] },
+      { arabic: "قَلَمٌ", german: "ein Stift", plural: "أَقْلَامٌ", pluralBook: true, alt: { arabic: "الْقَلَمُ", german: "der Stift" }, categories: ["ism"] },
+      { arabic: "بَابٌ", german: "eine Tür", plural: "أَبْوَابٌ", pluralBook: true, alt: { arabic: "الْبَابُ", german: "die Tür" }, categories: ["ism"] },
+      { arabic: "جَبَلٌ", german: "ein Berg", plural: "جِبَالٌ", alt: { arabic: "الْجَبَلُ", german: "der Berg" }, categories: ["ism"] },
+      { arabic: "كَلْبٌ", german: "ein Hund", plural: "كِلَابٌ", pluralBook: true, alt: { arabic: "الْكَلْبُ", german: "der Hund" }, categories: ["ism"] },
+      { arabic: "كِتَابٌ", german: "ein Buch", plural: "كُتُبٌ", pluralBook: true, alt: { arabic: "الْكِتَابُ", german: "das Buch" }, categories: ["ism"] },
+      { arabic: "حِمَارٌ", german: "ein Esel", plural: "حُمُرٌ", pluralBook: true, alt: { arabic: "الْحِمَارُ", german: "der Esel" }, categories: ["ism"] },
+      { arabic: "سَرِيرٌ", german: "ein Bett", plural: "سُرُرٌ", pluralBook: true, alt: { arabic: "السَّرِيرُ", german: "das Bett" }, categories: ["ism"] },
+      { arabic: "مَكْتَبٌ", german: "ein Schreibtisch, ein Burö (nach Lektion 7)", plural: "مَكَاتِبُ", pluralBook: true, alt: { arabic: "الْمَكْتَبُ", german: "der Schreibtisch, das Büro" }, categories: ["ism"] },
+      { arabic: "سَاعَةٌ ", german: "eine Uhr", plural: "سَاعَاتٌ", pluralBook: true, alt: { arabic: "السَّاعَةُ", german: "die Uhr" }, categories: ["ism"] },
+      { arabic: "السَّيَّارَةُ", german: "das Auto", plural: "السَّيَّارَاتُ", pluralBook: true, alt: { arabic: "سَيَّارَةٌ", german: "ein Auto" }, categories: ["ism"] },
     ],
 
   Grammatik: [
