@@ -5,7 +5,7 @@
    - Baut den Umschalter (☀/☾) oben rechts in die Leiste .tr-topbar ein. */
 (function(){
   var KEY = "theme_mode_v1", root = document.documentElement;
-  var BG = { light: "#f5efe3", dark: "#0e0a07" };
+  var BG = { light: "#e9dfcb", dark: "#0e0a07" };
   function saved(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
   function current(){ return root.getAttribute("data-theme") === "light" ? "light" : "dark"; }
   function syncMeta(){
