@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
+<script src="theme-mode.js?v=1"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -16,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=22">
+<link rel="stylesheet" href="theme.css?v=23">
 <script src="main.js"></script>
 <script src="vocab.js"></script>
 <script src="plural-saetze.js"></script>
@@ -87,7 +88,7 @@
 .rs-kind{font-size:.75rem;color:var(--text-dim);margin-right:.3rem}
 .theme-head{grid-column:1/-1;width:100%;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:.6rem 0 .1rem;padding-top:.5rem;border-top:1px solid var(--line)}
 .theme-pill{border-style:dashed}
-.why-box{width:100%;max-width:560px;text-align:left;background:var(--wrong-soft);border:1px solid rgba(240,143,115,.4);border-radius:12px;padding:.6rem .8rem;font-size:.92rem;line-height:1.6;color:var(--text)}
+.why-box{width:100%;max-width:560px;text-align:left;background:var(--wrong-soft);border:1px solid var(--wrong);border-radius:12px;padding:.6rem .8rem;font-size:.92rem;line-height:1.6;color:var(--text)}
 .why-title{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--wrong);margin-bottom:.2rem}
 .why-box ul{margin:0;padding-left:1.1rem}
 .why-box .rs-rules{margin-top:.45rem}
@@ -1808,7 +1809,13 @@ const ROLE_LABELS = {
 };
 const ROLE_FALLBACK_PALETTE = ["#e5ba73", "#7fd6c2", "#7fa8e8", "#c98af0", "#f0a8c9", "#9ee87a", "#f0935a", "#f0e07a"];
 function roleColor(role, idx){
-  return ROLE_COLORS[role] || ROLE_FALLBACK_PALETTE[(idx || 0) % ROLE_FALLBACK_PALETTE.length];
+  const c = ROLE_COLORS[role] || ROLE_FALLBACK_PALETTE[(idx || 0) % ROLE_FALLBACK_PALETTE.length];
+  return document.documentElement.getAttribute("data-theme") === "light" ? darkenHex(c, 0.5) : c;
+}
+/* Heller Modus: Pastellfarben dunkler machen, damit sie auf hellem Grund lesbar sind */
+function darkenHex(hex, f){
+  const h = hex.replace("#", "");
+  return "#" + [0, 2, 4].map(i => Math.round(parseInt(h.substr(i, 2), 16) * f).toString(16).padStart(2, "0")).join("");
 }
 function roleLabel(role){
   return ROLE_LABELS[role] || role;
@@ -2045,7 +2052,7 @@ function refreshRoleHighlight(){
   const assignedHere = satzbauState.selected !== null ? satzbauState.assignments[lvl][satzbauState.selected] : null;
   document.querySelectorAll("#role-row .role-btn").forEach(b => {
     const isActive = b.dataset.role === assignedHere;
-    b.style.background = isActive ? hexToRgba(b.dataset.color, 0.18) : "rgba(255, 255, 255, 0.03)";
+    b.style.background = isActive ? hexToRgba(b.dataset.color, 0.18) : "var(--surface-2)";
     b.style.boxShadow = isActive ? `0 0 0 2px ${hexToRgba(b.dataset.color, 0.35)}` : "none";
   });
 }
@@ -2110,7 +2117,7 @@ function checkSatzbau(){
       btn.classList.add(correct ? "correct" : "wrong");
       btn.style.borderColor = "";
       const roleSpan = btn.querySelector(".w-role");
-      if(roleSpan) roleSpan.style.color = correct ? "#7fd6c2" : "#d98a73";
+      if(roleSpan) roleSpan.style.color = correct ? "var(--ok)" : "var(--wrong)";
     }
   });
   satzbauState.overallCorrect = satzbauState.overallCorrect && levelCorrect;

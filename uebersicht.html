@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
+<script src="theme-mode.js?v=1"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -16,13 +17,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=22">
+<link rel="stylesheet" href="theme.css?v=23">
 <script src="vocab.js"></script>
 <script src="main.js"></script>
 <style>
 /* ---------- Übersicht: alle Formen und Regeln auf einen Blick ---------- */
 .ov-jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
-.ov-jump a{padding:.35rem .8rem;border:1px solid var(--line-strong);border-radius:999px;color:var(--gold-bright);text-decoration:none;font-size:.85rem;font-weight:600;background:rgba(30,24,19,.6)}
+.ov-jump a{padding:.35rem .8rem;border:1px solid var(--line-strong);border-radius:999px;color:var(--gold-bright);text-decoration:none;font-size:.85rem;font-weight:600;background:var(--surface)}
 .ov-jump a:hover{background:var(--gold-soft)}
 .ov-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1rem 1rem 1.1rem;margin:0 0 1.1rem;scroll-margin-top:1rem}
 .ov-sec h2{margin:0 0 .25rem;font-size:1.25rem;color:var(--cream);display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
@@ -52,7 +53,7 @@
 .ov-verbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
 .ov-verbs h3{margin:0 0 .2rem;font-size:1rem;color:var(--cream)}
 .ov-verbs h3 .ar{font-family:var(--font-arabic);color:var(--gold-bright);font-size:1.2rem}
-.ov-search{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line-strong);border-radius:12px;padding:.45rem .7rem;margin:0 0 .8rem;background:rgba(0,0,0,.2)}
+.ov-search{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line-strong);border-radius:12px;padding:.45rem .7rem;margin:0 0 .8rem;background:var(--surface-2)}
 .ov-search input{flex:1;background:none;border:0;color:var(--cream);font:inherit;font-size:1rem;outline:none;min-width:0}
 .ov-lesson{margin:0 0 .9rem}
 .ov-lesson h3{margin:0;padding:.5rem 0 .35rem;font-size:1rem;color:var(--gold-bright);border-bottom:1px solid var(--line-strong);display:flex;justify-content:space-between}
@@ -68,8 +69,9 @@
 .ov-w{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.2rem .5rem;border-radius:9px;border:1px solid var(--line)}
 .ov-w .ar{font-family:var(--font-arabic);font-size:1.2rem;color:var(--cream);line-height:1.5}
 .ov-w small{font-size:.68rem;color:var(--text-dim);white-space:nowrap}
-.ov-w.fi{border-color:#e0b45f;background:rgba(224,180,95,.1)} .ov-w.fi small{color:#e0b45f}
-.ov-w.fa{border-color:#5fc9e0;background:rgba(95,201,224,.1)} .ov-w.fa small{color:#5fc9e0}
+.ov-w.fi{--rc:#e0b45f;border-color:var(--rc);background:rgba(224,180,95,.1)} .ov-w.fi small{color:var(--rc)}
+.ov-w.fa{--rc:#5fc9e0;border-color:var(--rc);background:rgba(95,201,224,.1)} .ov-w.fa small{color:var(--rc)}
+html[data-theme="light"] .ov-w.fi{--rc:#8a6420} html[data-theme="light"] .ov-w.fa{--rc:#1d7d92}
 .ov-ps .de{color:var(--text-dim);font-size:.88rem;align-self:center}
 .ov-src{margin-top:.25rem;font-size:.75rem;color:var(--gold);font-weight:600}
 .ov-src.erg{color:var(--text-dim);font-style:italic;font-weight:500}
