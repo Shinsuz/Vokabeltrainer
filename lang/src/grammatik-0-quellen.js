@@ -1,0 +1,27 @@
+// Fundstellen (Feld "quelle" in main.js) als Muster – [Deutsch, Türkisch, Englisch]
+// Die Seitenzahlen beziehen sich auf das deutsche Madina-Buch 1.
+module.exports = [
+["Lektion {}, Punkt {}, S. {}","Ders {}, madde {}, s. {}","Lesson {}, point {}, p. {}"],
+["Lektion {}, Merke {}, S. {}","Ders {}, not {}, s. {}","Lesson {}, note {}, p. {}"],
+["Lektion {}, S. {}","Ders {}, s. {}","Lesson {}, p. {}"],
+["Lektion {}, Merke, S. {}","Ders {}, not, s. {}","Lesson {}, note, p. {}"],
+["Lektion {}, S. {} und Merke {}","Ders {}, s. {} ve not {}","Lesson {}, p. {} and note {}"],
+["Lektion {}, Merke {}–{}, S. {}","Ders {}, not {}–{}, s. {}","Lesson {}, notes {}–{}, p. {}"],
+["Lektion {}, Merke a), S. {}","Ders {}, not a), s. {}","Lesson {}, note a), p. {}"],
+["Lektion {}, Punkt {} und Merke b), S. {}","Ders {}, madde {} ve not b), s. {}","Lesson {}, point {} and note b), p. {}"],
+["Lektion {}, Merke c), S. {}","Ders {}, not c), s. {}","Lesson {}, note c), p. {}"],
+["Lektion {}, Merke d), S. {}","Ders {}, not d), s. {}","Lesson {}, note d), p. {}"],
+["Lektion {}, Punkt {}–{}, S. {}","Ders {}, madde {}–{}, s. {}","Lesson {}, points {}–{}, p. {}"],
+["Lektion {}, Wörter, S. {}","Ders {}, kelimeler, s. {}","Lesson {}, words, p. {}"],
+["Lektion {} Teil A, Punkt {}, S. {}","Ders {} A bölümü, madde {}, s. {}","Lesson {} part A, point {}, p. {}"],
+["Lektion {} Teil B, Punkt {}, S. {}","Ders {} B bölümü, madde {}, s. {}","Lesson {} part B, point {}, p. {}"],
+["Lektion {} Teil B, Punkt {}, S. {} – Satzanalyse ergänzt","Ders {} B bölümü, madde {}, s. {} – cümle tahlili eklendi","Lesson {} part B, point {}, p. {} – sentence analysis added"],
+["Lektion {} Teil C, S. {}","Ders {} C bölümü, s. {}","Lesson {} part C, p. {}"],
+["Lektion {}, Punkt {} (Merke), S. {}","Ders {}, madde {} (not), s. {}","Lesson {}, point {} (note), p. {}"],
+["Lektion {}, Übung {} – Beispiele aus der Übung","Ders {}, alıştırma {} – alıştırmadan örnekler","Lesson {}, exercise {} – examples from the exercise"],
+["Lektion {}, Punkt {}, S. {} und Lektion {}, Punkt {}, S. {} – Begriffe ergänzt","Ders {}, madde {}, s. {} ve Ders {}, madde {}, s. {} – terimler eklendi","Lesson {}, point {}, p. {} and lesson {}, point {}, p. {} – terms added"],
+["Lektion {}, Übung {}","Ders {}, alıştırma {}","Lesson {}, exercise {}"],
+["Lektion {}, Wörter","Ders {}, kelimeler","Lesson {}, words"],
+["Lektion {}, Merke {}","Ders {}, not {}","Lesson {}, note {}"],
+["Lektion {}, Punkt {}","Ders {}, madde {}","Lesson {}, point {}"],
+];
