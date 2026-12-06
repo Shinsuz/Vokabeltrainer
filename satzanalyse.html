@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
+<script src="lang-mode.js?v=1"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -17,10 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=24">
+<link rel="stylesheet" href="theme.css?v=25">
 <script src="main.js"></script>
 <script src="vocab.js"></script>
 <script src="plural-saetze.js"></script>
+<script src="i18n-data.js?v=1"></script>
 <style>
 .role-help{margin:10px 0 0;font-size:.92rem;opacity:.95}
 .role-help summary{cursor:pointer;color:var(--accent,#e5ba73);font-weight:600}
@@ -317,7 +319,7 @@ function themeItem(key, sn, words, extraKey){
 function themeItems(key){
   const t = themeOf(key);
   if(!t) return [];
-  const items = (t.questions || []).map(q => ({ kind: q.type, key: "th:" + key.slice(2) + ":" + (q.question || q.statement), lesson: key, ...q }));
+  const items = (t.questions || []).map(q => ({ kind: q.type, key: "th:" + key.slice(2) + ":" + (q._key || q.question || q.statement), lesson: key, ...q }));
   if(t.roles) allSentences().forEach(sn => {
     /* nur die Rollen dieses Themas, je Wort die erste passende Ebene */
     const words = sn.s.words.map(w => {
@@ -750,7 +752,7 @@ function itemsForLesson(key){
   if(isThemeKey(key)) return (ITEM_CACHE[key] = themeItems(key));
   const l = SATZANALYSE[key] || {};
   const items = [];
-  (l.questions || []).forEach(q => items.push({ kind: q.type, key: (q.type === "mc" ? "q:" + q.question : "t:" + q.statement), lesson: key, ...q }));
+  (l.questions || []).forEach(q => items.push({ kind: q.type, key: (q.type === "mc" ? "q:" + (q._key || q.question) : "t:" + (q._key || q.statement)), lesson: key, ...q }));
   (l.sentences || []).forEach(s => {
     const sk = s.words.map(w => w.text).join("|");
     items.push({ kind: "satzbau", key: "s:" + sk, lesson: key, words: s.words, translation: s.translation });

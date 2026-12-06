@@ -1173,6 +1173,18 @@ body.has-overlay { overflow: hidden; }
    ========================================================================== */
 .theme-toggle { margin-left: auto; flex-shrink: 0; font-size: 1.1rem; line-height: 1; }
 @media (min-width: 760px) { .theme-toggle { margin-left: 0.4rem; } }
+/* Sprach-Umschalter DE/TR/EN (lang-mode.js) – sitzt links vom Hell/Dunkel-Knopf */
+.lang-select {
+  margin-left: auto; flex-shrink: 0;
+  height: var(--tap); min-width: var(--tap); padding: 0 0.55rem;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
+  color: var(--cream); font: 600 0.85rem/1 var(--font-main); letter-spacing: 0.04em;
+  cursor: pointer; appearance: none; -webkit-appearance: none; text-align: center;
+}
+.lang-select:hover { border-color: var(--line-strong); background: var(--surface-3); }
+.lang-select option { background: var(--surface-solid); color: var(--cream); }
+.lang-select + .theme-toggle { margin-left: 0.4rem; }
+@media (min-width: 760px) { .lang-select { margin-left: 0.4rem; } }
 
 html[data-theme="light"] {
   --bg:            #e9dfcb;

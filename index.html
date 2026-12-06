@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
+<script src="lang-mode.js?v=1"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -17,9 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=24">
+<link rel="stylesheet" href="theme.css?v=25">
 <script>if(location.hash === "#glossar") location.replace("glossar.html");  /* alte Links aufs Glossar */</script>
 <script src="vocab.js"></script>
+<script src="i18n-data.js?v=1"></script>
 </head>
 <body class="bb-trainer">
 
@@ -168,7 +170,7 @@ let formFilter = "beide";                 // beide | unbestimmt | mit-al
 try{ formFilter = localStorage.getItem(FORM_KEY) || "beide"; }catch(e){}
 const altCache = new Map();
 function altCard(w){
-  if(!altCache.has(w)) altCache.set(w, { arabic: w.alt.arabic, german: w.alt.german, categories: w.categories, isAltOf: w });
+  if(!altCache.has(w)) altCache.set(w, { arabic: w.alt.arabic, german: w.alt.german, _de: w.alt._de, categories: w.categories, isAltOf: w });
   return altCache.get(w);
 }
 function nounForm(w){
@@ -176,7 +178,7 @@ function nounForm(w){
      ein-/ال-Form – sie gehören zu keiner der beiden Gruppen und bleiben immer dabei. */
   if(!w.alt && !w.isAltOf && /\s/.test(w.arabic.trim())) return null;
   const isNoun = w.alt || w.isAltOf ||
-    (Array.isArray(w.categories) && w.categories.includes("ism") && /^(ein|eine|der|die|das)\s/i.test(w.german.trim()));
+    (Array.isArray(w.categories) && w.categories.includes("ism") && /^(ein|eine|der|die|das)\s/i.test((w._de || w.german).trim()));
   if(!isNoun) return null;
   return stripHarakat(w.arabic.trim()).startsWith("ال") ? "mit-al" : "unbestimmt";
 }
@@ -730,8 +732,9 @@ function selectMC(choice, btn, correctAnswer){
 function renderWrite(){
   const word = currentWord;
   function normalizeText(t){
-    return (t||"").toLowerCase().replace(/[̀-ͯ]/g,"")
-      .replace(/[^a-z0-9äöüß\s]/g,"")
+    const lng = (window.I18N && I18N.lang) || "de";
+    return (t||"").toLocaleLowerCase(lng === "tr" ? "tr" : undefined).replace(/[̀-ͯ]/g,"")
+      .replace(/[^\p{L}\p{N}\s]/gu,"")
       .replace(/\s+/g," ").trim();
   }
 
@@ -759,7 +762,7 @@ function renderWrite(){
       if(!norm) return;
       acc.add(norm);
       // allow omitting indefinite articles (ein/eine/einen)
-      const m = norm.match(/^(ein|eine|einen)\s+(.*)$/);
+      const m = norm.match(/^(ein|eine|einen|a|an|the|bir)\s+(.*)$/);
       if(m && m[2]) acc.add(normalizeText(m[2]));
       // also allow variants where parentheses content was the alternative: handled by parseVariants
     });
