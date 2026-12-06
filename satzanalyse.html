@@ -359,6 +359,9 @@ function mcItem(key, id, question, choices, correct, explanation){
   return { kind: "mc", key: "th:" + key.slice(2) + ":" + id, lesson: key, question, choices: shuffle([...new Set(choices)]), correct, explanation };
 }
 const arSpan = t => `<span class='ar'>${escHtml(t)}</span>`;
+/* Übersetzung (lang-mode.js): tt("Text"), T("Vorlage mit {0} {1}", …) – Platzhalter werden nach dem Übersetzen eingesetzt */
+const tt = s => (window.t ? window.t(s) : s);
+const T = (s, ...a) => tt(s).replace(/\{(\d)\}/g, (m, i) => a[i]);
 function vocabWords(){ return typeof LESSONS === "undefined" ? [] : Object.entries(LESSONS).filter(([k]) => k !== "Grammatik").flatMap(([, ws]) => ws); }
 
 /* ---------- Besitz: لِ (untrennbar) / عِنْدَ (trennbar) / مَعَ ---------- */
@@ -370,18 +373,18 @@ function besitzItems(key){
   [[untrennbar, true], [trennbar, false]].forEach(([list, li]) => list.forEach(([ar, de], n) => {
     const p = P[n % P.length];
     const right = (li ? p[1] : p[2]) + " " + ar, wrong = (li ? p[2] : p[1]) + " " + ar;
-    items.push(mcItem(key, "bz:" + ar, `„${p[0][0].toUpperCase() + p[0].slice(1)} ${de}.“ – wie sagt man das?`, [arSpan(right), arSpan(wrong)], arSpan(right),
+    items.push(mcItem(key, "bz:" + ar, T("„{0}“ – wie sagt man das?", tt(`${p[0][0].toUpperCase() + p[0].slice(1)} ${de}.`)), [arSpan(right), arSpan(wrong)], arSpan(right),
       li ? "Verwandte und Körperteile sind untrennbar → لِ (Lektion 10, Punkt 4)." : "Dinge kann man weggeben, sie sind trennbar → عِنْدَ (Lektion 10, Punkt 3)."));
   }));
-  items.push(mcItem(key, "bz:inda-maa1", `${arSpan("الْمُدَرِّسُ عِنْدَ الْمُدِيرِ")} – was ist gemeint?`,
+  items.push(mcItem(key, "bz:inda-maa1", T("{0} – was ist gemeint?", arSpan("الْمُدَرِّسُ عِنْدَ الْمُدِيرِ")),
     ["Der Lehrer ist beim Direktor (in dessen Büro).", "Der Lehrer ist irgendwo mit dem Direktor zusammen."],
     "Der Lehrer ist beim Direktor (in dessen Büro).", "عِنْدَ legt den Ort fest, مَعَ nicht (Lektion 10, Punkt 7)."));
-  items.push(mcItem(key, "bz:inda-maa2", `${arSpan("الْمُدَرِّسُ مَعَ الْمُدِيرِ")} – was ist gemeint?`,
+  items.push(mcItem(key, "bz:inda-maa2", T("{0} – was ist gemeint?", arSpan("الْمُدَرِّسُ مَعَ الْمُدِيرِ")),
     ["Der Lehrer ist irgendwo mit dem Direktor zusammen.", "Der Lehrer ist beim Direktor (in dessen Büro)."],
     "Der Lehrer ist irgendwo mit dem Direktor zusammen.", "مَعَ legt den Ort nicht fest (Lektion 10, Punkt 7)."));
   items.push(mcItem(key, "bz:li-mir", "Wie heißt „gehört mir“?", [arSpan("لِي"), arSpan("لَي"), arSpan("لَكَ"), arSpan("لِيَ")], arSpan("لِي"),
     "لِ bekommt vor Pronomen ein Fatha (لَكَ، لَهُ، لَهَا) – nur bei „mir“ bleibt es Kasra: لِي."));
-  items.push(mcItem(key, "bz:ma", `${arSpan("مَا عِنْدِي سَيَّارَةٌ")} bedeutet …`, ["Ich habe kein Auto.", "Was ist mein Auto?", "Ich habe ein Auto.", "Wo ist mein Auto?"], "Ich habe kein Auto.",
+  items.push(mcItem(key, "bz:ma", T("{0} bedeutet …", arSpan("مَا عِنْدِي سَيَّارَةٌ")), ["Ich habe kein Auto.", "Was ist mein Auto?", "Ich habe ein Auto.", "Wo ist mein Auto?"], "Ich habe kein Auto.",
     "مَا wird hier als Verneinung gebraucht (Lektion 10, Punkt 9)."));
   return items;
 }
@@ -408,14 +411,14 @@ function diesItems(key){
     ["هَذِهِ","مَدْرَسَةٌ","الْمَدْرَسَةُ","eine Schule","diese Schule","Schule"]];
   const items = [];
   N.forEach(([d, ind, def, deInd, deDef]) => {
-    const satz = `Dies ist ${deInd}.`, nur = `nur „${deDef}“ – noch kein Satz`;
-    items.push(mcItem(key, "di:a:" + ind, `Was bedeutet ${arSpan(d + " " + ind)}?`, [satz, nur], satz, "Ohne ال ist das Nomen das Khabar: ein ganzer Satz."));
-    items.push(mcItem(key, "di:b:" + def, `Was bedeutet ${arSpan(d + " " + def)}?`, [nur, satz], nur, "Mit ال gehört das Nomen zum Hinweiswort: „dies …“. Für einen Satz fehlt noch die Aussage (Khabar), z. B. … جَدِيدٌ (Lektion 8, Punkt 1)."));
+    const satz = tt(`Dies ist ${deInd}.`), nur = T("nur „{0}“ – noch kein Satz", tt(deDef));
+    items.push(mcItem(key, "di:a:" + ind, T("Was bedeutet {0}?", arSpan(d + " " + ind)), [satz, nur], satz, "Ohne ال ist das Nomen das Khabar: ein ganzer Satz."));
+    items.push(mcItem(key, "di:b:" + def, T("Was bedeutet {0}?", arSpan(d + " " + def)), [nur, satz], nur, "Mit ال gehört das Nomen zum Hinweiswort: „dies …“. Für einen Satz fehlt noch die Aussage (Khabar), z. B. … جَدِيدٌ (Lektion 8, Punkt 1)."));
     const adj = d === "هَذَا" ? ["جَدِيدٌ","الْجَدِيدُ","neu"] : ["جَدِيدَةٌ","الْجَدِيدَةُ","neu"];
     const G = deDef.charAt(0).toUpperCase() + deDef.slice(1);
-    items.push(mcItem(key, "di:c:" + def, `„${G} ist ${adj[2]}.“ – wie heißt das?`,
+    items.push(mcItem(key, "di:c:" + def, T("„{0}“ – wie heißt das?", tt(`${G} ist ${adj[2]}.`)),
       [arSpan(`${d} ${def} ${adj[0]}`), arSpan(`${d} ${ind} ${adj[0]}`), arSpan(`${d} ${def} ${adj[1]}`)], arSpan(`${d} ${def} ${adj[0]}`),
-      `${d} ${def} = „${deDef}“, dazu die Aussage ${adj[0]} („ist ${adj[2]}“). Ohne ال (${d} ${ind} ${adj[0]}) hieße es „Dies ist ${deInd.startsWith("eine") ? "eine neue" : "ein neues/neuer"} …“; mit ${adj[1]} fehlt die Aussage.`));
+      T("{0} {1} = „{2}“, dazu die Aussage {3} („ist neu“). Ohne ال ({0} {4} {3}) hieße es „Dies ist {5} …“; mit {6} fehlt die Aussage.", d, def, tt(deDef), adj[0], ind, tt(deInd.startsWith("eine") ? "eine neue" : "ein neues/neuer"), adj[1])));
   });
   return items;
 }
@@ -444,8 +447,8 @@ function endungItems(key){
       const shown = sn.s.words.map((x, j) => j === i ? "……" : x.text).join(" ");
       const why = { marfu: "marfû' (Damma): Es ist Mubtada, Khabar oder Fa'il.", majrur: "majrûr (Kasra): Es steht nach einer Präposition oder ist Mudâf ilaihi.", mansub: "mansûb (Fatha): Es ist ein Zarf bzw. steht an dessen Stelle." }[cas];
       items.push(mcItem(key, "en:" + sn.s.words.map(x => x.text).join("|") + ":" + i,
-        `${arSpan(shown)}<br><small>${String(sn.s.translation).replace(/<[^>]+>/g, "")}</small><br>Welche Endung ist richtig?`,
-        opts.map(arSpan), arSpan(t), `${t} ist ${why}`));
+        T("{0}<br><small>{1}</small><br>Welche Endung ist richtig?", arSpan(shown), String(sn.s.translation).replace(/<[^>]+>/g, "")),
+        opts.map(arSpan), arSpan(t), T("{0} ist {1}", t, tt(why))));
     });
   });
   return items;
@@ -467,7 +470,7 @@ function mudafFehlerItems(key){
       if(MOON.has(bare[0])) wrong.push("الْ" + t + " " + nxt.text);
       if(t.endsWith("ُ")) wrong.push(t.slice(0, -1) + "ٌ " + nxt.text);
       if(!wrong.length) return;
-      items.push(mcItem(key, "mf:" + pair, `Welche Idafa ist richtig?<br><small>${String(sn.s.translation).replace(/<[^>]+>/g, "")}</small>`,
+      items.push(mcItem(key, "mf:" + pair, T("Welche Idafa ist richtig?<br><small>{0}</small>", String(sn.s.translation).replace(/<[^>]+>/g, "")),
         [pair, ...wrong].map(arSpan), arSpan(pair), "Der Mudâf hat weder ال noch Tanwîn – er ist durch seine Position schon bestimmt (Lektion 5, Merke a)."));
     });
   });
@@ -476,14 +479,14 @@ function mudafFehlerItems(key){
 /* Männlich oder weiblich? Nur Wörter, deren Geschlecht feststeht: in den Sätzen als
    Mudhakkar/Muannath markiert, oder aus den Personen-Formen (m / f). */
 function genusItems(key){
-  const M = "männlich (مُذَكَّر)", F = "weiblich (مُؤَنَّث)";
+  const M = tt("männlich (مُذَكَّر)"), F = tt("weiblich (مُؤَنَّث)");
   const map = new Map();
   allSentences().forEach(sn => sn.s.words.forEach(w => {
     if(hasTag(w, "Mudhakkar")) map.set(w.text, "m");
     else if(hasTag(w, "Muannath")) map.set(w.text, "f");
   }));
   if(typeof PERSONEN_FORMEN !== "undefined") PERSONEN_FORMEN.forEach(p => { if(!map.has(p.m)) map.set(p.m, "m"); if(!map.has(p.f)) map.set(p.f, "f"); });
-  return [...map.entries()].map(([w, g]) => mcItem(key, "gn:" + w, `Ist ${arSpan(w)} männlich oder weiblich?`, [M, F], g === "m" ? M : F,
+  return [...map.entries()].map(([w, g]) => mcItem(key, "gn:" + w, T("Ist {0} männlich oder weiblich?", arSpan(w)), [M, F], g === "m" ? M : F,
     g === "f" ? (/ة[ًٌٍَُِ]*$/.test(w) ? "Weiblich – erkennbar an der Endung ة (Ta marbûta)." : "Weiblich – auch ohne ة-Endung.") : "Männlich – keine weibliche Endung ة."));
 }
 /* Pluralart: gesund oder gebrochen? (nur Plurale aus dem Buch) */
@@ -495,8 +498,8 @@ function pluralArtItems(key){
     if(typ !== "gesund" && typ !== "gebrochen") return;
     const pl = w.plural.split("/")[0].trim();
     if(seen.has(pl)) return; seen.add(pl);
-    const G = "gesunder Plural (Endung angehängt)", B = "gebrochener Plural (Wort verändert)";
-    items.push(mcItem(key, "pa:" + pl, `${arSpan(w.arabic)} → ${arSpan(pl)} – welche Pluralart?`, [G, B], typ === "gesund" ? G : B,
+    const G = tt("gesunder Plural (Endung angehängt)"), B = tt("gebrochener Plural (Wort verändert)");
+    items.push(mcItem(key, "pa:" + pl, T("{0} → {1} – welche Pluralart?", arSpan(w.arabic), arSpan(pl)), [G, B], typ === "gesund" ? G : B,
       typ === "gesund" ? "Gesund: Die Endung ـُونَ bzw. ـَاتٌ wird angehängt (bei ـَاتٌ wird ة zu ت)." : "Gebrochen: Das Wortgerüst ändert sich – den Plural mit dem Wort lernen."));
   });
   return items;
@@ -519,8 +522,8 @@ function hinweisItems(key){
       const id = "hw:" + ws.join("|") + ":" + i;
       if(seen.has(id)) return; seen.add(id);
       const others = shuffle(DEMS.filter(d => d !== t)).slice(0, 3);
-      items.push(mcItem(key, id, `${arSpan(shown)}<br><small>${String(sn.s.translation).replace(/<[^>]+>/g, "")}</small><br>Welches Hinweiswort fehlt?`,
-        [t, ...others].map(arSpan), arSpan(t), `${t}: ${DEM_WHY[t]}.`));
+      items.push(mcItem(key, id, T("{0}<br><small>{1}</small><br>Welches Hinweiswort fehlt?", arSpan(shown), String(sn.s.translation).replace(/<[^>]+>/g, "")),
+        [t, ...others].map(arSpan), arSpan(t), T("{0}: {1}.", t, tt(DEM_WHY[t]))));
     });
   });
   return items;
@@ -534,7 +537,7 @@ function lueckenItems(key){
       if(!w.blank || !w.blank.options.some(o => o !== w.text)) return;
       const shown = ws.map((x, j) => j === i ? "……" : x.text).join(" ");
       items.push(mcItem(key, "lk:" + ws.map(x => x.text).join("|") + ":" + i,
-        `${arSpan(shown)}<br><small>${String(sn.s.translation).replace(/<[^>]+>/g, "")}</small><br>Welche Form passt?`,
+        T("{0}<br><small>{1}</small><br>Welche Form passt?", arSpan(shown), String(sn.s.translation).replace(/<[^>]+>/g, "")),
         w.blank.options.map(arSpan), arSpan(w.text)));
     });
   });
@@ -550,9 +553,9 @@ function sonneItems(key){
     const ch = bare[2];
     if(!ch || seen.has(bare)) return; seen.add(bare);
     const sun = SUN.has(ch);
-    const S = "Sonnenbuchstabe – das ل wird nicht gesprochen", M = "Mondbuchstabe – das ل wird gesprochen";
-    items.push(mcItem(key, "sm:" + bare, `${arSpan(a)} – Sonnen- oder Mondbuchstabe?`, [S, M], sun ? S : M,
-      sun ? `${ch} ist ein Sonnenbuchstabe: Das ل von ال wird an ihn angeglichen, man erkennt es am Shadda.` : `${ch} ist ein Mondbuchstabe: al- wird ganz normal gesprochen (Sukûn auf dem ل).`));
+    const S = tt("Sonnenbuchstabe – das ل wird nicht gesprochen"), M = tt("Mondbuchstabe – das ل wird gesprochen");
+    items.push(mcItem(key, "sm:" + bare, T("{0} – Sonnen- oder Mondbuchstabe?", arSpan(a)), [S, M], sun ? S : M,
+      sun ? T("{0} ist ein Sonnenbuchstabe: Das ل von ال wird an ihn angeglichen, man erkennt es am Shadda.", ch) : T("{0} ist ein Mondbuchstabe: al- wird ganz normal gesprochen (Sukûn auf dem ل).", ch)));
   }));
   return items;
 }
@@ -561,7 +564,7 @@ function frageItems(key){
   const seen = new Map();
   vocabWords().forEach(w => { if((w.categories || []).includes("ismistifham") && !seen.has(w.arabic)) seen.set(w.arabic, w.german); });
   const list = [...seen.entries()];
-  return list.map(([ar, de]) => mcItem(key, "fw:" + ar, `Was bedeutet ${arSpan(ar)}?`,
+  return list.map(([ar, de]) => mcItem(key, "fw:" + ar, T("Was bedeutet {0}?", arSpan(ar)),
     [de, ...shuffle(list.filter(x => x[1] !== de).map(x => x[1])).slice(0, 3)], de));
 }
 
@@ -578,10 +581,10 @@ function verbEndingItems(key){
     while(keys.length < 4 && others.length) keys.push(others.shift());
     const right = verbForm(v, p.key);
     items.push({ kind: "mc", key: "th:fiil:v:" + v.stem + "|" + p.key, lesson: key,
-      question: `<span class='ar'>${p.pron}</span> = ${p.de} – wie heißt „${v.de[p.key]}“? <small>(von <span class='ar'>${v.inf}</span>)</small>`,
+      question: T("{0} = {1} – wie heißt „{2}“? <small>(von {3})</small>", `<span class='ar'>${p.pron}</span>`, tt(p.de), v.de[p.key], `<span class='ar'>${v.inf}</span>`),
       choices: keys.map(k => `<span class='ar'>${verbForm(v, k)}</span>`),
       correct: `<span class='ar'>${right}</span>`,
-      explanation: `${p.pron} → Endung ـ${p.end} : ${right}` });
+      explanation: T("{0} → Endung ـ{1} : {2}", p.pron, p.end, right) });
   }));
   return items;
 }
@@ -606,8 +609,8 @@ function zarfItems(key){
       const art = z.art === "makan" ? "Zarf makan" : "Zarf zaman";
       words[i].tags = { 1: "Zarf", 2: art };
       words[i].why = {
-        1: (z.mudaf ? "gibt an, wo oder wann etwas ist, und steht im Akkusativ (mansûb, Fatha)." : "gibt an, wo oder wann etwas ist; es ist mabnī und steht an der Stelle eines mansûb-Wortes (mahallan mansûb).")
-           + (z.suffix ? " Das angehängte Pronomen ist sein Mudâf ilaihi." : (z.mudaf ? " Das Wort danach ist sein Mudâf ilaihi." : "")),
+        1: tt(z.mudaf ? "gibt an, wo oder wann etwas ist, und steht im Akkusativ (mansûb, Fatha)." : "gibt an, wo oder wann etwas ist; es ist mabnī und steht an der Stelle eines mansûb-Wortes (mahallan mansûb).")
+           + (z.suffix ? " " + tt("Das angehängte Pronomen ist sein Mudâf ilaihi.") : (z.mudaf ? " " + tt("Das Wort danach ist sein Mudâf ilaihi.") : "")),
         2: z.art === "makan" ? "beantwortet die Frage WO? – also eine Ortsangabe." : "beantwortet die Frage WANN? – also eine Zeitangabe."
       };
       found = true;
@@ -635,7 +638,7 @@ function zarfItems(key){
       if(qSeen.has(k)) return;
       qSeen.add(k);
       items.push({ kind: "mc", key: "th:zarf2:q:" + k, lesson: key,
-        question: `Ist <span class='ar'>${escHtml(w.text)}</span> in „${escHtml(String(sn.s.translation).replace(/<[^>]+>/g, ""))}“ ein Zarf des Ortes oder der Zeit?`,
+        question: T("Ist {0} in „{1}“ ein Zarf des Ortes oder der Zeit?", `<span class='ar'>${escHtml(w.text)}</span>`, escHtml(String(sn.s.translation).replace(/<[^>]+>/g, ""))),
         choices: ["Zarf des Ortes (ظَرْفُ مَكَانٍ)", "Zarf der Zeit (ظَرْفُ زَمَانٍ)"],
         correct: w.tags[2] === "Zarf makan" ? "Zarf des Ortes (ظَرْفُ مَكَانٍ)" : "Zarf der Zeit (ظَرْفُ زَمَانٍ)",
         explanation: w.why[2] });
@@ -651,7 +654,7 @@ function zarfItems(key){
   /* allgemeine „Ort oder Zeit?“-Fragen zu allen Zarf-Wörtern */
   [["أَمَامَ","makan"],["خَلْفَ","makan"],["تَحْتَ","makan"],["عِنْدَ","makan"],["هُنَا","makan"],["هُنَاكَ","makan"],["قَبْلَ","zaman"],["بَعْدَ","zaman"],["الآنَ","zaman"]].forEach(([w, art]) => {
     items.push({ kind: "mc", key: "th:zarf:oz:" + w, lesson: key,
-      question: `<span class='ar'>${w}</span> – Zarf des Ortes oder der Zeit?`,
+      question: T("{0} – Zarf des Ortes oder der Zeit?", `<span class='ar'>${w}</span>`),
       choices: ["Zarf des Ortes (ظَرْفُ مَكَانٍ)", "Zarf der Zeit (ظَرْفُ زَمَانٍ)"],
       correct: art === "makan" ? "Zarf des Ortes (ظَرْفُ مَكَانٍ)" : "Zarf der Zeit (ظَرْفُ زَمَانٍ)" });
   });
@@ -726,10 +729,10 @@ function deriveIrab(src){
   }
   return src.map((w, i) => {
     if(!kinds[i]) return { text: w.text, tags: {} };
-    if(!cases[i]) return { text: w.text, tags: { 1: kinds[i] }, why: kinds[i] === "Mabni" ? "Partikel und Verben der Vergangenheit sind mabnī – ihre Endung ändert sich nie; sie haben hier keinen Mahall." : undefined };
+    if(!cases[i]) return { text: w.text, tags: { 1: kinds[i] }, why: kinds[i] === "Mabni" ? tt("Partikel und Verben der Vergangenheit sind mabnī – ihre Endung ändert sich nie; sie haben hier keinen Mahall.") : undefined };
     const role = CASE_ROLE[cases[i]][kinds[i] === "Mabni" ? 1 : 0];
     return { text: w.text, tags: { 1: kinds[i], 2: role },
-      why: (kinds[i] === "Mabni" ? "ist mabnī (Endung ändert sich nie) und " : "ist mu'rab und ") + CASE_WHY[cases[i]] + (kinds[i] === "Mabni" ? " – deshalb steht es nur an dieser Stelle (mahallan)." : ".") };
+      why: T(kinds[i] === "Mabni" ? "ist mabnī (Endung ändert sich nie) und {0} – deshalb steht es nur an dieser Stelle (mahallan)." : "ist mu'rab und {0}.", tt(CASE_WHY[cases[i]])) };
   });
 }
 function irabItems(key){
@@ -1820,7 +1823,7 @@ function darkenHex(hex, f){
   return "#" + [0, 2, 4].map(i => Math.round(parseInt(h.substr(i, 2), 16) * f).toString(16).padStart(2, "0")).join("");
 }
 function roleLabel(role){
-  return ROLE_LABELS[role] || role;
+  return tt(ROLE_LABELS[role] || role);
 }
 const ROLE_HINTS = {
   "Mubtada": "Das Satzthema: ein Satz, der mit einem Ism beginnt, beginnt mit dem Mubtada.",
@@ -1856,7 +1859,7 @@ const ROLE_HINTS = {
   "Kein Zarf": "Alle anderen Wörter: z. B. Mubtada, Khabar, Präpositionen (فِي، عَلَى …) oder Verben."
 };
 function roleHelpHtml(roles){
-  const items = roles.filter(r => ROLE_HINTS[r]).map(r => `<li><b style="color:${roleColor(r)}">${roleLabel(r)}</b> – ${ROLE_HINTS[r]}</li>`);
+  const items = roles.filter(r => ROLE_HINTS[r]).map(r => `<li><b style="color:${roleColor(r)}">${roleLabel(r)}</b> – ${tt(ROLE_HINTS[r])}</li>`);
   return items.length ? `<details class="role-help"><summary>ℹ️ Was bedeutet was?</summary><ul>${items.join("")}</ul></details>` : "";
 }
 function hexToRgba(hex, alpha){
@@ -2138,7 +2141,7 @@ function checkSatzbau(){
       const tag = wordTag(w, lvl);
       if(tag === undefined || satzbauState.assignments[lvl][i] === tag) return;
       const hint = (w.why && typeof w.why === "object" ? w.why[lvl] : w.why) || ROLE_HINTS[tag];
-      if(hint) why.push(`<li><bdi class="ar-inline" dir="rtl">${escHtml(w.text)}</bdi> ist <b style="color:${roleColor(tag)}">${roleLabel(tag)}</b>: ${arInline(hint)}</li>`);
+      if(hint) why.push(`<li>${T("{0} ist {1}: {2}", `<bdi class="ar-inline" dir="rtl">${escHtml(w.text)}</bdi>`, `<b style="color:${roleColor(tag)}">${roleLabel(tag)}</b>`, arInline(tt(hint)))}</li>`);
     });
     if(why.length){
       const box = document.createElement("div");

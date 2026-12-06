@@ -109,7 +109,7 @@ html[data-theme="light"] .ov-w.fi{--rc:#8a6420} html[data-theme="light"] .ov-w.f
       <span class="ar-sub">الْخُلَاصَةُ</span>
       <button type="button" class="ghost-btn ov-print" onclick="window.print()" title="Übersicht drucken oder als PDF speichern">🖨 Drucken</button>
     </div>
-    <p class="subtitle">Alle Formen und Regeln aus Lektion 1–16 auf einen Blick – mit Beispielen</p>
+    <p class="subtitle">Alle Formen und Regeln aus Lektion 1–17 auf einen Blick – mit Beispielen</p>
   </header>
 
   <main id="ov"></main>
@@ -121,6 +121,7 @@ html[data-theme="light"] .ov-w.fi{--rc:#8a6420} html[data-theme="light"] .ov-w.f
 <script>
 /* Übersicht: Tabellen werden aus vocab.js / main.js gebaut, damit sie mit den Lektionen mitwachsen. */
 const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const T = (s, ...a) => (window.t ? window.t(s) : s).replace(/\{(\d)\}/g, (m, i) => a[i]);
 const ar = t => `<bdi class="ar" dir="rtl">${t}</bdi>`;
 function arInline(text){
   return esc(text).replace(/[؀-ۿ]+(?:[\s.،؟!←]+[؀-ۿ]+)*/g, m => `<bdi class="ar-inline" dir="rtl">${m}</bdi>`);
@@ -149,16 +150,16 @@ html.push(sec("pronomen", "Pronomen & Endungen", "الضَّمَائِرُ",
   `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Person</th><th>Pronomen</th><th>Endung</th><th>Haus von …</th><th>gehört …</th><th>bei … / hat</th><th>ging (Verb)</th><th>Lektion</th></tr></thead><tbody>${pRows}</tbody></table></div>
   <div class="ov-sub">Merkhilfe</div>
   <div class="ov-cards">
-    <div class="ov-card"><h3>Männlich – weiblich</h3><p>${arInline("ـكَ (dein, m.) – ـكِ (dein, w.): nur der Vokal ist anders. Plural: ـكُمْ (euer, m.) – ـكُنَّ (euer, w.). Ebenso ـهُمْ (ihr, m.) – ـهُنَّ (ihr, w.).")}</p></div>
-    <div class="ov-card"><h3>Gleiche Form, zwei Bedeutungen</h3><p>${arInline("هُمْ = „sie“ (m. Pl.) und ـهُمْ = „ihr/deren“: هُمْ مُدَرِّسُونَ – Sie sind Lehrer. / أَيْنَ بَيْتُهُمْ؟ – Wo ist ihr Haus?")}</p></div>
-    <div class="ov-card"><h3>لِ vor Pronomen</h3><p>${arInline("لِ bekommt vor Pronomen ein Fatha: لَكَ، لَهُ، لَهَا – nur bei „mir“ bleibt es Kasra: لِي. Verwandte/Körperteile mit لِ (لِي أَخٌ), Dinge mit عِنْدَ (عِنْدِي قَلَمٌ).")}</p></div>
-    <div class="ov-card"><h3>Betonung</h3><p>${arInline("Das Pronomen kann zur Betonung nach der Endung stehen: هَذَا كِتَابُكَ أَنْتَ – Dies ist DEIN Buch.")}</p></div>
+    <div class="ov-card"><h3>Männlich – weiblich</h3><p>${arInline(T("ـكَ (dein, m.) – ـكِ (dein, w.): nur der Vokal ist anders. Plural: ـكُمْ (euer, m.) – ـكُنَّ (euer, w.). Ebenso ـهُمْ (ihr, m.) – ـهُنَّ (ihr, w.)."))}</p></div>
+    <div class="ov-card"><h3>Gleiche Form, zwei Bedeutungen</h3><p>${arInline(T("هُمْ = „sie“ (m. Pl.) und ـهُمْ = „ihr/deren“: هُمْ مُدَرِّسُونَ – Sie sind Lehrer. / أَيْنَ بَيْتُهُمْ؟ – Wo ist ihr Haus?"))}</p></div>
+    <div class="ov-card"><h3>لِ vor Pronomen</h3><p>${arInline(T("لِ bekommt vor Pronomen ein Fatha: لَكَ، لَهُ، لَهَا – nur bei „mir“ bleibt es Kasra: لِي. Verwandte/Körperteile mit لِ (لِي أَخٌ), Dinge mit عِنْدَ (عِنْدِي قَلَمٌ)."))}</p></div>
+    <div class="ov-card"><h3>Betonung</h3><p>${arInline(T("Das Pronomen kann zur Betonung nach der Endung stehen: هَذَا كِتَابُكَ أَنْتَ – Dies ist DEIN Buch."))}</p></div>
   </div>`));
 
 /* ---------- 2. Verben ---------- */
 const verbBox = (typeof VERB_FORMEN !== "undefined") ? VERB_FORMEN.map(v => `<div><h3>${ar(v.inf)} – ${esc(v.bed)}</h3>${verbTableHtml(v)}</div>`).join("") : "";
 html.push(sec("verben", "Verben: Vergangenheit", "الْفِعْلُ الْمَاضِي",
-  `An den Stamm (z. B. ${ar("ذَهَب")}) kommt je nach Person eine Endung. Links die Einzahl, rechts die passende Mehrzahl. Gestrichelt = Form steht so nicht in der Wörterliste des Buchs.`,
+  T("An den Stamm (z. B. {0}) kommt je nach Person eine Endung. Links die Einzahl, rechts die passende Mehrzahl. Gestrichelt = Form steht so nicht in der Wörterliste des Buchs.", ar("ذَهَب")),
   `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Person</th><th>Endung</th><th>ذَهَبَ</th><th>جَلَسَ</th><th>خَرَجَ</th><th>رَجَعَ</th></tr></thead><tbody>${
     VERB_PERSONEN.map(p => `<tr><td class="p">${esc(p.de)}<small>${p.pron}</small></td><td>${ar("ـ" + p.end).replace('class="ar"','class="ar hl"')}</td>${["ذَهَب","جَلَس","خَرَج","رَجَع"].map(st => `<td>${ar((st + p.end).normalize("NFC"))}</td>`).join("")}</tr>`).join("")
   }</tbody></table></div>
@@ -184,35 +185,35 @@ const parse = (words, de) => `<div class="ov-ps"><div class="ov-words" dir="rtl"
   return `<span class="ov-w ${cls}">${ar(w)}<small dir="ltr">${lbl}</small></span>`;
 }).join("")}</div><span class="de">${de}</span></div>`;
 html.push(sec("fail", "Fi'l & Fâ'il: der Verbalsatz", "الْفِعْلُ وَالْفَاعِلُ",
-  `Beginnt ein Satz mit einem Verb (<b>Fi'l</b>, ${ar("فِعْلٌ")}), ist es ein Verbalsatz. Wer die Handlung tut, ist der <b>Fâ'il</b> (${ar("فَاعِلٌ")}) – er steht im <b>Nominativ (marfû', Damma)</b>.`,
+  T("Beginnt ein Satz mit einem Verb (<b>Fi'l</b>, {0}), ist es ein Verbalsatz. Wer die Handlung tut, ist der <b>Fâ'il</b> ({1}) – er steht im <b>Nominativ (marfû', Damma)</b>.", ar("فِعْلٌ"), ar("فَاعِلٌ")),
   `<div class="ov-parse">
     ${parse([["ذَهَبَ","fi"],["بِلَالٌ","fa"],["إِلَى","Präp."],["الْمَسْجِدِ","majrûr"]], "Bilal ging zur Moschee. (L 4A)")}
     ${parse([["جَلَسَ","fi"],["مُحَمَّدٌ","fa"],["أَمَامَ","Zarf"],["الْمُدَرِّسِ","Mudâf ilaihi"]], "Muhammad saß vor dem Lehrer. (L 8)")}
     ${parse([["ذَهَبَتْ","fi"],["مَرْيَمُ","fa"],["إِلَى","Präp."],["الْمَدْرَسَةِ","majrûr"]], "Maryam ging zur Schule. (L 12)")}
-    ${parse([["ذَهَبَتِ","fi"],["الْبِنْتُ","fa"]], `Das Mädchen ging. – vor ${ar("ال")} wird ${ar("ـتْ")} zu ${ar("ـتِ")}`)}
+    ${parse([["ذَهَبَتِ","fi"],["الْبِنْتُ","fa"]], T("Das Mädchen ging. – vor {0} wird {1} zu {2}", ar("ال"), ar("ـتْ"), ar("ـتِ")))}
     ${parse([["أَرَجَعَ","fi"],["الْإِمَامُ","fa"],["مِنَ","Präp."],["الْمَسْجِدِ","majrûr"]], "Ist der Imam von der Moschee zurückgekommen? (L 15)")}
     ${parse([["ذَهَبَ","fi"],["أَبِي","fa"],["إِلَى","Präp."],["الْقَاهِرَةِ","majrûr"]], "Mein Vater ging nach Kairo. (L 15)")}
   </div>
   <div class="ov-sub">Wenn kein Nomen als Fâ'il da ist</div>
-  <p class="ov-lead" style="margin-top:0">Dann steckt der Fâ'il in der <b>Verbendung</b> (angehängtes Pronomen) – bei ${ar("ذَهَبَ")} / ${ar("ذَهَبَتْ")} ist er „versteckt“ (هُوَ / هِيَ).</p>
+  <p class="ov-lead" style="margin-top:0">${T("Dann steckt der Fâ'il in der <b>Verbendung</b> (angehängtes Pronomen) – bei {0} / {1} ist er „versteckt“ (هُوَ / هِيَ).", ar("ذَهَبَ"), ar("ذَهَبَتْ"))}</p>
   <div class="ov-scroll"><table class="ov-table"><thead><tr><th>Verb</th><th>Fâ'il</th><th>Bedeutung</th></tr></thead><tbody>
     <tr><td>${ar("ذَهَبْتُ")}</td><td>${ar("ـتُ").replace('class="ar"','class="ar hl"')} (ich)</td><td>ich ging</td></tr>
     <tr><td>${ar("ذَهَبْتَ")} / ${ar("ذَهَبْتِ")}</td><td>${ar("ـتَ").replace('class="ar"','class="ar hl"')} / ${ar("ـتِ").replace('class="ar"','class="ar hl"')} (du)</td><td>du gingst (m. / w.)</td></tr>
     <tr><td>${ar("ذَهَبْنَا")}</td><td>${ar("ـنَا").replace('class="ar"','class="ar hl"')} (wir)</td><td>wir gingen</td></tr>
     <tr><td>${ar("ذَهَبْتُمْ")} / ${ar("ذَهَبْتُنَّ")}</td><td>${ar("ـتُمْ").replace('class="ar"','class="ar hl"')} / ${ar("ـتُنَّ").replace('class="ar"','class="ar hl"')} (ihr)</td><td>ihr gingt (m. / w.)</td></tr>
     <tr><td>${ar("ذَهَبُوا")} / ${ar("ذَهَبْنَ")}</td><td>${ar("ـُوا").replace('class="ar"','class="ar hl"')} / ${ar("ـْنَ").replace('class="ar"','class="ar hl"')} (sie)</td><td>sie gingen (m. / w.)</td></tr>
-    <tr><td>${ar("ذَهَبَ")} / ${ar("ذَهَبَتْ")}</td><td>versteckt: ${ar("هُوَ")} / ${ar("هِيَ")}</td><td>er ging / sie ging</td></tr>
+    <tr><td>${ar("ذَهَبَ")} / ${ar("ذَهَبَتْ")}</td><td>${T("versteckt: {0} / {1}", ar("هُوَ"), ar("هِيَ"))}</td><td>er ging / sie ging</td></tr>
   </tbody></table></div>
   <div class="ov-cards" style="margin-top:.7rem">
-    <div class="ov-card"><h3>Kein doppeltes „er/sie“</h3><p>${arInline("Steht der Fâ'il als Nomen da, fällt das Pronomen weg: ذَهَبَتْ مَرْيَمُ – nicht هِيَ ذَهَبَتْ مَرْيَمُ. (Lektion 4A, S. 16; Lektion 12, Punkt 2, S. 41)")}</p></div>
-    <div class="ov-card"><h3>Männlich – weiblich</h3><p>${arInline("Das Verb richtet sich im Geschlecht nach dem Fâ'il: ذَهَبَ الطَّالِبُ – ذَهَبَتِ الطَّالِبَةُ.")}</p></div>
-    <div class="ov-card"><h3>Fâ'il ist marfû'</h3><p>${arInline("Der Fâ'il hat Damma: رَجَعَ الْإِمَامُ، جَلَسَ مُحَمَّدٌ. Bei أَبِي sieht man die Damma nicht – das ي „schluckt“ sie, es bleibt trotzdem Fâ'il.")}</p><div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div></div>
-    <div class="ov-card"><h3>Verbalsatz oder Nominalsatz?</h3><p>${arInline("ذَهَبَ الطَّالِبُ – Verb vorne: Fi'l + Fâ'il. الطَّالِبُ ذَهَبَ – Nomen vorne: Mubtada + Khabar (das Verb mit seinem versteckten هُوَ ist der Khabar).")}</p><div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div></div>
+    <div class="ov-card"><h3>Kein doppeltes „er/sie“</h3><p>${arInline(T("Steht der Fâ'il als Nomen da, fällt das Pronomen weg: ذَهَبَتْ مَرْيَمُ – nicht هِيَ ذَهَبَتْ مَرْيَمُ. (Lektion 4A, S. 16; Lektion 12, Punkt 2, S. 41)"))}</p></div>
+    <div class="ov-card"><h3>Männlich – weiblich</h3><p>${arInline(T("Das Verb richtet sich im Geschlecht nach dem Fâ'il: ذَهَبَ الطَّالِبُ – ذَهَبَتِ الطَّالِبَةُ."))}</p></div>
+    <div class="ov-card"><h3>Fâ'il ist marfû'</h3><p>${arInline(T("Der Fâ'il hat Damma: رَجَعَ الْإِمَامُ، جَلَسَ مُحَمَّدٌ. Bei أَبِي sieht man die Damma nicht – das ي „schluckt“ sie, es bleibt trotzdem Fâ'il."))}</p><div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div></div>
+    <div class="ov-card"><h3>Verbalsatz oder Nominalsatz?</h3><p>${arInline(T("ذَهَبَ الطَّالِبُ – Verb vorne: Fi'l + Fâ'il. الطَّالِبُ ذَهَبَ – Nomen vorne: Mubtada + Khabar (das Verb mit seinem versteckten هُوَ ist der Khabar)."))}</p><div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div></div>
   </div>`));
 
 /* ---------- 3. Hinweiswörter ---------- */
 html.push(sec("hinweis", "Hinweiswörter", "أَسْمَاءُ الْإِشَارَةِ",
-  `Für den Plural von <b>Sachen und Tieren</b> nimmt man die weibliche Einzahl (${ar("هَذِهِ")} / ${ar("تِلْكَ")}), für Menschen ${ar("هَؤُلَاءِ")} / ${ar("أُولَئِكَ")} (Lektion 16).`,
+  T("Für den Plural von <b>Sachen und Tieren</b> nimmt man die weibliche Einzahl ({0} / {1}), für Menschen {2} / {3} (Lektion 16).", ar("هَذِهِ"), ar("تِلْكَ"), ar("هَؤُلَاءِ"), ar("أُولَئِكَ")),
   `<div class="ov-scroll"><table class="ov-table"><thead><tr><th></th><th>nah: dies</th><th>fern: jenes</th><th>Beispiel</th></tr></thead><tbody>
     <tr><td class="p">männlich</td><td>${ar("هَذَا")}</td><td>${ar("ذَلِكَ")}</td><td>${ar("هَذَا بَيْتٌ وَذَلِكَ مَسْجِدٌ")}</td></tr>
     <tr><td class="p">weiblich</td><td>${ar("هَذِهِ")}</td><td>${ar("تِلْكَ")}</td><td>${ar("هَذِهِ سَاعَةٌ وَتِلْكَ سَيَّارَةٌ")}</td></tr>
@@ -234,18 +235,18 @@ html.push(sec("faelle", "Fälle & Endungen", "الْإِعْرَابُ",
     <tr><td class="p">mansûb<small>Akkusativ</small></td><td>${ar("الْبَيْتَ")}</td><td>${ar("بَيْتًا")}</td><td style="text-align:left">Zarf, Objekt: ${ar("أَمَامَ الْبَيْتِ")}، ${ar("أُحِبُّ الْمُدَرِّسَ")}</td></tr>
   </tbody></table></div>
   <div class="ov-cards" style="margin-top:.7rem">
-    <div class="ov-card"><h3>Mabnī & Mahall</h3><p>${arInline("Pronomen, Hinweiswörter, الَّذِي/الَّتِي, Fragewörter und Präpositionen sind mabnī – die Endung ändert sich nie. Sie stehen nur an der Stelle eines Falls: هَذَا بَيْتٌ → هَذَا ist mahallan marfû'.")}</p></div>
-    <div class="ov-card"><h3>Mudâf</h3><p>${arInline("Der Mudâf hat nie ال und nie Tanwîn: كِتَابُ بِلَالٍ (nicht الْكِتَابُ بِلَالٍ). Das Wort danach (Mudâf ilaihi) ist immer majrûr.")}</p></div>
-    <div class="ov-card"><h3>Adjektiv (Na't)</h3><p>${arInline("Das Adjektiv folgt dem Nomen in Geschlecht, Bestimmtheit und Fall: بَيْتٌ جَدِيدٌ، الْبَيْتُ الْجَدِيدُ، فِي بَيْتٍ جَدِيدٍ، بِنْتٌ صَغِيرَةٌ.")}</p></div>
-    <div class="ov-card"><h3>Ohne Tanwîn</h3><p>${arInline("Weibliche Namen (مَرْيَمُ)، Namen auf ة (حَمْزَةُ)، nicht-arabische Namen (إِبْرَاهِيمُ)، Adjektive auf ـَانُ (كَسْلَانُ)، Plurale wie زُمَلَاءُ، مَسَاجِدُ – und nach يَا: يَا مُحَمَّدُ.")}</p></div>
+    <div class="ov-card"><h3>Mabnī & Mahall</h3><p>${arInline(T("Pronomen, Hinweiswörter, الَّذِي/الَّتِي, Fragewörter und Präpositionen sind mabnī – die Endung ändert sich nie. Sie stehen nur an der Stelle eines Falls: هَذَا بَيْتٌ → هَذَا ist mahallan marfû'."))}</p></div>
+    <div class="ov-card"><h3>Mudâf</h3><p>${arInline(T("Der Mudâf hat nie ال und nie Tanwîn: كِتَابُ بِلَالٍ (nicht الْكِتَابُ بِلَالٍ). Das Wort danach (Mudâf ilaihi) ist immer majrûr."))}</p></div>
+    <div class="ov-card"><h3>Adjektiv (Na't)</h3><p>${arInline(T("Das Adjektiv folgt dem Nomen in Geschlecht, Bestimmtheit und Fall: بَيْتٌ جَدِيدٌ، الْبَيْتُ الْجَدِيدُ، فِي بَيْتٍ جَدِيدٍ، بِنْتٌ صَغِيرَةٌ."))}</p></div>
+    <div class="ov-card"><h3>Ohne Tanwîn</h3><p>${arInline(T("Weibliche Namen (مَرْيَمُ)، Namen auf ة (حَمْزَةُ)، nicht-arabische Namen (إِبْرَاهِيمُ)، Adjektive auf ـَانُ (كَسْلَانُ)، Plurale wie زُمَلَاءُ، مَسَاجِدُ – und nach يَا: يَا مُحَمَّدُ."))}</p></div>
   </div>`));
 
 /* ---------- 5. Zarf ---------- */
 html.push(sec("zarf", "Zarf: Ort & Zeit", "الظَّرْفُ",
   "Ein Zarf sagt, wo oder wann etwas ist. Er steht im Akkusativ (Fatha), das Wort danach ist Mudâf ilaihi (Kasra).",
   `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Ort (ظَرْفُ مَكَانٍ)</th><th>Beispiel</th><th>Zeit (ظَرْفُ زَمَانٍ)</th><th>Beispiel</th></tr></thead><tbody>
-    <tr><td>${ar("أَمَامَ")} vor</td><td>${ar("أَمَامَ الْمَسْجِدِ")}</td><td>${ar("قَبْلَ")} vor</td><td>${ar("قَبْلَ الصَّلَاةِ")}</td></tr>
-    <tr><td>${ar("خَلْفَ")} hinter</td><td>${ar("خَلْفَ الْبَيْتِ")}</td><td>${ar("بَعْدَ")} nach</td><td>${ar("بَعْدَ الدَّرْسِ")}</td></tr>
+    <tr><td>${ar("أَمَامَ")} vor</td><td>${ar("أَمَامَ الْمَسْجِدِ")}</td><td>${ar("قَبْلَ")} vor (zeitlich)</td><td>${ar("قَبْلَ الصَّلَاةِ")}</td></tr>
+    <tr><td>${ar("خَلْفَ")} hinter</td><td>${ar("خَلْفَ الْبَيْتِ")}</td><td>${ar("بَعْدَ")} nach (zeitlich)</td><td>${ar("بَعْدَ الدَّرْسِ")}</td></tr>
     <tr><td>${ar("تَحْتَ")} unter</td><td>${ar("تَحْتَ الْمَكْتَبِ")}</td><td>${ar("الآنَ")} jetzt</td><td>${ar("هُوَ فِي الْبَيْتِ الآنَ")}</td></tr>
     <tr><td>${ar("عِنْدَ")} bei</td><td>${ar("عِنْدَ الْمُدِيرِ")}</td><td></td><td></td></tr>
     <tr><td>${ar("هُنَا")} hier / ${ar("هُنَاكَ")} dort</td><td>${ar("الْكِتَابُ هُنَا")}</td><td></td><td></td></tr>
@@ -273,7 +274,7 @@ html.push(sec("frage", "Fragewörter", "أَسْمَاءُ الِاسْتِفْ�
 /* ---------- 7. Personen m/w & Plural ---------- */
 const pf = (typeof PERSONEN_FORMEN !== "undefined") ? PERSONEN_FORMEN.map(p => `<tr><td class="p">${esc(p.de[0])}</td><td>${ar(p.m)}</td><td>${ar(p.f)}</td><td>${ar(p.mPl)}</td><td>${ar(p.fPl)}</td></tr>`).join("") : "";
 html.push(sec("plural", "Männlich, weiblich & Plural", "الْمُذَكَّرُ وَالْمُؤَنَّثُ وَالْجَمْعُ",
-  `Weiblich meist mit ${ar("ـَةٌ")}. Plural: <b>gesund</b> (Endung ${ar("ـُونَ")} / ${ar("ـَاتٌ")}) oder <b>gebrochen</b> (das Wort ändert sich) – den Plural immer mit dem Wort lernen.`,
+  T("Weiblich meist mit {0}. Plural: <b>gesund</b> (Endung {1} / {2}) oder <b>gebrochen</b> (das Wort ändert sich) – den Plural immer mit dem Wort lernen.", ar("ـَةٌ"), ar("ـُونَ"), ar("ـَاتٌ")),
   `<div class="ov-scroll"><table class="ov-table"><thead><tr><th></th><th>männlich</th><th>weiblich</th><th>m. Plural</th><th>w. Plural</th></tr></thead><tbody>${pf}</tbody></table></div>
   <div class="ov-sub">Muster des gebrochenen Plurals</div>
   <ul class="ov-ex">
