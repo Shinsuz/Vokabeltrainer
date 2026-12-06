@@ -499,9 +499,9 @@ function pluralArtItems(key){
   });
   return items;
 }
-/* Lektion 16: Umformen/Fehler mit Menschen vs. Sachen + Quizfragen */
+/* Lektion 16 und 17 (Fortsetzung): Umformen/Fehler mit Menschen vs. Sachen + Quizfragen */
 function aqlItems(key){
-  return itemsForLesson("16").filter(i => i.kind === "umformen" || (i.kind === "fehler" && i.src === "plural") || i.kind === "mc" || i.kind === "tf")
+  return ["16", "17"].flatMap(l => itemsForLesson(l)).filter(i => i.kind === "umformen" || (i.kind === "fehler" && i.src === "plural") || i.kind === "mc" || i.kind === "tf")
     .map(i => ({ ...i, key: "th:aql:" + i.key, lesson: key }));
 }
 /* Hinweiswörter: im Satz fehlt das Hinweiswort */

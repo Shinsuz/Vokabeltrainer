@@ -22,7 +22,7 @@ Ein Lern-Trainer für **Madina Book 1** (Arabisch).
 
 Stand: November 2026 – wird mit dem Kursfortschritt erweitert.
 
-**Aktuell verfügbar: Lektion 1–16** · weitere folgen mit dem Kurs
+**Aktuell verfügbar: Lektion 1–17** · weitere folgen mit dem Kurs
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -32,9 +32,9 @@ Stand: November 2026 – wird mit dem Kursfortschritt erweitert.
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-| 15 | 16 | | | | | |
+| 15 | 16 | 17 | | | | |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| ✅ | ✅ | | | | | |
+| ✅ | ✅ | ✅ | | | | |
 
 ## Inhaltliche Grundlage
 

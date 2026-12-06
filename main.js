@@ -1805,6 +1805,67 @@ const SATZANALYSE = {
       { words: [{text:"تِلْكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"سَيَّارَاتٌ", tags:{1:"Khabar"}}], translation: "Jene sind Autos." },
       { words: [{text:"تِلْكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"نُجُومٌ", tags:{1:"Khabar"}}], translation: "Jene sind Sterne." }
     ]
+  },
+  "17": {
+    concepts: [
+      {
+        term: "Fortsetzung von Lektion 16",
+        explanation: "Lektion 17 bringt keine neuen Strukturen, sondern übt Lektion 16: Der Plural von Sachen und Tieren wird wie ein weiblicher Singular behandelt – أَبْوَابُ الْمَسْجِدِ مَفْتُوحَةٌ (Die Türen der Moschee sind offen), النُّجُومُ جَمِيلَةٌ (Die Sterne sind schön), هَذِهِ الدُّرُوسُ سَهْلَةٌ (Diese Lektionen sind leicht), تِلْكَ السُّرُرُ مَكْسُورَةٌ (Jene Betten sind kaputt).",
+        quelle: "Lektion 17, S. 60"
+      },
+      {
+        term: "حِمَارٌ – zwei Plurale: حُمُرٌ und حَمِيرٌ",
+        explanation: "Der Plural von حِمَارٌ (Esel) ist حُمُرٌ und auch حَمِيرٌ – beide sind richtig: هَذِهِ الْحُمُرُ (الْحَمِيرُ) لِلْفَلَّاحِ (Diese Esel gehören dem Bauern). Weil Esel nicht vernunftbegabt sind, steht هَذِهِ.",
+        quelle: "Lektion 17, S. 60"
+      },
+      {
+        term: "Plural von Menschen bleibt Plural",
+        explanation: "Bei Menschen gilt weiter der Plural: هَذَا طَالِبٌ جَدِيدٌ ← هَؤُلَاءِ طُلَّابٌ جُدُدٌ، ذَلِكَ الرَّجُلُ تَاجِرٌ كَبِيرٌ ← أُولَئِكَ الرِّجَالُ تُجَّارٌ كِبَارٌ. Bei Sachen: هَذِهِ سَاعَةٌ رَخِيصَةٌ ← هَذِهِ سَاعَاتٌ رَخِيصَةٌ.",
+        quelle: "Lektion 17, Übung 2 – Beispiele aus der Übung"
+      }
+    ],
+    questions: [
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>حِمَارٌ</span> (Esel)?",
+        choices: ["<span class='ar'>حُمُرٌ und حَمِيرٌ</span>", "<span class='ar'>حِمَارَاتٌ</span>", "<span class='ar'>أَحْمِرَةٌ</span>", "<span class='ar'>حُمُرُونَ</span>"],
+        correct: "<span class='ar'>حُمُرٌ und حَمِيرٌ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>الْقَمِيصُ</span> (das Hemd)?",
+        choices: ["<span class='ar'>الْقُمْصَانُ</span>", "<span class='ar'>الْقَمِيصَاتُ</span>", "<span class='ar'>الْأَقْمِصَةُ</span>", "<span class='ar'>الْقُمُصُ</span>"],
+        correct: "<span class='ar'>الْقُمْصَانُ</span>" },
+      { type: "mc", question: "Die Türen der Moschee sind offen: أَبْوَابُ الْمَسْجِدِ ___",
+        choices: ["<span class='ar'>مَفْتُوحٌ</span>", "<span class='ar'>مَفْتُوحَةٌ</span>", "<span class='ar'>مَفْتُوحُونَ</span>", "<span class='ar'>مَفْتُوحَاتٌ</span>"],
+        correct: "<span class='ar'>مَفْتُوحَةٌ</span>" },
+      { type: "mc", question: "Plural von <span class='ar'>ذَلِكَ الْجَبَلُ بَعِيدٌ</span> (Jener Berg ist weit entfernt):",
+        choices: ["<span class='ar'>تِلْكَ الْجِبَالُ بَعِيدَةٌ</span>", "<span class='ar'>أُولَئِكَ الْجِبَالُ بَعِيدُونَ</span>", "<span class='ar'>ذَلِكَ الْجِبَالُ بَعِيدٌ</span>", "<span class='ar'>تِلْكَ الْجِبَالُ بَعِيدُونَ</span>"],
+        correct: "<span class='ar'>تِلْكَ الْجِبَالُ بَعِيدَةٌ</span>" },
+      { type: "mc", question: "Plural von <span class='ar'>هَذَا طَالِبٌ جَدِيدٌ</span> (Dies ist ein neuer Student):",
+        choices: ["<span class='ar'>هَؤُلَاءِ طُلَّابٌ جُدُدٌ</span>", "<span class='ar'>هَذِهِ طُلَّابٌ جَدِيدَةٌ</span>", "<span class='ar'>هَؤُلَاءِ طُلَّابٌ جَدِيدَةٌ</span>", "<span class='ar'>هَذَا طُلَّابٌ جُدُدٌ</span>"],
+        correct: "<span class='ar'>هَؤُلَاءِ طُلَّابٌ جُدُدٌ</span>" },
+      { type: "tf", statement: "<span class='ar'>حُمُرٌ</span> und <span class='ar'>حَمِيرٌ</span> sind beide richtige Plurale von <span class='ar'>حِمَارٌ</span>.", correct: true },
+      { type: "tf", statement: "Man sagt <span class='ar'>هَؤُلَاءِ الْقُمْصَانُ</span> (diese Hemden).", correct: false,
+        explanation: "Hemden sind Sachen – ihr Plural wird wie ein weiblicher Singular behandelt: هَذِهِ الْقُمْصَانُ." }
+    ],
+    sentences: [
+      { words: [{text:"أَبْوَابُ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"الْمَسْجِدِ", tags:{1:"Mubtada",2:"Mudaf ilaihi"}}, {text:"مَفْتُوحَةٌ", tags:{1:"Khabar"}, blank:{options:["مَفْتُوحٌ","مَفْتُوحَةٌ","مَفْتُوحُونَ"]}}], translation: "Die Türen der Moschee sind offen." },
+      { words: [{text:"لِمَنْ", tags:{1:"Khabar"}}, {text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"الْبُيُوتُ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"الْجَدِيدَةُ", tags:{1:"Mubtada",2:"Na't"}, blank:{options:["الْجَدِيدُ","الْجَدِيدَةُ","الْجُدُدُ"]}}], translation: "Wem gehören diese neuen Häuser?" },
+      { words: [{text:"هِيَ", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمْ"]}}, {text:"لِمُدِيرِ", tags:{1:"Khabar"}}, {text:"الشَّرِكَةِ", tags:{1:"Khabar",2:"Mudaf ilaihi"}}], translation: "Sie gehören dem Direktor der Firma." },
+      { words: [{text:"النُّجُومُ", tags:{1:"Mubtada"}}, {text:"جَمِيلَةٌ", tags:{1:"Khabar"}, blank:{options:["جَمِيلٌ","جَمِيلَةٌ","جَمِيلُونَ"]}}], translation: "Die Sterne sind schön." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"الدُّرُوسُ", tags:{1:"Mubtada"}}, {text:"سَهْلَةٌ", tags:{1:"Khabar"}, blank:{options:["سَهْلٌ","سَهْلَةٌ","سَهْلُونَ"]}}], translation: "Diese Lektionen sind leicht." },
+      { words: [{text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"الْهِنْدِ", tags:{1:"Khabar",2:"Majrur"}}, {text:"لُغَاتٌ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"كَثِيرَةٌ", tags:{1:"Mubtada",2:"Na't"}}], translation: "In Indien gibt es viele Sprachen." },
+      { words: [{text:"أَيْنَ", tags:{1:"Khabar"}}, {text:"الْكُتُبُ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"الْجَدِيدَةُ", tags:{1:"Mubtada",2:"Na't"}, blank:{options:["الْجَدِيدُ","الْجَدِيدَةُ","الْجُدُدُ"]}}], translation: "Wo sind die neuen Bücher?" },
+      { words: [{text:"هِيَ", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمْ"]}}, {text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"الْمَكْتَبَةِ", tags:{1:"Khabar",2:"Majrur"}}], translation: "Sie sind in der Bibliothek." },
+      { words: [{text:"تِلْكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"السُّرُرُ", tags:{1:"Mubtada"}}, {text:"مَكْسُورَةٌ", tags:{1:"Khabar"}, blank:{options:["مَكْسُورٌ","مَكْسُورَةٌ","مَكْسُورُونَ"]}}], translation: "Jene Betten sind kaputt." },
+      { words: [{text:"السَّاعَةُ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"الْيَابَانِيَّةُ", tags:{1:"Mubtada",2:"Na't"}}, {text:"رَخِيصَةٌ", tags:{1:"Khabar"}, blank:{options:["رَخِيصٌ","رَخِيصَةٌ"]}}], translation: "Die japanische Uhr ist billig." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"الْحُمُرُ", tags:{1:"Mubtada"}}, {text:"لِلْفَلَّاحِ", tags:{1:"Khabar"}}], translation: "Diese Esel gehören dem Bauern." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"الْحَمِيرُ", tags:{1:"Mubtada"}}, {text:"لِلْفَلَّاحِ", tags:{1:"Khabar"}}], translation: "Diese Esel gehören dem Bauern. <small>(zweite Pluralform von حِمَارٌ)</small>" },
+      { words: [{text:"أَيْنَ", tags:{1:"Khabar"}}, {text:"كُتُبُكُنَّ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"يَا", tags:{}}, {text:"أَخَوَاتُ", tags:{}}], translation: "Wo sind eure Bücher, Schwestern?" },
+      { words: [{text:"هِيَ", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُنَّ"]}}, {text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"الْفَصْلِ", tags:{1:"Khabar",2:"Majrur"}}], translation: "Sie sind im Klassenzimmer." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"كُتُبِي", tags:{1:"Khabar"}}], translation: "Dies sind meine Bücher." },
+      { words: [{text:"تِلْكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"كُتُبُ", tags:{1:"Khabar",2:"Mudaf"}}, {text:"أُخْتِي", tags:{1:"Khabar",2:"Mudaf ilaihi"}}], translation: "Jene sind die Bücher meiner Schwester." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"مَكَاتِبُ", tags:{1:"Khabar",2:"Mudaf"}}, {text:"الطُّلَّابِ", tags:{1:"Khabar",2:"Mudaf ilaihi"}}], translation: "Dies sind die Schreibtische der Studenten." },
+      { words: [{text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"هَذَا", tags:{1:"Khabar",2:"Majrur"}}, {text:"الشَّارِعِ", tags:{1:"Khabar",2:"Majrur"}}, {text:"فَنَادِقُ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"كَبِيرَةٌ", tags:{1:"Mubtada",2:"Na't"}, blank:{options:["كَبِيرٌ","كَبِيرَةٌ","كِبَارٌ"]}}], translation: "In dieser Straße gibt es große Hotels." },
+      { words: [{text:"أُولَئِكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"الرِّجَالُ", tags:{1:"Mubtada"}}, {text:"تُجَّارٌ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"كِبَارٌ", tags:{1:"Khabar",2:"Na't"}, blank:{options:["كَبِيرٌ","كَبِيرَةٌ","كِبَارٌ"]}}], translation: "Jene Männer sind große Händler." },
+      { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"سَاعَاتٌ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"رَخِيصَةٌ", tags:{1:"Khabar",2:"Na't"}, blank:{options:["رَخِيصٌ","رَخِيصَةٌ"]}}], translation: "Dies sind billige Uhren." }
+    ]
   }
 
 };
@@ -1826,7 +1887,8 @@ const SATZANALYSE_LABELS = {
   "13": "Lektion 13",
   "14": "Lektion 14",
   "15": "Lektion 15",
-  "16": "Lektion 16"
+  "16": "Lektion 16",
+  "17": "Lektion 17"
 };
 /* ==========================================================================
    THEMEN — gezielt EINE Grammatikregel üben (im Grammatik-Trainer neben den
@@ -1944,12 +2006,12 @@ Object.assign(GRAMMATIK_THEMEN, {
     label: "Einzahl & Mehrzahl (gesund / gebrochen)",
     roles: ["Singular", "Gesunder Plural", "Gebrochener Plural"],
     derived: "pluralart",
-    concepts: [["13", 0], ["13", 1], ["13", 2], ["13", 3], ["13", 4], ["13", 13], ["16", 4]]
+    concepts: [["13", 0], ["13", 1], ["13", 2], ["13", 3], ["13", 4], ["13", 13], ["16", 4], ["17", 1]]
   },
   aql: {
     label: "Plural: Menschen vs. Sachen (عَاقِل)",
     derived: "aql",
-    concepts: [["16", 0], ["16", 1], ["16", 2], ["16", 3], ["13", 5], ["13", 6]]
+    concepts: [["16", 0], ["16", 1], ["16", 2], ["16", 3], ["17", 0], ["17", 2], ["13", 5], ["13", 6]]
   },
   hinweis: {
     label: "Hinweiswörter (هَذَا، ذَلِكَ …)",

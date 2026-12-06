@@ -483,6 +483,38 @@ const LESSONS = {
       { arabic: "السَّيَّارَةُ", german: "das Auto", plural: "السَّيَّارَاتُ", pluralBook: true, alt: { arabic: "سَيَّارَةٌ", german: "ein Auto" }, categories: ["ism"] },
     ],
 
+    "17": [
+      /* Lektion 17 ist eine Fortsetzung von Lektion 16 (keine neuen Strukturen).
+         ---- Grammatik: حِمَارٌ hat zwei Plurale ---- */
+      { arabic: "حِمَارٌ", german: "ein Esel (Plural: حُمُرٌ und auch حَمِيرٌ)", plural: "حُمُرٌ", pluralBook: true, alt: { arabic: "الْحِمَارُ", german: "der Esel" }, categories: ["ism"] },
+      { arabic: "حَمِيرٌ", german: "Esel (Plural von حِمَارٌ; andere Form neben حُمُرٌ)", categories: ["ism"] },
+
+      /* ---- Wörter ---- */
+      { arabic: "الشَّرِكَةُ", german: "die Firma", plural: "الشَّرِكَاتُ", pluralBook: true, alt: { arabic: "شَرِكَةٌ", german: "eine Firma" }, categories: ["ism"] },
+      { arabic: "مُدِيرُ الشَّرِكَةِ", german: "der Direktor der Firma", categories: ["ism"] },
+      { arabic: "رَخِيصٌ", german: "billig", categories: ["ism"] },
+      { arabic: "يَابَانِيَّةٌ", german: "japanisch (f.; z. B. السَّاعَةُ الْيَابَانِيَّةُ – die japanische Uhr)", categories: ["ism"] },
+      { arabic: "الْقَمِيصُ", german: "das Hemd", plural: "الْقُمْصَانُ", pluralBook: true, alt: { arabic: "قَمِيصٌ", german: "ein Hemd" }, categories: ["ism"] },
+
+      /* ---- Plurale aus Übung 4 (هَاتِ جَمْعَ الْكَلِمَاتِ الْآتِيَةِ) ----
+         gleiche Einträge wie in den früheren Lektionen, damit sie auch hier in der Wortliste stehen */
+      { arabic: "بَابٌ", german: "eine Tür", plural: "أَبْوَابٌ", pluralBook: true, alt: { arabic: "الْبَابُ", german: "die Tür" }, categories: ["ism"] },
+      { arabic: "بَيْتٌ", german: "ein Haus", plural: "بُيُوتٌ", pluralBook: true, alt: { arabic: "الْبَيْتُ", german: "das Haus" }, categories: ["ism"] },
+      { arabic: "نَجْمٌ", german: "ein Stern", plural: "نُجُومٌ", pluralBook: true, alt: { arabic: "النَّجْمُ", german: "der Stern" }, categories: ["ism"] },
+      { arabic: "قَلَمٌ", german: "ein Stift", plural: "أَقْلَامٌ", pluralBook: true, alt: { arabic: "الْقَلَمُ", german: "der Stift" }, categories: ["ism"] },
+      { arabic: "سَرِيرٌ", german: "ein Bett", plural: "سُرُرٌ", pluralBook: true, alt: { arabic: "السَّرِيرُ", german: "das Bett" }, categories: ["ism"] },
+      { arabic: "نَهْرٌ", german: "ein Fluss", plural: "أَنْهَارٌ", alt: { arabic: "النَّهْرُ", german: "der Fluss" }, categories: ["ism"] },
+      { arabic: "السَّيَّارَةُ", german: "das Auto", plural: "السَّيَّارَاتُ", pluralBook: true, alt: { arabic: "سَيَّارَةٌ", german: "ein Auto" }, categories: ["ism"] },
+      { arabic: "كَلْبٌ", german: "ein Hund", plural: "كِلَابٌ", pluralBook: true, alt: { arabic: "الْكَلْبُ", german: "der Hund" }, categories: ["ism"] },
+      { arabic: "طَائِرَةٌ", german: "ein Flugzeug", plural: "طَائِرَاتٌ", alt: { arabic: "الطَّائِرَةُ", german: "das Flugzeug" }, categories: ["ism"] },
+      { arabic: "الدَّرْسُ", german: "die Lektion, die Unterrichtsstunde", plural: "الدُّرُوسُ", alt: { arabic: "دَرْسٌ", german: "eine Lektion, eine Unterrichtsstunde" }, categories: ["ism"] },
+      { arabic: "بَحْرٌ", german: "ein Meer", plural: "بِحَارٌ", alt: { arabic: "الْبَحْرُ", german: "das Meer" }, categories: ["ism"] },
+      { arabic: "كِتَابٌ", german: "ein Buch", plural: "كُتُبٌ", pluralBook: true, alt: { arabic: "الْكِتَابُ", german: "das Buch" }, categories: ["ism"] },
+      { arabic: "الدَّرَّاجَةُ", german: "das Fahrrad", plural: "الدَّرَّاجَاتُ", pluralBook: true, alt: { arabic: "دَرَّاجَةٌ", german: "ein Fahrrad" }, categories: ["ism"] },
+      { arabic: "حَقْلٌ", german: "Feld", plural: "حُقُولٌ", alt: { arabic: "الْحَقْلُ", german: "das Feld" }, categories: ["ism"] },
+      { arabic: "جَبَلٌ", german: "ein Berg", plural: "جِبَالٌ", alt: { arabic: "الْجَبَلُ", german: "der Berg" }, categories: ["ism"] },
+    ],
+
   Grammatik: [
     { arabic: "تَنْوِين", german: "die Unbestimmtheit (hinsichtlich der Wortform)"},
     { arabic: "نَكِرَة", german: "unbestimmt (hinsichtlich der Grammatik)"},
@@ -610,7 +642,7 @@ function getPluralType(word){
    Selbst ergänzte Plurale (nicht aus dem Buch) wurden am 15.11.2026 entfernt.
    Neue Plurale zu Lektion 1–11 daher nur mit pluralBook: true eintragen, wenn sie
    im Buch/vom Lehrer kommen — sonst werden sie als "nicht aus dem Buch" markiert. */
-const BOOK_PLURAL_LESSONS = ["12", "13", "14", "15", "16"];
+const BOOK_PLURAL_LESSONS = ["12", "13", "14", "15", "16", "17"];
 const BOOK_PLURAL_WORDS = new Set(
   Object.entries(LESSONS).flatMap(([key, words]) =>
     words.filter(w => w.plural && (w.pluralBook || BOOK_PLURAL_LESSONS.includes(String(key))))
