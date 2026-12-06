@@ -61,6 +61,16 @@
 .ov-rule:last-child{border-bottom:0}
 .ov-rule b{color:var(--cream)}
 .ov-rule p{margin:.2rem 0 0;font-size:.9rem;line-height:1.65;color:var(--text)}
+.ov-parse{display:grid;gap:.55rem;margin:.3rem 0}
+.ov-ps{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem;justify-content:space-between;border-bottom:1px dashed var(--line);padding:.35rem 0}
+.ov-ps:last-child{border-bottom:0}
+.ov-words{display:flex;flex-direction:row-reverse;flex-wrap:wrap;gap:.35rem}
+.ov-w{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.2rem .5rem;border-radius:9px;border:1px solid var(--line)}
+.ov-w .ar{font-family:var(--font-arabic);font-size:1.2rem;color:var(--cream);line-height:1.5}
+.ov-w small{font-size:.68rem;color:var(--text-dim);white-space:nowrap}
+.ov-w.fi{border-color:#e0b45f;background:rgba(224,180,95,.1)} .ov-w.fi small{color:#e0b45f}
+.ov-w.fa{border-color:#5fc9e0;background:rgba(95,201,224,.1)} .ov-w.fa small{color:#5fc9e0}
+.ov-ps .de{color:var(--text-dim);font-size:.88rem;align-self:center}
 .ov-src{margin-top:.25rem;font-size:.75rem;color:var(--gold);font-weight:600}
 .ov-src.erg{color:var(--text-dim);font-style:italic;font-weight:500}
 .ov-print{margin-left:auto}
@@ -71,7 +81,8 @@
   .ov-sec{border:1px solid #bbb;background:#fff;break-inside:avoid-page}
   .ov-sec h2,.ov-table .ar,.ov-ar,.ov-card h3,.ov-rule b,.ov-ex .ar{color:#000!important}
   .ov-table td,.ov-table th,.ov-card p,.ov-rule p,.ov-lead{color:#222!important}
-  .ar-inline,.ov-table .ar.hl{color:#000!important}
+  .ar-inline,.ov-table .ar.hl,.ov-w .ar{color:#000!important}
+  .ov-w small{color:#333!important}
 }
 </style>
 </head>
@@ -160,6 +171,40 @@ html.push(sec("verben", "Verben: Vergangenheit", "الْفِعْلُ الْمَ�
   </ul>
   <div class="ov-sub">Alle vier Verben als Tabelle</div>
   <div class="ov-verbs">${verbBox}</div>`));
+
+/* ---------- 2b. Fi'l & Fâ'il ---------- */
+/* Satz zerlegen: [Wort, Rolle] – Rolle "fi" = Fi'l, "fa" = Fâ'il, sonst Beschriftung */
+const parse = (words, de) => `<div class="ov-ps"><div class="ov-words" dir="rtl">${words.map(([w, r]) => {
+  const cls = r === "fi" ? "fi" : r === "fa" ? "fa" : "";
+  const lbl = r === "fi" ? "Fi'l" : r === "fa" ? "Fâ'il" : (r || "&nbsp;");
+  return `<span class="ov-w ${cls}">${ar(w)}<small dir="ltr">${lbl}</small></span>`;
+}).join("")}</div><span class="de">${de}</span></div>`;
+html.push(sec("fail", "Fi'l & Fâ'il: der Verbalsatz", "الْفِعْلُ وَالْفَاعِلُ",
+  `Beginnt ein Satz mit einem Verb (<b>Fi'l</b>, ${ar("فِعْلٌ")}), ist es ein Verbalsatz. Wer die Handlung tut, ist der <b>Fâ'il</b> (${ar("فَاعِلٌ")}) – er steht im <b>Nominativ (marfû', Damma)</b>.`,
+  `<div class="ov-parse">
+    ${parse([["ذَهَبَ","fi"],["بِلَالٌ","fa"],["إِلَى","Präp."],["الْمَسْجِدِ","majrûr"]], "Bilal ging zur Moschee. (L 4A)")}
+    ${parse([["جَلَسَ","fi"],["مُحَمَّدٌ","fa"],["أَمَامَ","Zarf"],["الْمُدَرِّسِ","Mudâf ilaihi"]], "Muhammad saß vor dem Lehrer. (L 8)")}
+    ${parse([["ذَهَبَتْ","fi"],["مَرْيَمُ","fa"],["إِلَى","Präp."],["الْمَدْرَسَةِ","majrûr"]], "Maryam ging zur Schule. (L 12)")}
+    ${parse([["ذَهَبَتِ","fi"],["الْبِنْتُ","fa"]], `Das Mädchen ging. – vor ${ar("ال")} wird ${ar("ـتْ")} zu ${ar("ـتِ")}`)}
+    ${parse([["أَرَجَعَ","fi"],["الْإِمَامُ","fa"],["مِنَ","Präp."],["الْمَسْجِدِ","majrûr"]], "Ist der Imam von der Moschee zurückgekommen? (L 15)")}
+    ${parse([["ذَهَبَ","fi"],["أَبِي","fa"],["إِلَى","Präp."],["الْقَاهِرَةِ","majrûr"]], "Mein Vater ging nach Kairo. (L 15)")}
+  </div>
+  <div class="ov-sub">Wenn kein Nomen als Fâ'il da ist</div>
+  <p class="ov-lead" style="margin-top:0">Dann steckt der Fâ'il in der <b>Verbendung</b> (angehängtes Pronomen) – bei ${ar("ذَهَبَ")} / ${ar("ذَهَبَتْ")} ist er „versteckt“ (هُوَ / هِيَ).</p>
+  <div class="ov-scroll"><table class="ov-table"><thead><tr><th>Verb</th><th>Fâ'il</th><th>Bedeutung</th></tr></thead><tbody>
+    <tr><td>${ar("ذَهَبْتُ")}</td><td>${ar("ـتُ").replace('class="ar"','class="ar hl"')} (ich)</td><td>ich ging</td></tr>
+    <tr><td>${ar("ذَهَبْتَ")} / ${ar("ذَهَبْتِ")}</td><td>${ar("ـتَ").replace('class="ar"','class="ar hl"')} / ${ar("ـتِ").replace('class="ar"','class="ar hl"')} (du)</td><td>du gingst (m. / w.)</td></tr>
+    <tr><td>${ar("ذَهَبْنَا")}</td><td>${ar("ـنَا").replace('class="ar"','class="ar hl"')} (wir)</td><td>wir gingen</td></tr>
+    <tr><td>${ar("ذَهَبْتُمْ")} / ${ar("ذَهَبْتُنَّ")}</td><td>${ar("ـتُمْ").replace('class="ar"','class="ar hl"')} / ${ar("ـتُنَّ").replace('class="ar"','class="ar hl"')} (ihr)</td><td>ihr gingt (m. / w.)</td></tr>
+    <tr><td>${ar("ذَهَبُوا")} / ${ar("ذَهَبْنَ")}</td><td>${ar("ـُوا").replace('class="ar"','class="ar hl"')} / ${ar("ـْنَ").replace('class="ar"','class="ar hl"')} (sie)</td><td>sie gingen (m. / w.)</td></tr>
+    <tr><td>${ar("ذَهَبَ")} / ${ar("ذَهَبَتْ")}</td><td>versteckt: ${ar("هُوَ")} / ${ar("هِيَ")}</td><td>er ging / sie ging</td></tr>
+  </tbody></table></div>
+  <div class="ov-cards" style="margin-top:.7rem">
+    <div class="ov-card"><h3>Kein doppeltes „er/sie“</h3><p>${arInline("Steht der Fâ'il als Nomen da, fällt das Pronomen weg: ذَهَبَتْ مَرْيَمُ – nicht هِيَ ذَهَبَتْ مَرْيَمُ. (Lektion 4A, S. 16; Lektion 12, Punkt 2, S. 41)")}</p></div>
+    <div class="ov-card"><h3>Männlich – weiblich</h3><p>${arInline("Das Verb richtet sich im Geschlecht nach dem Fâ'il: ذَهَبَ الطَّالِبُ – ذَهَبَتِ الطَّالِبَةُ.")}</p></div>
+    <div class="ov-card"><h3>Fâ'il ist marfû'</h3><p>${arInline("Der Fâ'il hat Damma: رَجَعَ الْإِمَامُ، جَلَسَ مُحَمَّدٌ. Bei أَبِي sieht man die Damma nicht – das ي „schluckt“ sie, es bleibt trotzdem Fâ'il.")}</p><div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div></div>
+    <div class="ov-card"><h3>Verbalsatz oder Nominalsatz?</h3><p>${arInline("ذَهَبَ الطَّالِبُ – Verb vorne: Fi'l + Fâ'il. الطَّالِبُ ذَهَبَ – Nomen vorne: Mubtada + Khabar (das Verb mit seinem versteckten هُوَ ist der Khabar).")}</p><div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div></div>
+  </div>`));
 
 /* ---------- 3. Hinweiswörter ---------- */
 html.push(sec("hinweis", "Hinweiswörter", "أَسْمَاءُ الْإِشَارَةِ",
@@ -261,7 +306,7 @@ html.push(sec("regeln", "Alle Regeln nach Lektion", "الْقَوَاعِدُ",
   "Jede Regel aus dem Grammatik-Trainer mit Beispiel und Fundstelle im Buch.",
   `<label class="ov-search"><span aria-hidden="true">🔍</span><input type="search" id="ov-q" placeholder="Regel suchen – z. B. Mudâf, Plural, هُمْ" autocomplete="off"></label><div id="ov-rules">${rulesHtml}</div><p class="ov-empty" id="ov-none" hidden>Keine Regel gefunden.</p>`));
 
-const jump = [["pronomen","Pronomen & Endungen"],["verben","Verben"],["hinweis","Hinweiswörter"],["faelle","Fälle"],["zarf","Zarf"],["frage","Fragewörter"],["plural","m/w & Plural"],["regeln","Alle Regeln"]];
+const jump = [["pronomen","Pronomen & Endungen"],["verben","Verben"],["fail","Fi'l & Fâ'il"],["hinweis","Hinweiswörter"],["faelle","Fälle"],["zarf","Zarf"],["frage","Fragewörter"],["plural","m/w & Plural"],["regeln","Alle Regeln"]];
 document.getElementById("ov").innerHTML = `<nav class="ov-jump" aria-label="Abschnitte">${jump.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</nav>` + html.join("");
 
 /* Suche in den Regeln (Deutsch und Arabisch, Arabisch ohne Haraket) */
