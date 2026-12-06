@@ -17,7 +17,7 @@
   var KEY = "lang_v1", root = document.documentElement;
   var LANGS = { de: "Deutsch", tr: "Türkçe", en: "English" };
   var PARTS = ["ui", "vocab", "grammatik", "plural", "seiten"];
-  var VERSION = 1;
+  var VERSION = 2;
   var lang = "de";
   try{ lang = localStorage.getItem(KEY) || "de"; }catch(e){}
   if(!LANGS[lang]) lang = "de";
@@ -105,6 +105,7 @@
            localStorage.setItem("i18n_missing_html", JSON.stringify(Array.from(missH))); }catch(e){}
     }, 300);
   }
+  var loopGuard = new WeakMap();
   var INLINE = /^(B|I|EM|STRONG|SMALL|SPAN|BDI|KBD|BR|A|CODE|SUP|SUB|U|MARK)$/;
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   var ATTRS = ["placeholder", "title", "aria-label", "alt"];
@@ -117,8 +118,13 @@
     var out = I18N.t(v);
     if(out === v && COLLECT && !/^[\s\d.,:;%·–—\-+()\/]*$/.test(v) && !(p.closest && p.closest('[lang="ar"],.ar'))) { if(!(norm(v) in vals)) addMiss(missT, norm(v).replace(/\d+/g, "{}")); }
     if(out !== v){
+      /* Schutz: denselben Knoten nicht endlos neu übersetzen (Seite schreibt den Text immer wieder zurück) */
+      var g = loopGuard.get(node), cnt = (g && g.w === v) ? g.n + 1 : 1;
+      if(cnt > 6){ if(cnt === 7) console.warn("i18n: Schleife bei", JSON.stringify(v), "→", JSON.stringify(out)); loopGuard.set(node, { w: v, n: cnt }); return; }
       var lead = v.match(/^\s*/)[0], trail = v.match(/\s*$/)[0];
+      if(lead + out + trail === v) return;   /* nur Leerzeichen anders → nichts schreiben (sonst Endlosschleife) */
       node.nodeValue = lead + out + trail;
+      loopGuard.set(node, { w: node.nodeValue, n: cnt });
     }
   }
   function trAttrs(el){
