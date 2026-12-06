@@ -821,7 +821,7 @@ document.getElementById("tabs").addEventListener("click", e => {
 document.getElementById("dir-toggle").addEventListener("click", () => { Sound.click(); toggleDirection(); });
 document.getElementById("shuffle-btn").addEventListener("click", () => { Sound.click(); nextCard(); });
 document.getElementById("reset-progress-btn").addEventListener("click", () => {
-  if(confirm("Gesamten Lernfortschritt zurücksetzen?")){
+  if(confirm(window.t ? t("Gesamten Lernfortschritt zurücksetzen?") : "Gesamten Lernfortschritt zurücksetzen?")){
     progress = {};
     saveProgress();
     sessionCorrect = 0; sessionTotal = 0;

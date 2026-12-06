@@ -24,7 +24,7 @@
   root.setAttribute("lang", lang);
   if(lang !== "de") root.setAttribute("data-lang", lang);
 
-  var dict = Object.create(null), patterns = [], htmlKeys = false;
+  var dict = Object.create(null), vals = Object.create(null), patterns = [], htmlKeys = false;
   function norm(s){ return String(s).replace(/\s+/g, " ").trim(); }
   function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
@@ -37,9 +37,11 @@
       for(var k in entries){
         var nk = norm(k), v = entries[k];
         if(!nk || v == null || v === "") continue;
+        vals[norm(v)] = 1;
         if(nk.indexOf("{}") >= 0){
           var parts = nk.split("{}").map(escRe);
-          patterns.push({ re: new RegExp("^" + parts.join("(.+?)") + "$"), out: v });
+          patterns.push({ re: new RegExp("^" + parts.join("(.+?)") + "$"), out: v, w: nk.replace(/\{\}/g, "").length });
+          patterns.sort(function(x, y){ return y.w - x.w; });   /* genauere Muster zuerst */
         } else {
           dict[nk] = v;
           if(nk.indexOf("<") >= 0) htmlKeys = true;
@@ -85,7 +87,25 @@
     });
   }
 
-  /* ---------- DOM übersetzen ---------- */
+  /* ---------- DOM übersetzen ----------
+     Sammelmodus (nur zum Pflegen der Wörterbücher): localStorage "i18n_collect" = "1"
+     -> fehlende Texte landen in window.__i18nMissing (Text) und __i18nMissingHtml */
+  var COLLECT = false;
+  try{ COLLECT = localStorage.getItem("i18n_collect") === "1"; }catch(e){}
+  var missT = window.__i18nMissing = new Set(), missH = window.__i18nMissingHtml = new Set();
+  try{ JSON.parse(localStorage.getItem("i18n_missing") || "[]").forEach(function(x){ missT.add(x); });
+       JSON.parse(localStorage.getItem("i18n_missing_html") || "[]").forEach(function(x){ missH.add(x); }); }catch(e){}
+  var saveT = null;
+  function addMiss(set, x){
+    if(set.has(x)) return;
+    set.add(x);
+    clearTimeout(saveT);
+    saveT = setTimeout(function(){
+      try{ localStorage.setItem("i18n_missing", JSON.stringify(Array.from(missT)));
+           localStorage.setItem("i18n_missing_html", JSON.stringify(Array.from(missH))); }catch(e){}
+    }, 300);
+  }
+  var INLINE = /^(B|I|EM|STRONG|SMALL|SPAN|BDI|KBD|BR|A|CODE|SUP|SUB|U|MARK)$/;
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
   var ATTRS = ["placeholder", "title", "aria-label", "alt"];
 
@@ -95,6 +115,7 @@
     var p = node.parentNode;
     if(!p || SKIP[p.nodeName] || (p.closest && p.closest("[data-no-i18n]"))) return;
     var out = I18N.t(v);
+    if(out === v && COLLECT && !/^[\s\d.,:;%·–—\-+()\/]*$/.test(v) && !(p.closest && p.closest('[lang="ar"],.ar'))) { if(!(norm(v) in vals)) addMiss(missT, norm(v).replace(/\d+/g, "{}")); }
     if(out !== v){
       var lead = v.match(/^\s*/)[0], trail = v.match(/\s*$/)[0];
       node.nodeValue = lead + out + trail;
@@ -106,6 +127,7 @@
       if(a && /[A-Za-zÄÖÜäöüß]/.test(a)){
         var out = I18N.t(a);
         if(out !== a) el.setAttribute(ATTRS[i], out);
+        else if(COLLECT && !(norm(a) in vals)) addMiss(missT, norm(a));
       }
     }
   }
@@ -118,6 +140,11 @@
         var n = norm(h);
         if(n in dict){ el.innerHTML = dict[n]; return walkInside(el); }
       }
+    }
+    if(COLLECT && el.firstElementChild && el.childNodes.length > 1 && /[A-Za-zÄÖÜäöüß]{2}/.test(el.textContent)){
+      var inl = true;
+      for(var q = el.firstElementChild; q; q = q.nextElementSibling) if(!INLINE.test(q.nodeName)){ inl = false; break; }
+      if(inl && el.innerHTML.length < 1500 && !(norm(el.innerHTML) in vals)) addMiss(missH, norm(el.innerHTML));
     }
     trAttrs(el);
     var c = el.firstChild;

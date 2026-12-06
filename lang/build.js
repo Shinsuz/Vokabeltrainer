@@ -3,8 +3,9 @@
 const fs = require("fs"), path = require("path");
 const PARTS = ["ui", "vocab", "grammatik", "plural", "seiten"];
 for (const part of PARTS) {
-  const src = path.join(__dirname, "src", part + ".js");
-  const rows = fs.existsSync(src) ? require(src) : [];
+  /* Quelle: src/<teil>.js und optional src/<teil>-*.js (bei großen Teilen aufgeteilt) */
+  const files = fs.readdirSync(path.join(__dirname, "src")).filter(f => f === part + ".js" || (f.startsWith(part + "-") && f.endsWith(".js"))).sort();
+  const rows = [].concat(...files.map(f => require(path.join(__dirname, "src", f))));
   const tr = {}, en = {};
   for (const r of rows) {
     if (!Array.isArray(r) || r.length < 3) throw new Error(part + ": Zeile kaputt: " + JSON.stringify(r));

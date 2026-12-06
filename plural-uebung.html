@@ -352,7 +352,7 @@ function renderPluralOverview(){
 }
 
 function resetPluralProgress(){
-  if(!confirm("Gesamten Plural-Fortschritt zurücksetzen? Alle Plurale zählen danach wieder als offen.")) return;
+  if(!confirm(window.t ? t("Gesamten Plural-Fortschritt zurücksetzen? Alle Plurale zählen danach wieder als offen.") : "Gesamten Plural-Fortschritt zurücksetzen? Alle Plurale zählen danach wieder als offen.")) return;
   pluralProgress = {}; savePluralProgress();
   pluralSessionCorrect = 0; pluralSessionTotal = 0; pluralRetry = []; pluralLastKey = null;
   renderPluralView();
@@ -745,7 +745,7 @@ document.addEventListener("click", e => {
 });
 document.getElementById("shuffle-btn").addEventListener("click", () => { Sound.click(); nextCard(); });
 document.getElementById("reset-progress-btn").addEventListener("click", () => {
-  if(!confirm("Gesamten Plural-Fortschritt zurücksetzen? Alle Sätze zählen danach wieder als offen.")) return;
+  if(!confirm(window.t ? t("Gesamten Plural-Fortschritt zurücksetzen? Alle Sätze zählen danach wieder als offen.") : "Gesamten Plural-Fortschritt zurücksetzen? Alle Sätze zählen danach wieder als offen.")) return;
   progress = {}; saveProgress(); pickQueue = []; retryList = []; lastKey = null; window.__endShownFor = null;
   updateStats(); nextCard();
 });
@@ -862,7 +862,7 @@ function formenAnswer(choice, btn, key){
 }
 document.getElementById("formen-skip").addEventListener("click", () => { Sound.click(); formenNext(); });
 document.getElementById("formen-reset").addEventListener("click", () => {
-  if(!confirm("Fortschritt bei „Männlich & weiblich“ zurücksetzen?")) return;
+  if(!confirm(window.t ? t("Fortschritt bei „Männlich & weiblich“ zurücksetzen?") : "Fortschritt bei „Männlich & weiblich“ zurücksetzen?")) return;
   formenProgress = {}; saveFormen(); formenRetry = []; formenStats(); formenNext();
 });
 
