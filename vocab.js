@@ -487,6 +487,7 @@ const LESSONS = {
     { arabic: "مَعْرِفَة", german: "bestimmt"},
     { arabic: "لَامُ التَّعْرِيف", german: "die bestimmten Artikel"},
     { arabic: "جُمْلَة اسْمِيَّة" , german: "Nominalsatz"},
+    { arabic: "جُمْلَة فِعْلِيَّة" , german: "Verbalsatz (Satz, der mit einem Verb beginnt)"},
     { arabic: "حُرُوفُ الْجَر", german: "Präpositionen"},
     { arabic: "مَرْفُوع", german: "Nominativ"},
     { arabic: "مَجْرُور", german: "Genetiv"},
