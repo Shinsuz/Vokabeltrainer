@@ -1,5 +1,7 @@
 # Madina Book 1 – Trainer
 
+🌐 **Deutsch** · [English](README.en.md)
+
 Ein Lern-Trainer für **Madina Book 1** (Arabisch).
 
 > **Hinweis zum Zugriff:** Der Trainer ist frei online erreichbar und darf von allen genutzt werden.
