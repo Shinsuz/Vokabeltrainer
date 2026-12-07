@@ -46,6 +46,8 @@ Alle Inhalte orientieren sich durchgehend am **Buch (Madina Book 1)** und an den
 
 Der Vokabeltrainer darf frei genutzt und weitergeleitet werden – gerne an alle, denen er beim Lernen hilft.
 
+**Nicht erlaubt** ist es, den Trainer oder seine Konzepte einfach zu kopieren und als eigenes Projekt zu übernehmen – z. B. den Grammatiktrainer, den Pluraltrainer, das Glossar, die Übersicht oder den Aufbau der Übungen. Wer etwas davon übernehmen möchte, fragt bitte vorher.
+
 Fasst beim Lernen und Weiterleiten bitte die Absicht (Niyyah), dass die Hasanat (Belohnung) auch mir und allen anderen Muslimen zugutekommen – damit sich die Belohnung immer weiter fortsetzt.
 
 Und bitte vergesst nicht, Dua für mich, meine Familie und meinen Hoca zu machen. 🤲
@@ -97,6 +99,8 @@ All content is consistently based on the **book (Madina Book 1)** and on **the t
 ### License & use
 
 The vocabulary trainer may be used and shared freely – please pass it on to anyone it helps with learning.
+
+**Not allowed:** simply copying the trainer or its concepts and taking them over as your own project – e.g. the grammar trainer, the plural trainer, the glossary, the overview or the way the exercises are built. If you would like to use any of it, please ask first.
 
 When learning and sharing, please make the intention (niyyah) that the hasanat (reward) also reach me and all other Muslims – so that the reward keeps on growing.
 
