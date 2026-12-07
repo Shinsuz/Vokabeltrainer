@@ -50,7 +50,7 @@ Der Vokabeltrainer darf frei genutzt und weitergeleitet werden – gerne an alle
 
 Fasst beim Lernen und Weiterleiten bitte die Absicht (Niyyah), dass die Hasanat (Belohnung) auch mir und allen anderen Muslimen zugutekommen – damit sich die Belohnung immer weiter fortsetzt.
 
-Und bitte vergesst nicht, Dua für mich, meine Familie und meinen Hoca zu machen. 🤲
+Und bitte vergesst nicht, Dua für mich, meine Familie und meinen Lehrer zu machen. 🤲
 
 ---
 
@@ -104,4 +104,4 @@ The vocabulary trainer may be used and shared freely – please pass it on to an
 
 When learning and sharing, please make the intention (niyyah) that the hasanat (reward) also reach me and all other Muslims – so that the reward keeps on growing.
 
-And please don't forget to make dua for me, my family and my hoca. 🤲
+And please don't forget to make dua for me, my family and my teacher. 🤲
