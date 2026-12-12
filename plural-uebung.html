@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=3"></script>
+<script src="lang-mode.js?v=4"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -91,7 +91,7 @@
   html[data-theme="light"] .plural-chip.pronomen, html[data-theme="light"] .plural-type-badge.pronomen{ color:#1d7d6a; }
   html[data-theme="light"] .plural-reveal{ background:var(--surface-2); }
   html[data-theme="light"] .fq-cell{ background:rgba(250,243,229,.6); }
-  #plural-filter-row{ margin-bottom:.8rem; justify-content:center; flex-wrap:wrap; gap:.4rem; }
+  #plural-filter-row, #plural-lesson-row{ margin-bottom:.8rem; justify-content:center; flex-wrap:wrap; gap:.4rem; }
   .plural-trans-row{ text-align:center; margin:.2rem 0 .6rem; min-height:2.2rem; }
   .plural-trans-btn{ background:none; border:1px dashed rgba(229,186,115,.45); color:var(--gold-bright); border-radius:999px; padding:.3rem .9rem; font-size:.8rem; cursor:pointer; font-family:inherit; }
   .plural-trans{ font-size:1.1rem; color:var(--cream); margin-top:.2rem; }
@@ -122,7 +122,7 @@
 
   <main>
     <div class="ctl-label ctl-label-out">Bereich</div>
-    <div class="pill-row" data-tip="Oben wählst du den Bereich: <b>Üben</b> (Plurale abfragen), <b>Liste</b> (alle Plurale mit Suche), <b>Sätze</b> oder <b>m/w</b> (männliche und weibliche Formen). Darunter kannst du nach Pluralart filtern.">
+    <div class="pill-row" data-tip="Oben wählst du den Bereich: <b>Üben</b> (Plurale abfragen), <b>Liste</b> (alle Plurale mit Suche), <b>Sätze</b> oder <b>m/w</b> (männliche und weibliche Formen). Darunter kannst du nach <b>Lektion</b> und Pluralart filtern.">
       <div class="pill-group seg" id="area-tabs" aria-label="Bereich">
         <button class="lesson-pill active" data-area="plurale"><span class="lbl-long">Plurale üben</span><span class="lbl-short">Üben</span></button>
         <button class="lesson-pill" data-area="liste"><span class="lbl-long">Plural-Liste</span><span class="lbl-short">Liste</span></button>
@@ -132,6 +132,8 @@
     </div>
     <div id="sec-plurale">
       <div id="plural-stats-box"></div>
+      <div class="ctl-label ctl-label-out">Lektion</div>
+      <div class="pill-row chip-wrap" id="plural-lesson-row"></div>
       <div class="ctl-label ctl-label-out">Filter</div>
       <div class="pill-row chip-wrap" id="plural-filter-row"></div>
       <div class="card-outer">
@@ -203,7 +205,7 @@
   </footer>
 
 <script src="vocab.js"></script>
-<script src="i18n-data.js?v=3"></script>
+<script src="i18n-data.js?v=4"></script>
 <script>
 /* ===== Plurale trainieren (aus dem Vokabeltrainer hierher verschoben) ===== */
 (() => {
@@ -247,8 +249,48 @@ function pluralPoolAll(){
     .map(x => x.w)
     .filter(w => !seen.has(w.arabic) && seen.add(w.arabic));
 }
+/* ---------- Lektion eines Plurals ----------
+   = die Lektion, in der der Plural im Buch drankam:
+   1) erste Lektion ab 12, in deren Wortliste das Wort steht
+   2) sonst die früheste Lektion eines Übungssatzes (plural-saetze.js, "lektion: …", ohne Angabe = 12), der das Wort benutzt
+   3) sonst 12 (dort beginnt der Plural)
+   Festlegen lässt es sich in vocab.js mit pluralLektion: 15 */
+const P_STRIP = t => String(t || "").replace(/[ً-ٰٟـ]/g, "").trim();
+let _pLessonMap = null;
+function pluralLessonOf(w){
+  if(!_pLessonMap){
+    _pLessonMap = new Map();
+    const firstBook = new Map();
+    Object.entries(LESSONS).forEach(([key, words]) => {
+      const l = parseInt(key, 10);
+      if(!(l >= 12)) return;
+      words.forEach(x => { const k = P_STRIP(x.arabic); if(!firstBook.has(k) || firstBook.get(k) > l) firstBook.set(k, l); });
+    });
+    pluralPoolAll().forEach(x => {
+      if(x.pluralLektion){ _pLessonMap.set(x.arabic, +x.pluralLektion); return; }
+      const a = P_STRIP(x.arabic), p = P_STRIP(x.plural.split("/")[0]);
+      let l = firstBook.get(a);
+      if(!l && typeof PLURAL_SAETZE !== "undefined"){
+        PLURAL_SAETZE.forEach(s => {
+          const sl = +(s.lektion || 12);   /* Sätze ohne Angabe = erste Plural-Übungen (Lektion 12) */
+          const hit = s.satz.some(t => Array.isArray(t) && (P_STRIP(t[0]).includes(a) || P_STRIP(t[1]) === p));
+          if(hit && (!l || sl < l)) l = sl;
+        });
+      }
+      _pLessonMap.set(x.arabic, l || 12);
+    });
+  }
+  return _pLessonMap.get(w.arabic) || 12;
+}
+function pluralLessons(){ return [...new Set(pluralPoolAll().map(pluralLessonOf))].sort((a, b) => a - b); }
+let pluralLesson = "alle";
+try{ pluralLesson = localStorage.getItem("plural_lesson_v1") || "alle"; }catch(e){}
+/* Plurale der gewählten Lektion (vor dem Pluralart-Filter) */
+function pluralPoolLesson(){
+  return pluralPoolAll().filter(w => pluralLesson === "alle" || String(pluralLessonOf(w)) === pluralLesson);
+}
 function pluralPool(){
-  return pluralPoolAll().filter(w => pluralFilter === "alle" || getPluralType(w) === pluralFilter);
+  return pluralPoolLesson().filter(w => pluralFilter === "alle" || getPluralType(w) === pluralFilter);
 }
 function pluralCounts(list){
   const mastered = list.filter(pMastered).length;
@@ -257,7 +299,7 @@ function pluralCounts(list){
 }
 
 function updatePluralStats(){
-  const all = pluralPoolAll();
+  const all = pluralPoolLesson();
   const g = pluralCounts(all.filter(w => getPluralType(w) === "gesund"));
   const b = pluralCounts(all.filter(w => getPluralType(w) === "gebrochen"));
   const pr = pluralCounts(all.filter(w => getPluralType(w) === "pronomen"));
@@ -266,7 +308,7 @@ function updatePluralStats(){
   const pct = sel.total ? Math.round(lv / (sel.total * PLURAL_MASTER) * 100) : 0;
   document.getElementById("plural-stats-box").innerHTML = `
     <div class="plural-progress"><div class="plural-progress-fill" style="width:${pct}%"></div></div>
-    <div class="plural-progress-label"><b>${sel.mastered}</b> von <b>${sel.total}</b> gekonnt · noch <b class="open">${sel.open}</b> offen<br><small>Plurale aus dem Buch</small></div>
+    <div class="plural-progress-label"><b>${sel.mastered}</b> von <b>${sel.total}</b> gekonnt · noch <b class="open">${sel.open}</b> offen<br><small>${pluralLesson === "alle" ? "Plurale aus dem Buch" : `Plurale aus Lektion ${pluralLesson}`}</small></div>
     <div class="plural-chips">
       <span class="plural-chip gesund">Gesund ${g.mastered}/${g.total}</span>
       <span class="plural-chip gebrochen">Gebrochen ${b.mastered}/${b.total}</span>
@@ -275,6 +317,24 @@ function updatePluralStats(){
 }
 
 function buildPluralFilters(){
+  /* Lektion: Alle (Standard) oder eine einzelne Lektion */
+  const lessons = pluralLessons();
+  if(pluralLesson !== "alle" && !lessons.includes(+pluralLesson)) pluralLesson = "alle";
+  const lrow = document.getElementById("plural-lesson-row");
+  lrow.innerHTML = [`<button class="lesson-pill${pluralLesson === "alle" ? " active" : ""}" data-pl="alle">Alle</button>`]
+    .concat(lessons.map(l => {
+      const n = pluralPoolAll().filter(w => pluralLessonOf(w) === l).length;
+      return `<button class="lesson-pill${pluralLesson === String(l) ? " active" : ""}" data-pl="${l}">Lektion ${l} · ${n}</button>`;
+    })).join("");
+  lrow.onclick = e => {
+    const btn = e.target.closest("[data-pl]");
+    if(!btn) return;
+    Sound.click();
+    pluralLesson = btn.dataset.pl; pluralRetry = []; pluralLastKey = null;
+    try{ localStorage.setItem("plural_lesson_v1", pluralLesson); }catch(e){}
+    buildPluralFilters();
+    renderPluralView();
+  };
   const row = document.getElementById("plural-filter-row");
   const mk = (key, label, active) => `<button class="lesson-pill${active ? " active" : ""}" data-pf="${key}">${label}</button>`;
   row.innerHTML =
@@ -328,7 +388,7 @@ function renderPluralOverview(){
   if(pool.length === 0){
     const raw = document.getElementById("plural-search").value.trim().replace(/[&<>"]/g, "");
     ov.innerHTML = q
-      ? `<div class="glossary-empty big-empty">Nichts gefunden für „${raw}“.<br>Tipp: Filter oben auf „Alle“ stellen.</div>`
+      ? `<div class="glossary-empty big-empty">Nichts gefunden für „${raw}“.<br>Tipp: Lektion und Filter oben auf „Alle“ stellen.</div>`
       : `<div class="glossary-empty">Keine Plurale in dieser Auswahl.</div>`;
     return;
   }
@@ -884,6 +944,6 @@ document.getElementById("area-tabs").addEventListener("click", e => {
 let __area = "plurale"; try{ __area = localStorage.getItem("plural_area") || "plurale"; }catch(e){}
 showArea(["saetze", "liste", "formen"].includes(__area) ? __area : "plurale");
 </script>
-<script src="ui.js?v=11"></script>
+<script src="ui.js?v=12"></script>
 </body>
 </html>

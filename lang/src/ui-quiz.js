@@ -206,6 +206,7 @@ module.exports = [
 ["Trotzdem weiter üben","Yine de çalışmaya devam et","Keep practising anyway"],
 ["Keine Plurale in dieser Auswahl.","Bu seçimde çoğul yok.","No plurals in this selection."],
 ["Tipp: Filter oben auf „Alle“ stellen.","İpucu: yukarıdaki filtreyi „Tümü“ yap.","Tip: set the filter above to “All”."],
+["Tipp: Lektion und Filter oben auf „Alle“ stellen.","İpucu: yukarıdaki dersi ve filtreyi „Tümü“ yap.","Tip: set the lesson and filter above to “All”."],
 ["angefangen","başlandı","started"],
 ["gekonnt","öğrenildi","learned"],
 ];

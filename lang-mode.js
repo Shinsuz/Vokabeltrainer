@@ -17,7 +17,7 @@
   var KEY = "lang_v1", root = document.documentElement;
   var LANGS = { de: "Deutsch", tr: "Türkçe", en: "English" };
   var PARTS = ["ui", "vocab", "grammatik", "plural", "seiten"];
-  var VERSION = 3;
+  var VERSION = 4;
   var lang = "de";
   try{ lang = localStorage.getItem(KEY) || "de"; }catch(e){}
   if(!LANGS[lang]) lang = "de";

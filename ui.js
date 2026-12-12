@@ -260,3 +260,98 @@
     setTimeout(() => showInstallBanner(false), 2500);
   }
 })();
+
+/* ---------- Tastatur (PC) ----------
+   1–9        Antwort Nr. … wählen (Multiple Choice, Rollen beim Analysieren,
+              Wörter beim Satz bauen und Fehler finden; Karteikarte: 1 = Nochmal, 2 = Kenn ich)
+   Enter      Weiter / Prüfen (der sichtbare Haupt-Knopf)
+   ← / →      Analysieren: nächstes / vorheriges Wort (Satz läuft von rechts nach links)
+   Rücktaste  Satz bauen: letztes Wort zurücknehmen
+   Auf Geräten mit Maus stehen kleine Ziffern an den Antwort-Knöpfen. */
+(function(){
+  var css = document.createElement("style");
+  css.textContent =
+    "[data-kbd]{position:relative}" +
+    "[data-kbd]::after{content:attr(data-kbd);position:absolute;top:3px;left:5px;font:600 .62rem/1 var(--font-ui,system-ui,sans-serif);" +
+    "color:var(--text-dim,#999);opacity:.75;direction:ltr;pointer-events:none}" +
+    "@media (hover:none),(pointer:coarse){[data-kbd]::after{display:none}}";
+  document.head.appendChild(css);
+
+  function visible(el){
+    return el && !el.disabled && el.offsetParent !== null && getComputedStyle(el).visibility !== "hidden";
+  }
+  function overlayOpen(){ return !!document.querySelector(".end-overlay.show, .sheet-overlay.show"); }
+  /* die Knöpfe, die gerade per Ziffer wählbar sind (erste nicht-leere Gruppe) */
+  var GROUPS = ["#flash-actions button", ".opt-btn", "#role-row .role-btn", "#build-pool .pool-word", "#word-row .word-btn"];
+  function choices(){
+    for(var i = 0; i < GROUPS.length; i++){
+      var l = Array.prototype.filter.call(document.querySelectorAll(GROUPS[i]), visible);
+      if(l.length) return l;
+    }
+    return [];
+  }
+  /* Ziffern an die Knöpfe schreiben (nach jeder Änderung der Seite, gebündelt) */
+  var pending = false;
+  function label(){
+    pending = false;
+    var now = choices().slice(0, 9);
+    document.querySelectorAll("[data-kbd]").forEach(function(b){ if(now.indexOf(b) < 0) b.removeAttribute("data-kbd"); });
+    now.forEach(function(b, i){ if(b.getAttribute("data-kbd") !== String(i + 1)) b.setAttribute("data-kbd", String(i + 1)); });
+  }
+  function schedule(){ if(!pending){ pending = true; requestAnimationFrame(label); } }
+  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "disabled", "class", "hidden"] });
+  schedule();
+
+  /* Nach einem Mausklick den Fokus vom Knopf nehmen, sonst würde Enter diesen Knopf nochmal auslösen */
+  document.addEventListener("click", function(e){
+    if(e.detail > 0){ var b = e.target.closest && e.target.closest("button"); if(b) setTimeout(function(){ if(document.activeElement === b) b.blur(); }, 0); }
+  }, true);
+
+  document.addEventListener("keydown", function(e){
+    if(e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    var t = e.target;
+    if(t && t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
+    if(overlayOpen()) return;
+    var onButton = t && t.closest && t.closest("button, a");
+
+    var d = /^Digit([1-9])$/.exec(e.code) || /^Numpad([1-9])$/.exec(e.code);
+    if(d){
+      var list = choices(), b = list[+d[1] - 1];
+      if(!b) return;
+      e.preventDefault();
+      var isRole = b.classList.contains("role-btn");
+      b.click();
+      /* Analysieren: nach der Rolle gleich zum nächsten Wort ohne Rolle */
+      if(isRole) setTimeout(function(){ moveWord(1, true); }, 0);
+      return;
+    }
+    if(e.key === "Enter" && !onButton){
+      var next = Array.prototype.filter.call(document.querySelectorAll(".next-btn"), function(x){ return visible(x) && x.id !== "flash-flip-btn"; })[0];
+      if(next){ e.preventDefault(); next.click(); }
+      return;
+    }
+    if((e.key === "ArrowLeft" || e.key === "ArrowRight") && document.querySelector("#role-row .role-btn") && document.querySelector("#word-row .word-btn")){
+      e.preventDefault();
+      moveWord(e.key === "ArrowLeft" ? 1 : -1, false);
+      return;
+    }
+    if(e.key === "Backspace"){
+      var ans = Array.prototype.filter.call(document.querySelectorAll("#build-answer .word-btn"), visible);
+      if(ans.length){ e.preventDefault(); ans[ans.length - 1].click(); }
+    }
+  });
+  /* Analysieren: Wort-Auswahl verschieben. onlyOpen = zum nächsten Wort, das noch keine Rolle hat */
+  function moveWord(step, onlyOpen){
+    var words = Array.prototype.filter.call(document.querySelectorAll("#word-row .word-btn"), visible);
+    if(!words.length) return;
+    var cur = words.findIndex(function(w){ return w.classList.contains("selected"); });
+    var len = words.length;
+    for(var n = 1; n <= len; n++){
+      var i = cur < 0 ? (step > 0 ? n - 1 : len - n) : ((cur + step * n) % len + len) % len;
+      if(i === cur) return;                                   /* einmal rum, nichts gefunden */
+      if(onlyOpen && words[i].querySelector(".w-role")) continue;
+      words[i].click();
+      return;
+    }
+  }
+})();
