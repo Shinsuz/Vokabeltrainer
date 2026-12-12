@@ -143,7 +143,9 @@ const MASTER_THRESHOLD = 1;
 /* ---------- Haraket ein-/ausblenden ---------- */
 const HARAKAT_REGEX = /[ً-ْٖ-ٰٟۖ-ۭ]/g;
 function stripHarakat(text){ return text.replace(HARAKAT_REGEX, ""); }
+/* gemeinsame Einstellung mit Grammatik und Plural (harakat-mode.js): "harakat_v1" = "0" -> aus */
 let showHarakat = true;
+try{ showHarakat = localStorage.getItem("harakat_v1") !== "0"; }catch(e){}
 function displayArabic(text){ return showHarakat ? text : stripHarakat(text); }
 
 /* ---------- Lektionen ---------- */
@@ -836,8 +838,11 @@ refreshSoundBtn();
 
 const harakatCheckbox = document.getElementById("harakat-checkbox");
 const harakatState = document.getElementById("harakat-state");
+harakatCheckbox.checked = showHarakat;
+harakatState.innerText = showHarakat ? "an" : "aus";
 harakatCheckbox.addEventListener("change", e => {
   showHarakat = e.target.checked;
+  try{ localStorage.setItem("harakat_v1", showHarakat ? "1" : "0"); }catch(err){}
   harakatState.innerText = showHarakat ? "an" : "aus";
   Sound.click();
   nextCard();
