@@ -495,6 +495,8 @@ const LESSONS = {
       { arabic: "رَخِيصٌ", german: "billig", categories: ["ism"] },
       { arabic: "يَابَانِيَّةٌ", german: "japanisch (f.; z. B. السَّاعَةُ الْيَابَانِيَّةُ – die japanische Uhr)", categories: ["ism"] },
       { arabic: "الْقَمِيصُ", german: "das Hemd", plural: "الْقُمْصَانُ", pluralBook: true, alt: { arabic: "قَمِيصٌ", german: "ein Hemd" }, categories: ["ism"] },
+      { arabic: "اللُّغَةُ", german: "die Sprache", plural: "اللُّغَاتُ", pluralBook: true, alt: { arabic: "لُغَةٌ", german: "eine Sprache" }, categories: ["ism"] },
+      { arabic: "كَثِيرَةٌ", german: "viele (f.; z. B. لُغَاتٌ كَثِيرَةٌ – viele Sprachen)", categories: ["ism"] },
 
       /* ---- Plurale aus Übung 4 (هَاتِ جَمْعَ الْكَلِمَاتِ الْآتِيَةِ) ----
          gleiche Einträge wie in den früheren Lektionen, damit sie auch hier in der Wortliste stehen */

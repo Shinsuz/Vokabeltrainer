@@ -5,7 +5,7 @@
      Änderungen und neue Vokabeln sofort ankommen; ohne Verbindung aus dem Speicher.
    - Google Fonts: aus dem Speicher (ändern sich nie).
    Bei größeren Änderungen CACHE-Namen hochzählen, dann wird alles neu geladen. */
-const CACHE = "arabisch-trainer-v53";
+const CACHE = "arabisch-trainer-v54";
 const CORE = [
   "./",
   "./index.html",
@@ -15,18 +15,18 @@ const CORE = [
   "./uebersicht.html",
   "./theme.css?v=25",
   "./theme-mode.js?v=2",
-  "./lang-mode.js?v=4",
-  "./i18n-data.js?v=4",
-  "./lang/tr-ui.js?v=4",
-  "./lang/tr-vocab.js?v=4",
-  "./lang/tr-grammatik.js?v=4",
-  "./lang/tr-plural.js?v=4",
-  "./lang/tr-seiten.js?v=4",
-  "./lang/en-ui.js?v=4",
-  "./lang/en-vocab.js?v=4",
-  "./lang/en-grammatik.js?v=4",
-  "./lang/en-plural.js?v=4",
-  "./lang/en-seiten.js?v=4",
+  "./lang-mode.js?v=5",
+  "./i18n-data.js?v=5",
+  "./lang/tr-ui.js?v=5",
+  "./lang/tr-vocab.js?v=5",
+  "./lang/tr-grammatik.js?v=5",
+  "./lang/tr-plural.js?v=5",
+  "./lang/tr-seiten.js?v=5",
+  "./lang/en-ui.js?v=5",
+  "./lang/en-vocab.js?v=5",
+  "./lang/en-grammatik.js?v=5",
+  "./lang/en-plural.js?v=5",
+  "./lang/en-seiten.js?v=5",
   "./harakat-mode.js?v=1",
   "./ui.js?v=12",
   "./screen-scale.js?v=1",

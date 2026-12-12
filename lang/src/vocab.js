@@ -509,6 +509,7 @@ module.exports = [
 ["der Direktor der Firma","şirket müdürü","the company director"],
 ["billig","ucuz","cheap"],
 ["japanisch (f.; z. B. السَّاعَةُ الْيَابَانِيَّةُ – die japanische Uhr)","Japon (dişil; ör. السَّاعَةُ الْيَابَانِيَّةُ – Japon saati)","Japanese (f.; e.g. السَّاعَةُ الْيَابَانِيَّةُ – the Japanese watch)"],
+["viele (f.; z. B. لُغَاتٌ كَثِيرَةٌ – viele Sprachen)","çok (dişil; ör. لُغَاتٌ كَثِيرَةٌ – birçok dil)","many (f.; e.g. لُغَاتٌ كَثِيرَةٌ – many languages)"],
 ["die Unbestimmtheit (hinsichtlich der Wortform)","belirsizlik (kelime şekli bakımından, nekre)","indefiniteness (in word form)"],
 ["unbestimmt (hinsichtlich der Grammatik)","belirsiz (dilbilgisi bakımından, nekre)","indefinite (grammatically)"],
 ["bestimmt","belirli (marife)","definite"],
