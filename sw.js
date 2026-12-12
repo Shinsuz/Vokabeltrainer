@@ -5,7 +5,7 @@
      Änderungen und neue Vokabeln sofort ankommen; ohne Verbindung aus dem Speicher.
    - Google Fonts: aus dem Speicher (ändern sich nie).
    Bei größeren Änderungen CACHE-Namen hochzählen, dann wird alles neu geladen. */
-const CACHE = "arabisch-trainer-v50";
+const CACHE = "arabisch-trainer-v51";
 const CORE = [
   "./",
   "./index.html",
@@ -27,6 +27,7 @@ const CORE = [
   "./lang/en-grammatik.js?v=4",
   "./lang/en-plural.js?v=4",
   "./lang/en-seiten.js?v=4",
+  "./harakat-mode.js?v=1",
   "./ui.js?v=12",
   "./screen-scale.js?v=1",
   "./vocab.js",

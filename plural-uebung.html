@@ -91,7 +91,7 @@
   html[data-theme="light"] .plural-chip.pronomen, html[data-theme="light"] .plural-type-badge.pronomen{ color:#1d7d6a; }
   html[data-theme="light"] .plural-reveal{ background:var(--surface-2); }
   html[data-theme="light"] .fq-cell{ background:rgba(250,243,229,.6); }
-  #plural-filter-row, #plural-lesson-row{ margin-bottom:.8rem; justify-content:center; flex-wrap:wrap; gap:.4rem; }
+  #plural-filter-row{ margin-bottom:.2rem; justify-content:center; flex-wrap:wrap; gap:.4rem; }
   .plural-trans-row{ text-align:center; margin:.2rem 0 .6rem; min-height:2.2rem; }
   .plural-trans-btn{ background:none; border:1px dashed rgba(229,186,115,.45); color:var(--gold-bright); border-radius:999px; padding:.3rem .9rem; font-size:.8rem; cursor:pointer; font-family:inherit; }
   .plural-trans{ font-size:1.1rem; color:var(--cream); margin-top:.2rem; }
@@ -131,11 +131,20 @@
       </div>
     </div>
     <div id="sec-plurale">
+      <section class="panel" aria-label="Einstellungen">
+        <div class="ctl-label">Lektion &amp; Anzeige</div>
+        <div class="tool-row">
+          <div data-picker-for="plural-lesson-row"></div>
+          <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
+          <span>Haraket</span>
+          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
+        </label>
+        </div>
+        <div class="ctl-label">Filter</div>
+        <div class="pill-row chip-wrap" id="plural-filter-row"></div>
+        <div class="pill-group" id="plural-lesson-row" data-picker data-picker-label="Lektion" data-picker-title="Lektion wählen"></div>
+      </section>
       <div id="plural-stats-box"></div>
-      <div class="ctl-label ctl-label-out">Lektion</div>
-      <div class="pill-row chip-wrap" id="plural-lesson-row"></div>
-      <div class="ctl-label ctl-label-out">Filter</div>
-      <div class="pill-row chip-wrap" id="plural-filter-row"></div>
       <div class="card-outer">
         <div class="card plural-card" id="plural-card"></div>
       </div>
@@ -150,6 +159,14 @@
     </div>
 
     <div id="sec-formen" style="display:none">
+      <section class="panel" aria-label="Einstellungen">
+        <div class="tool-row" style="margin-top:0">
+          <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
+          <span>Haraket</span>
+          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
+        </label>
+        </div>
+      </section>
       <div id="formen-stats"></div>
       <div class="card-outer">
         <div class="card plural-card" id="formen-card"></div>
@@ -164,6 +181,10 @@
     <section class="panel" aria-label="Einstellungen">
       <div class="tool-row" style="margin-top:0">
         <div data-picker-for="lesson-tabs"></div>
+        <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
+          <span>Haraket</span>
+          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
+        </label>
       </div>
       <div class="pill-group" id="lesson-tabs" data-picker data-picker-label="Lektion" data-picker-title="Lektion wählen"></div>
       <div class="stats-pill" hidden>
@@ -513,7 +534,7 @@ function renderPluralCard(pool){
   choices.forEach(choice => {
     const btn = document.createElement("button");
     btn.className = "opt-btn";
-    btn.innerText = displayArabic(choice);
+    btn.innerText = displayArabic(choice); btn.dataset.val = choice;
     btn.onclick = () => selectPlural(choice, btn, correctPlural, word);
     grid.appendChild(btn);
   });
@@ -551,7 +572,7 @@ function selectPlural(choice, btn, correctPlural, word){
     btn.classList.add("wrong");
     feedback.innerText = "Falsch — das merk ich mir, kommt gleich nochmal";
     feedback.className = "feedback bad";
-    buttons.forEach(b => { if(b.innerText === displayArabic(correctPlural)) b.classList.add("correct"); });
+    buttons.forEach(b => { if(b.dataset.val === correctPlural) b.classList.add("correct"); });
   }
 
   // Übersetzung nach der Antwort immer zeigen
@@ -739,7 +760,7 @@ function renderCard(){
     const grid = document.getElementById("grid");
     optionsFor(w).forEach(opt => {
       const b = document.createElement("button");
-      b.className = "opt-btn ar"; b.innerText = opt;
+      b.className = "opt-btn ar"; b.innerText = opt; b.dataset.val = opt;
       b.onclick = () => choose(opt, b, w);
       grid.appendChild(b);
     });
@@ -761,7 +782,7 @@ function choose(opt, btn, w){
   buttons.forEach(b => b.disabled = true);
   const ok = opt === w[1];
   if(!ok) st.allRight = false;
-  buttons.forEach(b => { if(b.innerText === w[1]) b.classList.add("correct"); });
+  buttons.forEach(b => { if(b.dataset.val === w[1]) b.classList.add("correct"); });
   if(!ok) btn.classList.add("wrong");
   const fb = document.getElementById("feedback");
   fb.innerText = ok ? "Richtig! 🎉" : `Falsch — richtig wäre: ${w[1]}`;
@@ -881,14 +902,14 @@ function renderFormen(){
   opts.forEach(o => {
     const b = document.createElement("button");
     b.className = "opt-btn ar";
-    b.textContent = o;
+    b.textContent = o; b.dataset.val = o;
     b.onclick = () => formenAnswer(o, b, cur);
     grid.appendChild(b);
   });
 }
 function formenAnswer(choice, btn, key){
   const st = formenState, right = st.p[key], ok = choice === right;
-  document.querySelectorAll("#formen-grid .opt-btn").forEach(b => { b.disabled = true; if(!ok && b.textContent === right) b.classList.add("correct"); });
+  document.querySelectorAll("#formen-grid .opt-btn").forEach(b => { b.disabled = true; if(!ok && b.dataset.val === right) b.classList.add("correct"); });
   btn.classList.add(ok ? "correct" : "wrong");
   st.filled[key] = { ok };
   if(!ok) st.allOk = false;
@@ -944,6 +965,7 @@ document.getElementById("area-tabs").addEventListener("click", e => {
 let __area = "plurale"; try{ __area = localStorage.getItem("plural_area") || "plurale"; }catch(e){}
 showArea(["saetze", "liste", "formen"].includes(__area) ? __area : "plurale");
 </script>
+<script src="harakat-mode.js?v=1"></script>
 <script src="ui.js?v=12"></script>
 </body>
 </html>

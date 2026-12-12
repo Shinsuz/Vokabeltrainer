@@ -132,6 +132,10 @@
     <section class="panel" id="settings-panel" aria-label="Einstellungen" data-tip="Wähl eine Lektion: Zuerst kommen kurz ihre <b>Regeln</b>, dann übst du in <b>Runden à 10 Aufgaben</b> – Analysieren, Fehler finden, Satz bauen, Umformen und Regel-Quiz wechseln sich ab.">
       <div class="tool-row">
         <div data-picker-for="lesson-tabs"></div>
+        <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
+          <span>Haraket</span>
+          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
+        </label>
       </div>
       <div class="pill-group" id="lesson-tabs" data-picker data-picker-label="Lektion" data-picker-title="Lektion wählen"></div>
       <div class="stats-pill" hidden>
@@ -1183,7 +1187,7 @@ function renderRuleIntro(){
   const dots = cs.map((_, k) => `<span class="rule-dot${k === i ? " on" : ""}"></span>`).join("");
   cardEl.innerHTML = `
     <div class="prompt-hint">Regel ${i + 1} von ${cs.length} · ${escHtml(lessonLabel(introState.key))}</div>
-    <div class="rule-card">
+    <div class="rule-card" data-keep-harakat>
       <div class="rule-term">${arInline(c.term)}</div>
       <div class="rule-expl">${arInline(c.explanation)}</div>
       ${ruleSrcHtml(c)}
@@ -1449,7 +1453,7 @@ function fehlerTap(i){
   t.options.forEach(opt => {
     const btn = document.createElement("button");
     btn.className = "opt-btn ar";
-    btn.innerText = opt;
+    btn.innerText = opt; btn.dataset.val = opt;
     btn.onclick = () => fehlerFix(opt, btn);
     grid.appendChild(btn);
   });
@@ -1460,7 +1464,7 @@ function fehlerFix(opt, btn){
   buttons.forEach(b => b.disabled = true);
   const fixed = opt === t.correct;
   btn.classList.add(fixed ? "correct" : "wrong");
-  if(!fixed) buttons.forEach(b => { if(b.innerText === t.correct) b.classList.add("correct"); });
+  if(!fixed) buttons.forEach(b => { if(b.dataset.val === t.correct) b.classList.add("correct"); });
   const wrongBtn = document.querySelector(`#word-row .word-btn[data-index="${t.wrongIdx}"]`);
   if(wrongBtn){
     wrongBtn.classList.remove("wrong");
@@ -1606,7 +1610,7 @@ function drawUm(rowOnly){
   umOptions(st.p, cur).forEach(opt => {
     const btn = document.createElement("button");
     btn.className = "opt-btn ar";
-    btn.innerText = opt;
+    btn.innerText = opt; btn.dataset.val = opt;
     btn.onclick = () => umPick(opt, btn, cur);
     grid.appendChild(btn);
   });
@@ -1617,7 +1621,7 @@ function umPick(opt, btn, si){
   const ok = opt === right;
   document.querySelectorAll("#um-grid .opt-btn").forEach(b => {
     b.disabled = true;
-    if(!ok && b.innerText === right) b.classList.add("correct");
+    if(!ok && b.dataset.val === right) b.classList.add("correct");
   });
   btn.classList.add(ok ? "correct" : "wrong");
   st.filled[si] = { ok };
@@ -1655,7 +1659,7 @@ function renderMC(){
     <div class="prompt-hint">Regel-Quiz</div>
     <div class="grammar-question">${questionHtml}</div>
     <div class="feedback" id="feedback"></div>
-    <div class="explain-text" id="explain" style="display:none;"></div>
+    <div class="explain-text" id="explain" data-keep-harakat style="display:none;"></div>
     <div class="mc-grid" id="mc-grid"></div>
     <button class="next-btn" id="next-btn" style="display:none;">Nächste Aufgabe ➔</button>
   `;
@@ -1702,7 +1706,7 @@ function renderTrueFalse(){
     <div class="prompt-hint">Regel-Quiz · Richtig oder falsch?</div>
     <div class="grammar-question">${item.statement}</div>
     <div class="feedback" id="feedback"></div>
-    <div class="explain-text" id="explain" style="display:none;"></div>
+    <div class="explain-text" id="explain" data-keep-harakat style="display:none;"></div>
     <div class="tf-grid" id="tf-grid">
       <button class="tf-btn" id="tf-true">Wahr</button>
       <button class="tf-btn" id="tf-false">Falsch</button>
@@ -1956,7 +1960,7 @@ function renderBlankPhase(){
   options.forEach(opt => {
     const btn = document.createElement("button");
     btn.className = "opt-btn ar";
-    btn.innerText = opt;
+    btn.innerText = opt; btn.dataset.val = opt;
     btn.onclick = () => selectBlank(opt, btn, entry.w.text);
     grid.appendChild(btn);
   });
@@ -1988,7 +1992,7 @@ function selectBlank(choice, btn, correctText){
     btn.classList.add("wrong");
     feedback.innerText = `Falsch — richtig wäre: ${correctText}`;
     feedback.className = "feedback bad";
-    buttons.forEach(b => { if(b.innerText === correctText) b.classList.add("correct"); });
+    buttons.forEach(b => { if(b.dataset.val === correctText) b.classList.add("correct"); });
     Sound.wrong();
   }
   const nb = document.getElementById("blank-next-btn");
@@ -2145,7 +2149,7 @@ function checkSatzbau(){
     });
     if(why.length){
       const box = document.createElement("div");
-      box.className = "why-box";
+      box.className = "why-box"; box.setAttribute("data-keep-harakat", "");
       box.innerHTML = `<div class="why-title">Warum?</div><ul>${why.join("")}</ul>`;
       const rr = rulesForItem(item);
       if(rr.length) box.innerHTML += `<div class="rs-rules">${rr.map(r => `<button type="button" class="rs-rule-link" data-k="${escHtml(r.key)}" data-i="${r.idx}">Regel: ${arInline(lessonConcepts(r.key)[r.idx].term.replace(/^Regel:\s*/, ""))}</button>`).join("")}</div>`;
@@ -2198,6 +2202,7 @@ if (typeof SATZANALYSE === "undefined") {
 window.addEventListener("scroll", () => { if(window.scrollX) window.scrollTo(0, window.scrollY); }, { passive: true });
 
 </script>
+<script src="harakat-mode.js?v=1"></script>
 <script src="ui.js?v=12"></script>
 </body>
 </html>
