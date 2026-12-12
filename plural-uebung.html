@@ -343,10 +343,7 @@ function buildPluralFilters(){
   if(pluralLesson !== "alle" && !lessons.includes(+pluralLesson)) pluralLesson = "alle";
   const lrow = document.getElementById("plural-lesson-row");
   lrow.innerHTML = [`<button class="lesson-pill${pluralLesson === "alle" ? " active" : ""}" data-pl="alle">Alle</button>`]
-    .concat(lessons.map(l => {
-      const n = pluralPoolAll().filter(w => pluralLessonOf(w) === l).length;
-      return `<button class="lesson-pill${pluralLesson === String(l) ? " active" : ""}" data-pl="${l}">Lektion ${l} · ${n}</button>`;
-    })).join("");
+    .concat(lessons.map(l => `<button class="lesson-pill${pluralLesson === String(l) ? " active" : ""}" data-pl="${l}">Lektion ${l}</button>`)).join("");
   lrow.onclick = e => {
     const btn = e.target.closest("[data-pl]");
     if(!btn) return;
@@ -661,9 +658,7 @@ function markResult(item, correct){
 function updateGroupCounts(){
   document.querySelectorAll("#lesson-tabs .lesson-pill").forEach(btn => {
     const key = btn.dataset.key;
-    const items = key === "alle" ? ALL_ITEMS : ALL_ITEMS.filter(i => i.gruppe === key);
-    const known = items.filter(isKnown).length;
-    btn.textContent = `${key === "alle" ? "Alle" : key} · ${known}/${items.length}`;
+    btn.textContent = key === "alle" ? "Alle" : key;   /* ohne Zahlen – wie im Vokabeltrainer */
   });
 }
 function updateStats(){

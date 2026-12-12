@@ -910,10 +910,8 @@ function markResult(item, correct){
 function updateLessonCounts(){
   document.querySelectorAll("#lesson-tabs .lesson-pill").forEach(btn => {
     const key = btn.dataset.key;
-    const items = buildItems(key === "alle" ? Object.keys(SATZANALYSE) : [key]);
-    const known = items.filter(isMastered).length;
     const base = key === "alle" ? "Alle" : (isThemeKey(key) && themeOf(key) ? themeOf(key).label : lessonLabel(key));
-    btn.textContent = items.length ? `${base} · ${known}/${items.length}` : base;
+    btn.textContent = base;   /* ohne Zahlen – wie die Lektionsauswahl im Vokabeltrainer; Fortschritt steht unter dem Menü */
   });
 }
 
