@@ -175,4 +175,13 @@ module.exports = [
 ["Plural von Menschen = Plural","İnsanların çoğulu = çoğul","Plural of people = plural"],
 ["Plural von Sachen/Tieren = weibliche Einzahl","Eşya/hayvanların çoğulu = dişil tekil","Plural of things/animals = feminine singular"],
 ["auch beim Verb","fiilde de","also with the verb"],
+["nah, Dual männlich (zwei)", "yakın, ikil eril (iki)", "near, dual masculine (two)"],
+["nah, Dual weiblich (zwei)", "yakın, ikil dişil (iki)", "near, dual feminine (two)"],
+["Dual (Lektion 18)", "İkil (Ders 18)", "Dual (Lesson 18)"],
+["Dual-Endung ـَانِ", "İkil eki ـَانِ", "dual ending ـَانِ"],
+["ة wird im Dual zu ت", "ة ikilde ت olur", "ة becomes ت in the dual"],
+["nicht أَخَانِ", "أَخَانِ değil", "not أَخَانِ"],
+["هُمَا = Dual von هُوَ und هِيَ; das Adjektiv steht auch im Dual", "هُمَا = هُوَ ve هِيَ'nin ikili; sıfat da ikil olur", "هُمَا = dual of هُوَ and هِيَ; the adjective is also in the dual"],
+["Dual – genau zwei (Lektion 18)", "İkil – tam iki (Ders 18)", "Dual – exactly two (Lesson 18)"],
+["كَمْ – wie viele? (danach Singular im Akkusativ, Lektion 18)", "كَمْ – kaç? (ardından akuzatifte tekil, Ders 18)", "كَمْ – how many? (followed by a singular in the accusative, Lesson 18)"],
 ];

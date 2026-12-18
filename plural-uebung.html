@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=5"></script>
+<script src="lang-mode.js?v=6"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -226,7 +226,7 @@
   </footer>
 
 <script src="vocab.js"></script>
-<script src="i18n-data.js?v=5"></script>
+<script src="i18n-data.js?v=6"></script>
 <script>
 /* ===== Plurale trainieren (aus dem Vokabeltrainer hierher verschoben) ===== */
 (() => {
@@ -257,9 +257,9 @@ let pluralRetry = [];            // [{word, after}] falsch beantwortete, kommen 
 let pluralLastKey = null;
 
 /* alle Plurale (jedes Wort nur einmal, auch wenn es in mehreren Lektionen steht) */
-/* Nur Plurale, die im Buch vorkommen (Lektion 12–17 oder pluralBook: true).
+/* Nur Plurale, die im Buch vorkommen (Lektion 12–18 oder pluralBook: true).
    Selbst ergänzte Plurale zu Lektion 1–11 wurden auf Wunsch entfernt (nicht aus dem Buch). */
-const PLURAL_BOOK_LESSONS = ["12", "13", "14", "15", "16", "17"];
+const PLURAL_BOOK_LESSONS = ["12", "13", "14", "15", "16", "17", "18"];
 const pluralIncludeOld = false;   // Zusatz-Plurale gibt es nicht mehr
 function pluralPoolAll(){
   const seen = new Set();

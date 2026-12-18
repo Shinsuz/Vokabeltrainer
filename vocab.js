@@ -517,6 +517,25 @@ const LESSONS = {
       { arabic: "جَبَلٌ", german: "ein Berg", plural: "جِبَالٌ", alt: { arabic: "الْجَبَلُ", german: "der Berg" }, categories: ["ism"] },
     ],
 
+    "18": [
+      /* ---- Grammatik: Dual (الْمُثَنَّى) und كَمْ ---- */
+      { arabic: "هَذَانِ", german: "diese beiden (Dual von هَذَا, maskulin; z. B. هَذَانِ كِتَابَانِ – dies sind zwei Bücher)", categories: ["ismishara"] },
+      { arabic: "هَاتَانِ", german: "diese beiden (Dual von هَذِهِ, feminin; z. B. هَاتَانِ سَيَّارَتَانِ – dies sind zwei Autos)", categories: ["ismishara"] },
+      { arabic: "هُمَا", german: "sie beide (Dual von هُوَ und هِيَ)", categories: ["pronomen", "mabni"] },
+      { arabic: "كَمْ", german: "wie viel, wie viele", categories: ["ismistifham", "mabni"] },
+
+      /* ---- Wörter ---- */
+      { arabic: "الْعَجَلَةُ", german: "das Rad", plural: "الْعَجَلَاتُ", pluralBook: true, alt: { arabic: "عَجَلَةٌ", german: "ein Rad" }, categories: ["ism"] },
+      { arabic: "الْعِيدُ", german: "das Fest", alt: { arabic: "عِيدٌ", german: "ein Fest" }, categories: ["ism"] },
+      { arabic: "السَّنَةُ", german: "das Jahr", alt: { arabic: "سَنَةٌ", german: "ein Jahr" }, categories: ["ism"] },
+      { arabic: "النَّافِذَةُ", german: "das Fenster", alt: { arabic: "نَافِذَةٌ", german: "ein Fenster" }, categories: ["ism"] },
+      { arabic: "الْمِسْطَرَةُ", german: "das Lineal", plural: "الْمَسَاطِرُ", pluralBook: true, alt: { arabic: "مِسْطَرَةٌ", german: "ein Lineal" }, categories: ["ism"] },
+      { arabic: "السَّبُّورَةُ", german: "die Tafel", alt: { arabic: "سَبُّورَةٌ", german: "eine Tafel" }, categories: ["ism"] },
+      { arabic: "الرِّيَالُ", german: "der Riyal", plural: "الرِّيَالَاتُ", pluralBook: true, alt: { arabic: "رِيَالٌ", german: "ein Riyal" }, categories: ["ism"] },
+      { arabic: "الْحَيُّ", german: "der Stadtteil", plural: "الْأَحْيَاءُ", pluralBook: true, alt: { arabic: "حَيٌّ", german: "ein Stadtteil" }, categories: ["ism"] },
+      { arabic: "الرَّكْعَةُ", german: "die Raka (Teil des Gebetes) – im Singular hat das ك ein Sukûn, im Plural رَكَعَاتٌ ein Fatha", plural: "الرَّكَعَاتُ", pluralBook: true, alt: { arabic: "رَكْعَةٌ", german: "eine Raka (Teil des Gebetes)" }, categories: ["ism"] },
+    ],
+
   Grammatik: [
     { arabic: "تَنْوِين", german: "die Unbestimmtheit (hinsichtlich der Wortform)"},
     { arabic: "نَكِرَة", german: "unbestimmt (hinsichtlich der Grammatik)"},
@@ -603,7 +622,11 @@ const LESSON_LABELS = {
   11: "Lektion 11",
   12: "Lektion 12",
   13: "Lektion 13",
-  14: "Lektion 14"
+  14: "Lektion 14",
+  15: "Lektion 15",
+  16: "Lektion 16",
+  17: "Lektion 17",
+  18: "Lektion 18"
 };
 
 /* ==========================================================================

@@ -1866,6 +1866,144 @@ const SATZANALYSE = {
       { words: [{text:"أُولَئِكَ", tags:{1:"Mubtada"}, blank:{options:["ذَلِكَ","تِلْكَ","أُولَئِكَ"]}}, {text:"الرِّجَالُ", tags:{1:"Mubtada"}}, {text:"تُجَّارٌ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"كِبَارٌ", tags:{1:"Khabar",2:"Na't"}, blank:{options:["كَبِيرٌ","كَبِيرَةٌ","كِبَارٌ"]}}], translation: "Jene Männer sind große Händler." },
       { words: [{text:"هَذِهِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذِهِ","هَؤُلَاءِ"]}}, {text:"سَاعَاتٌ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"رَخِيصَةٌ", tags:{1:"Khabar",2:"Na't"}, blank:{options:["رَخِيصٌ","رَخِيصَةٌ"]}}], translation: "Dies sind billige Uhren." }
     ]
+  },
+  "18": {
+    concepts: [
+      {
+        term: "Dual (الْمُثَنَّى) – Endung ـَانِ",
+        explanation: "Anders als im Deutschen hat das Arabische drei Numeri: Singular, Dual und Plural. Dual bezieht sich auf genau zwei, mehr als zwei sind Plural. Der Dual endet auf ـَانِ (âni): بَيْتٌ ← بَيْتَانِ (zwei Häuser), يَدٌ ← يَدَانِ (zwei Hände).",
+        quelle: "Lektion 18, S. 61"
+      },
+      {
+        term: "هَذَانِ und هَاتَانِ – Dual von هَذَا und هَذِهِ",
+        explanation: "Der Dual von هَذَا ist هَذَانِ, der Dual von هَذِهِ ist هَاتَانِ: هَذَانِ كِتَابَانِ (Dies sind zwei Bücher), هَاتَانِ سَيَّارَتَانِ (Dies sind zwei Autos), مَنْ هَذَانِ الْوَلَدَانِ؟ (Wer sind diese beiden Jungen?).",
+        quelle: "Lektion 18, S. 61"
+      },
+      {
+        term: "هُمَا – Dual von هُوَ und هِيَ",
+        explanation: "Der Dual von هُوَ und هِيَ ist هُمَا (sie beide) – für zwei Männer und für zwei Frauen gleich: هُمَا طَالِبَانِ جَدِيدَانِ (Sie sind zwei neue Studenten), أَيْنَ الْأُخْتَانِ؟ هُمَا فِي الْغُرْفَةِ (Wo sind die zwei Schwestern? Sie sind im Zimmer).",
+        quelle: "Lektion 18, S. 61"
+      },
+      {
+        term: "Adjektiv im Dual",
+        explanation: "Ein Adjektiv (Na't), das ein Substantiv im Dual näher bestimmt, steht auch im Dual: طَالِبَانِ جَدِيدَانِ (zwei neue Studenten), سَيَّارَتَانِ كَبِيرَتَانِ (zwei große Autos).",
+        quelle: "Lektion 18, S. 61"
+      },
+      {
+        term: "كَمْ – wie viel, wie viele",
+        explanation: "Das Substantiv nach كَمْ ist ein Singular und steht im Akkusativ: كَمْ كِتَابًا؟ (Wie viele Bücher?), كَمْ سَيَّارَةً؟ (Wie viele Autos?), كَمْ أَخًا لَكَ؟ (Wie viele Brüder hast du?).",
+        quelle: "Lektion 18, S. 62"
+      },
+      {
+        term: "Akkusativ mit Tanwîn: zusätzliches Alif",
+        explanation: "Ein Substantiv mit Tanwîn bekommt im Akkusativ ein zusätzliches Alif, das nicht ausgesprochen wird: كِتَابٌ – كِتَابٍ – كِتَابًا. Endet das Wort aber auf ة (Ta marbûta), bekommt es kein solches Alif: سَيَّارَةٌ – سَيَّارَةٍ – سَيَّارَةً.",
+        quelle: "Lektion 18, S. 62"
+      },
+      {
+        term: "أَخٌ ← أَخَوَانِ",
+        explanation: "Der Dual von أَخٌ (Bruder) ist أَخَوَانِ – und nicht أَخَانِ: كَمْ أَخًا لَكَ؟ لِي أَخَوَانِ (Wie viele Brüder hast du? Ich habe zwei Brüder).",
+        quelle: "Lektion 18, S. 62"
+      },
+      {
+        term: "رَكْعَةٌ ← رَكَعَاتٌ",
+        explanation: "Der Plural von رَكْعَةٌ (Raka, Teil des Gebetes) ist رَكَعَاتٌ. Beachte: Im Singular hat der zweite Buchstabe (ك) ein Sukûn, im Plural aber ein Fatha. صَلَاةُ الْفَجْرِ رَكْعَتَانِ (Das Morgengebet hat zwei Raka).",
+        quelle: "Lektion 18, S. 63"
+      },
+      {
+        term: "Dual von Wörtern auf ة",
+        explanation: "Bei Wörtern auf ة wird im Dual das ة zu ت: سَيَّارَةٌ ← سَيَّارَتَانِ، عَجَلَةٌ ← عَجَلَتَانِ، نَافِذَةٌ ← نَافِذَتَانِ، مِسْطَرَةٌ ← مِسْطَرَتَانِ.",
+        quelle: "Lektion 18 – Beispiele aus dem Buch"
+      }
+    ],
+    questions: [
+      { type: "mc", question: "Wie heißt der Dual von <span class='ar'>كِتَابٌ</span> (Buch)?",
+        choices: ["<span class='ar'>كِتَابَانِ</span>", "<span class='ar'>كُتُبٌ</span>", "<span class='ar'>كِتَابَاتٌ</span>", "<span class='ar'>كِتَابُونَ</span>"],
+        correct: "<span class='ar'>كِتَابَانِ</span>" },
+      { type: "mc", question: "Wie heißt der Dual von <span class='ar'>سَيَّارَةٌ</span> (Auto)?",
+        choices: ["<span class='ar'>سَيَّارَتَانِ</span>", "<span class='ar'>سَيَّارَةَانِ</span>", "<span class='ar'>سَيَّارَاتٌ</span>", "<span class='ar'>سَيَّارَتَيْنِ</span>"],
+        correct: "<span class='ar'>سَيَّارَتَانِ</span>" },
+      { type: "mc", question: "Wie heißt der Dual von <span class='ar'>أَخٌ</span> (Bruder)?",
+        choices: ["<span class='ar'>أَخَوَانِ</span>", "<span class='ar'>أَخَانِ</span>", "<span class='ar'>إِخْوَةٌ</span>", "<span class='ar'>أَخَوَاتٌ</span>"],
+        correct: "<span class='ar'>أَخَوَانِ</span>" },
+      { type: "mc", question: "Wie heißt der Dual von <span class='ar'>هَذَا</span>?",
+        choices: ["<span class='ar'>هَذَانِ</span>", "<span class='ar'>هَاتَانِ</span>", "<span class='ar'>هَؤُلَاءِ</span>", "<span class='ar'>هُمَا</span>"],
+        correct: "<span class='ar'>هَذَانِ</span>" },
+      { type: "mc", question: "Wie heißt der Dual von <span class='ar'>هَذِهِ</span>?",
+        choices: ["<span class='ar'>هَاتَانِ</span>", "<span class='ar'>هَذَانِ</span>", "<span class='ar'>هَؤُلَاءِ</span>", "<span class='ar'>هُمَا</span>"],
+        correct: "<span class='ar'>هَاتَانِ</span>" },
+      { type: "mc", question: "Wie heißt der Dual von <span class='ar'>هُوَ</span> und <span class='ar'>هِيَ</span>?",
+        choices: ["<span class='ar'>هُمَا</span>", "<span class='ar'>هُمْ</span>", "<span class='ar'>هُنَّ</span>", "<span class='ar'>هَذَانِ</span>"],
+        correct: "<span class='ar'>هُمَا</span>" },
+      { type: "mc", question: "Wie viele Bücher? <span class='ar'>كَمْ ___ ؟</span>",
+        choices: ["<span class='ar'>كِتَابًا</span>", "<span class='ar'>كِتَابٌ</span>", "<span class='ar'>كُتُبٌ</span>", "<span class='ar'>كِتَابَانِ</span>"],
+        correct: "<span class='ar'>كِتَابًا</span>" },
+      { type: "mc", question: "Wie viele Autos? <span class='ar'>كَمْ ___ ؟</span>",
+        choices: ["<span class='ar'>سَيَّارَةً</span>", "<span class='ar'>سَيَّارَةًا</span>", "<span class='ar'>سَيَّارَاتٍ</span>", "<span class='ar'>سَيَّارَةٌ</span>"],
+        correct: "<span class='ar'>سَيَّارَةً</span>" },
+      { type: "mc", question: "Dual von <span class='ar'>هَذَا قَلَمٌ</span> (Dies ist ein Stift):",
+        choices: ["<span class='ar'>هَذَانِ قَلَمَانِ</span>", "<span class='ar'>هَاتَانِ قَلَمَانِ</span>", "<span class='ar'>هَذَا قَلَمَانِ</span>", "<span class='ar'>هَؤُلَاءِ أَقْلَامٌ</span>"],
+        correct: "<span class='ar'>هَذَانِ قَلَمَانِ</span>" },
+      { type: "mc", question: "Dual von <span class='ar'>هَذِهِ مِسْطَرَةٌ</span> (Dies ist ein Lineal):",
+        choices: ["<span class='ar'>هَاتَانِ مِسْطَرَتَانِ</span>", "<span class='ar'>هَذَانِ مِسْطَرَتَانِ</span>", "<span class='ar'>هَاتَانِ مَسَاطِرُ</span>", "<span class='ar'>هَذِهِ مِسْطَرَتَانِ</span>"],
+        correct: "<span class='ar'>هَاتَانِ مِسْطَرَتَانِ</span>" },
+      { type: "mc", question: "Dual von <span class='ar'>هَذَا الرَّجُلُ مُدَرِّسٌ</span> (Dieser Mann ist Lehrer):",
+        choices: ["<span class='ar'>هَذَانِ الرَّجُلَانِ مُدَرِّسَانِ</span>", "<span class='ar'>هَذَانِ الرَّجُلَانِ مُدَرِّسٌ</span>", "<span class='ar'>هَاتَانِ الرَّجُلَانِ مُدَرِّسَانِ</span>", "<span class='ar'>هَؤُلَاءِ الرِّجَالُ مُدَرِّسُونَ</span>"],
+        correct: "<span class='ar'>هَذَانِ الرَّجُلَانِ مُدَرِّسَانِ</span>" },
+      { type: "mc", question: "Dual von <span class='ar'>هَذِهِ طَالِبَةٌ</span> (Dies ist eine Studentin):",
+        choices: ["<span class='ar'>هَاتَانِ طَالِبَتَانِ</span>", "<span class='ar'>هَذَانِ طَالِبَتَانِ</span>", "<span class='ar'>هَاتَانِ طَالِبَاتٌ</span>", "<span class='ar'>هَذِهِ طَالِبَتَانِ</span>"],
+        correct: "<span class='ar'>هَاتَانِ طَالِبَتَانِ</span>" },
+      { type: "mc", question: "Sie sind zwei neue Studenten: <span class='ar'>هُمَا طَالِبَانِ ___</span>",
+        choices: ["<span class='ar'>جَدِيدَانِ</span>", "<span class='ar'>جَدِيدٌ</span>", "<span class='ar'>جُدُدٌ</span>", "<span class='ar'>جَدِيدَتَانِ</span>"],
+        correct: "<span class='ar'>جَدِيدَانِ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>رَكْعَةٌ</span> (Raka)?",
+        choices: ["<span class='ar'>رَكَعَاتٌ</span>", "<span class='ar'>رَكْعَاتٌ</span>", "<span class='ar'>رُكُوعٌ</span>", "<span class='ar'>رَكْعَتَانِ</span>"],
+        correct: "<span class='ar'>رَكَعَاتٌ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>الْمِسْطَرَةُ</span> (das Lineal)?",
+        choices: ["<span class='ar'>الْمَسَاطِرُ</span>", "<span class='ar'>الْمِسْطَرَاتُ</span>", "<span class='ar'>الْمَسْطُورُ</span>", "<span class='ar'>الْمِسْطَرَتَانِ</span>"],
+        correct: "<span class='ar'>الْمَسَاطِرُ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>الْحَيُّ</span> (der Stadtteil)?",
+        choices: ["<span class='ar'>الْأَحْيَاءُ</span>", "<span class='ar'>الْحَيَّاتُ</span>", "<span class='ar'>الْحُيُوُّ</span>", "<span class='ar'>الْحَيَّانِ</span>"],
+        correct: "<span class='ar'>الْأَحْيَاءُ</span>" },
+      { type: "tf", statement: "Das Substantiv nach <span class='ar'>كَمْ</span> steht im Plural.", correct: false,
+        explanation: "Nach كَمْ steht ein Singular im Akkusativ: كَمْ كِتَابًا؟ (Wie viele Bücher?)" },
+      { type: "tf", statement: "Mehr als zwei ist im Arabischen Plural, genau zwei ist Dual.", correct: true },
+      { type: "tf", statement: "<span class='ar'>سَيَّارَةً</span> bekommt im Akkusativ ein zusätzliches Alif.", correct: false,
+        explanation: "Wörter auf ة (Ta marbûta) bekommen kein zusätzliches Alif: سَيَّارَةٌ – سَيَّارَةٍ – سَيَّارَةً." },
+      { type: "tf", statement: "Ein Adjektiv, das ein Substantiv im Dual näher bestimmt, steht auch im Dual: <span class='ar'>طَالِبَانِ جَدِيدَانِ</span>.", correct: true }
+    ],
+    sentences: [
+      { words: [{text:"كَمْ", tags:{1:"Mubtada"}}, {text:"أَخًا", tags:{1:"Mubtada"}, blank:{options:["أَخًا","أَخٌ","أَخٍ"]}}, {text:"لَكَ", tags:{1:"Khabar"}}, {text:"يَا", tags:{}}, {text:"مُحَمَّدُ", tags:{}}], translation: "Wie viele Brüder hast du, Muhammad?" },
+      { words: [{text:"لِي", tags:{1:"Khabar"}}, {text:"أَخٌ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"وَاحِدٌ", tags:{1:"Mubtada",2:"Na't"}}], translation: "Ich habe einen Bruder." },
+      { words: [{text:"كَمْ", tags:{1:"Mubtada"}}, {text:"أُخْتًا", tags:{1:"Mubtada"}, blank:{options:["أُخْتًا","أُخْتٌ","أُخْتٍ"]}}, {text:"لَكَ", tags:{1:"Khabar"}}], translation: "Wie viele Schwestern hast du?" },
+      { words: [{text:"لِي", tags:{1:"Khabar"}}, {text:"أُخْتَانِ", tags:{1:"Mubtada"}, blank:{options:["أُخْتٌ","أُخْتَانِ","أَخَوَاتٌ"]}}], translation: "Ich habe zwei Schwestern." },
+      { words: [{text:"كَمْ", tags:{1:"Mubtada"}}, {text:"عَجَلَةً", tags:{1:"Mubtada"}, blank:{options:["عَجَلَةً","عَجَلَةٌ","عَجَلَةٍ"]}}, {text:"لِلدَّرَّاجَةِ", tags:{1:"Khabar"}}, {text:"يَا", tags:{}}, {text:"حَامِدُ", tags:{}}], translation: "Wie viele Räder hat das Fahrrad, Hamid?" },
+      { words: [{text:"لَهَا", tags:{1:"Khabar"}}, {text:"عَجَلَتَانِ", tags:{1:"Mubtada"}, blank:{options:["عَجَلَةٌ","عَجَلَتَانِ","عَجَلَاتٌ"]}}], translation: "Es hat zwei Räder." },
+      { words: [{text:"كَمْ", tags:{1:"Mubtada"}}, {text:"عِيدًا", tags:{1:"Mubtada"}, blank:{options:["عِيدًا","عِيدٌ","عِيدٍ"]}}, {text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"السَّنَةِ", tags:{1:"Khabar",2:"Majrur"}}], translation: "Wie viele Feste gibt es im Jahr?" },
+      { words: [{text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"السَّنَةِ", tags:{1:"Khabar",2:"Majrur"}}, {text:"عِيدَانِ", tags:{1:"Mubtada"}, blank:{options:["عِيدٌ","عِيدَانِ","أَعْيَادٌ"]}}], translation: "Im Jahr gibt es zwei Feste." },
+      { words: [{text:"هُمَا", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمَا","هُمْ"]}}, {text:"عِيدُ", tags:{1:"Khabar",2:"Mudaf"}}, {text:"الْفِطْرِ", tags:{1:"Khabar",2:"Mudaf ilaihi"}}, {text:"وَعِيدُ", tags:{1:"Khabar",2:"Mudaf"}}, {text:"الْأَضْحَى", tags:{1:"Khabar",2:"Mudaf ilaihi"}}], translation: "Es sind das Fest des Fastenbrechens und das Opferfest." },
+      { words: [{text:"كَمْ", tags:{1:"Mubtada"}}, {text:"سَيَّارَةً", tags:{1:"Mubtada"}, blank:{options:["سَيَّارَةً","سَيَّارَةٌ","سَيَّارَةٍ"]}}, {text:"عِنْدَهُ", tags:{1:"Khabar"}}], translation: "Wie viele Autos hat er?" },
+      { words: [{text:"عِنْدَهُ", tags:{1:"Khabar"}}, {text:"سَيَّارَتَانِ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"كَبِيرَتَانِ", tags:{1:"Mubtada",2:"Na't"}, blank:{options:["كَبِيرٌ","كَبِيرَةٌ","كَبِيرَتَانِ"]}}, {text:"وَسَيَّارَتَانِ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"صَغِيرَتَانِ", tags:{1:"Mubtada",2:"Na't"}, blank:{options:["صَغِيرٌ","صَغِيرَةٌ","صَغِيرَتَانِ"]}}], translation: "Er hat zwei große Autos und zwei kleine Autos." },
+      { words: [{text:"كَمْ", tags:{1:"Mubtada"}}, {text:"نَافِذَةً", tags:{1:"Mubtada"}, blank:{options:["نَافِذَةً","نَافِذَةٌ","نَافِذَةٍ"]}}, {text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"غُرْفَتِكَ", tags:{1:"Khabar",2:"Majrur"}}, {text:"يَا", tags:{}}, {text:"إِسْمَاعِيلُ", tags:{}}], translation: "Wie viele Fenster gibt es in deinem Zimmer, Ismail?" },
+      { words: [{text:"فِيهَا", tags:{1:"Khabar"}}, {text:"نَافِذَتَانِ", tags:{1:"Mubtada"}, blank:{options:["نَافِذَةٌ","نَافِذَتَانِ","نَوَافِذُ"]}}], translation: "Es hat zwei Fenster." },
+      { words: [{text:"لِمَنْ", tags:{1:"Khabar"}}, {text:"هَذَانِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذَانِ","هَاتَانِ","هَؤُلَاءِ"]}}, {text:"الدَّفْتَرَانِ", tags:{1:"Mubtada"}}], translation: "Wem gehören diese beiden Hefte?" },
+      { words: [{text:"هُمَا", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمَا","هُمْ"]}}, {text:"لِي", tags:{1:"Khabar"}}], translation: "Sie gehören mir." },
+      { words: [{text:"لِمَنْ", tags:{1:"Khabar"}}, {text:"هَاتَانِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذَانِ","هَاتَانِ","هَؤُلَاءِ"]}}, {text:"الْمِسْطَرَتَانِ", tags:{1:"Mubtada"}}], translation: "Wem gehören diese beiden Lineale?" },
+      { words: [{text:"هَذَانِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذَانِ","هَاتَانِ","هَؤُلَاءِ"]}}, {text:"كِتَابَانِ", tags:{1:"Khabar"}}], translation: "Dies sind zwei Bücher." },
+      { words: [{text:"هَاتَانِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذَانِ","هَاتَانِ","هَؤُلَاءِ"]}}, {text:"سَيَّارَتَانِ", tags:{1:"Khabar"}}], translation: "Dies sind zwei Autos." },
+      { words: [{text:"مَنْ", tags:{1:"Khabar"}}, {text:"هَذَانِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذَانِ","هَاتَانِ","هَؤُلَاءِ"]}}, {text:"الْوَلَدَانِ", tags:{1:"Mubtada"}}], translation: "Wer sind diese beiden Jungen?" },
+      { words: [{text:"هُمَا", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمَا","هُمْ"]}}, {text:"طَالِبَانِ", tags:{1:"Khabar",2:"Man'ut"}}, {text:"جَدِيدَانِ", tags:{1:"Khabar",2:"Na't"}, blank:{options:["جَدِيدٌ","جَدِيدَانِ","جُدُدٌ"]}}], translation: "Sie sind zwei neue Studenten." },
+      { words: [{text:"أَيْنَ", tags:{1:"Khabar"}}, {text:"الْأُخْتَانِ", tags:{1:"Mubtada"}}], translation: "Wo sind die zwei Schwestern?" },
+      { words: [{text:"هُمَا", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمَا","هُمْ"]}}, {text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"الْغُرْفَةِ", tags:{1:"Khabar",2:"Majrur"}}], translation: "Sie sind im Zimmer." },
+      { words: [{text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"هَذَا", tags:{1:"Khabar",2:"Majrur"}}, {text:"الْبَيْتِ", tags:{1:"Khabar",2:"Majrur"}}, {text:"غُرْفَتَانِ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"كَبِيرَتَانِ", tags:{1:"Mubtada",2:"Na't"}, blank:{options:["كَبِيرَةٌ","كَبِيرَانِ","كَبِيرَتَانِ"]}}], translation: "In diesem Haus gibt es zwei große Zimmer." },
+      { words: [{text:"لِي", tags:{1:"Khabar"}}, {text:"عَيْنَانِ", tags:{1:"Mubtada"}}, {text:"وَأُذُنَانِ", tags:{1:"Mubtada"}}, {text:"وَيَدَانِ", tags:{1:"Mubtada"}}, {text:"وَرِجْلَانِ", tags:{1:"Mubtada"}}], translation: "Ich habe zwei Augen, zwei Ohren, zwei Hände und zwei Füße." },
+      { words: [{text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"هَذَا", tags:{1:"Khabar",2:"Majrur"}}, {text:"الْحَيِّ", tags:{1:"Khabar",2:"Majrur"}}, {text:"مَدْرَسَتَانِ", tags:{1:"Mubtada"}, blank:{options:["مَدْرَسَةٌ","مَدْرَسَتَانِ","مَدَارِسُ"]}}], translation: "In diesem Stadtteil gibt es zwei Schulen." },
+      { words: [{text:"صَلَاةُ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"الْفَجْرِ", tags:{1:"Mubtada",2:"Mudaf ilaihi"}}, {text:"رَكْعَتَانِ", tags:{1:"Khabar"}, blank:{options:["رَكْعَةٌ","رَكْعَتَانِ","رَكَعَاتٌ"]}}], translation: "Das Morgengebet hat zwei Raka." },
+      { words: [{text:"لِلْبَيْتِ", tags:{1:"Khabar"}}, {text:"مِفْتَاحَانِ", tags:{1:"Mubtada"}}], translation: "Das Haus hat zwei Schlüssel." },
+      { words: [{text:"لِمَنْ", tags:{1:"Khabar"}}, {text:"هَاتَانِ", tags:{1:"Mubtada"}, blank:{options:["هَذَا","هَذَانِ","هَاتَانِ","هَؤُلَاءِ"]}}, {text:"الْبَقَرَتَانِ", tags:{1:"Mubtada"}}], translation: "Wem gehören diese beiden Kühe?" },
+      { words: [{text:"هُمَا", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمَا","هُمْ"]}}, {text:"لِلْفَلَّاحِ", tags:{1:"Khabar"}}], translation: "Sie gehören dem Bauern." },
+      { words: [{text:"هُمَا", tags:{1:"Mubtada"}, blank:{options:["هُوَ","هِيَ","هُمَا","هُمْ"]}}, {text:"مِنْ", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"فَرَنْسَا", tags:{1:"Khabar",2:"Majrur"}}], translation: "Sie sind aus Frankreich." },
+      { words: [{text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"قَرْيَتِي", tags:{1:"Khabar",2:"Majrur"}}, {text:"مَسْجِدَانِ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"صَغِيرَانِ", tags:{1:"Mubtada",2:"Na't"}, blank:{options:["صَغِيرٌ","صَغِيرَانِ","صِغَارٌ"]}}], translation: "In meinem Dorf gibt es zwei kleine Moscheen." }
+    ]
   }
 
 };
@@ -1888,7 +2026,8 @@ const SATZANALYSE_LABELS = {
   "14": "Lektion 14",
   "15": "Lektion 15",
   "16": "Lektion 16",
-  "17": "Lektion 17"
+  "17": "Lektion 17",
+  "18": "Lektion 18"
 };
 /* ==========================================================================
    THEMEN — gezielt EINE Grammatikregel üben (im Grammatik-Trainer neben den
@@ -1925,7 +2064,7 @@ const GRAMMATIK_THEMEN = {
   naat: {
     label: "Na't & Man'ut (Adjektiv)",
     roles: ["Na't", "Man'ut"],
-    concepts: [["9a", 0], ["9a", 1], ["9a", 2], ["9a", 3], ["9b", 2]]
+    concepts: [["9a", 0], ["9a", 1], ["9a", 2], ["9a", 3], ["9b", 2], ["18", 3]]
   },
   fiil: {
     label: "Verben: Fi'l, Fa'il & Endungen",
@@ -2006,7 +2145,7 @@ Object.assign(GRAMMATIK_THEMEN, {
     label: "Einzahl & Mehrzahl (gesund / gebrochen)",
     roles: ["Singular", "Gesunder Plural", "Gebrochener Plural"],
     derived: "pluralart",
-    concepts: [["13", 0], ["13", 1], ["13", 2], ["13", 3], ["13", 4], ["13", 13], ["16", 4], ["17", 1]]
+    concepts: [["13", 0], ["13", 1], ["13", 2], ["13", 3], ["13", 4], ["13", 13], ["16", 4], ["17", 1], ["18", 0], ["18", 8], ["18", 6], ["18", 7]]
   },
   aql: {
     label: "Plural: Menschen vs. Sachen (عَاقِل)",
@@ -2016,12 +2155,12 @@ Object.assign(GRAMMATIK_THEMEN, {
   hinweis: {
     label: "Hinweiswörter (هَذَا، ذَلِكَ …)",
     derived: "hinweis",
-    concepts: [["6", 2], ["7", 0], ["8", 0], ["13", 5], ["13", 14], ["16", 2]]
+    concepts: [["6", 2], ["7", 0], ["8", 0], ["13", 5], ["13", 14], ["16", 2], ["18", 1]]
   },
   suffixe: {
     label: "Pronomen & Endungen (ـكَ، ـهُ، ـنَا …)",
     derived: "luecken",
-    concepts: [["10", 0], ["12", 0], ["12", 1], ["13", 6], ["13", 7], ["13", 10], ["13", 11], ["14", 0], ["14", 1], ["14", 2], ["14", 3], ["15", 0], ["15", 1]]
+    concepts: [["10", 0], ["12", 0], ["12", 1], ["13", 6], ["13", 7], ["13", 10], ["13", 11], ["14", 0], ["14", 1], ["14", 2], ["14", 3], ["15", 0], ["15", 1], ["18", 2]]
   },
   relativ: {
     label: "Relativsatz (الَّذِي / الَّتِي)",
@@ -2036,14 +2175,14 @@ Object.assign(GRAMMATIK_THEMEN, {
   frage: {
     label: "Fragewörter (مَنْ، أَيْنَ، مَتَى …)",
     derived: "frage",
-    concepts: [["1", 1], ["5", 2], ["14", 8]]
+    concepts: [["1", 1], ["5", 2], ["14", 8], ["18", 4]]
   }
 });
 Object.assign(GRAMMATIK_THEMEN, {
   endung: {
     label: "Die richtige Endung (u / i / a)",
     derived: "endung",
-    concepts: [["4", 0], ["4", 1], ["5", 1], ["5", 6], ["9a", 3], ["8", 0]]
+    concepts: [["4", 0], ["4", 1], ["5", 1], ["5", 6], ["9a", 3], ["8", 0], ["18", 5]]
   },
   mudaffehler: {
     label: "Mudâf: Fehler berichtigen",
