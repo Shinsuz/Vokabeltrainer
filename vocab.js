@@ -560,6 +560,7 @@ const LESSONS = {
     { arabic: "اِسْمٌ مَوْصُولٌ", german: "Relativpronomen"},
     { arabic: "جُمْلَةُ صِلَةٍ", german: "Relativsatz" },
     { arabic: "مَنْصُوبٌ", german: "Akkusativ" },
+    { arabic: "مُثَنًّى", german: "Dual (genau zwei), z. B. كِتَابَانِ – zwei Bücher" },
     { arabic: "حَرْفُ نِدَاءٍ", german: "Vokativpartikel (Anredepartikel), z. B. يَا – ḥarfu nidāʾin" },
   ]
 
@@ -793,4 +794,92 @@ function verbTableHtml(v, markKey){
   return `<div class="verb-table" aria-label="Formen von ${v.inf} in der Vergangenheit">`
     + `<div class="vt-head"><span>Einzahl</span><span>Mehrzahl</span></div>`
     + VERB_ZEILEN.map(([a, b]) => cell(a) + cell(b)).join("") + `</div>`;
+}
+
+/* ---------- Dual (الْمُثَنَّى): genau zwei ----------
+   Alle Dual-Formen, die in Lektion 18 vorkommen (Erklärungen und Übungen 1–6).
+   Benutzt vom Plural-Trainer (Bereich „Dual“), der Übersicht, dem Glossar und der Wortliste.
+   Neues Wort: einfach eine Zeile ergänzen.
+     s = Einzahl, d = Dual, p = Mehrzahl (nur, wenn sie im Trainer schon vorkommt)
+     art: nomen | adjektiv | pronomen
+     regel: "an" (nur ـَانِ) | "ta" (ة wird ت) | "sonder" (unregelmäßig) | "eigen" (eigene Form)
+     falsch: eigene falsche Antworten (sonst werden sie automatisch gebildet) */
+const DUAL_FORMEN = [
+  { s: "بَيْتٌ", d: "بَيْتَانِ", p: "بُيُوتٌ", art: "nomen", regel: "an", de: "ein Haus", deDual: "zwei Häuser" },
+  { s: "كِتَابٌ", d: "كِتَابَانِ", p: "كُتُبٌ", art: "nomen", regel: "an", de: "ein Buch", deDual: "zwei Bücher" },
+  { s: "قَلَمٌ", d: "قَلَمَانِ", p: "أَقْلَامٌ", art: "nomen", regel: "an", de: "ein Stift", deDual: "zwei Stifte" },
+  { s: "دَفْتَرٌ", d: "دَفْتَرَانِ", p: "دَفَاتِرُ", art: "nomen", regel: "an", de: "ein Heft", deDual: "zwei Hefte" },
+  { s: "بَابٌ", d: "بَابَانِ", p: "أَبْوَابٌ", art: "nomen", regel: "an", de: "eine Tür", deDual: "zwei Türen" },
+  { s: "مِفْتَاحٌ", d: "مِفْتَاحَانِ", art: "nomen", regel: "an", de: "ein Schlüssel", deDual: "zwei Schlüssel" },
+  { s: "مَكْتَبٌ", d: "مَكْتَبَانِ", p: "مَكَاتِبُ", art: "nomen", regel: "an", de: "ein Schreibtisch", deDual: "zwei Schreibtische" },
+  { s: "قَمِيصٌ", d: "قَمِيصَانِ", p: "قُمْصَانٌ", art: "nomen", regel: "an", de: "ein Hemd", deDual: "zwei Hemden" },
+  { s: "مِنْدِيلٌ", d: "مِنْدِيلَانِ", art: "nomen", regel: "an", de: "ein Tuch", deDual: "zwei Tücher" },
+  { s: "مَسْجِدٌ", d: "مَسْجِدَانِ", p: "مَسَاجِدُ", art: "nomen", regel: "an", de: "eine Moschee", deDual: "zwei Moscheen" },
+  { s: "عِيدٌ", d: "عِيدَانِ", art: "nomen", regel: "an", de: "ein Fest", deDual: "zwei Feste" },
+  { s: "اسْمٌ", d: "اسْمَانِ", p: "أَسْمَاءُ", art: "nomen", regel: "an", de: "ein Name", deDual: "zwei Namen" },
+  { s: "كَلْبٌ", d: "كَلْبَانِ", p: "كِلَابٌ", art: "nomen", regel: "an", de: "ein Hund", deDual: "zwei Hunde" },
+  { s: "وَلَدٌ", d: "وَلَدَانِ", p: "أَوْلَادٌ", art: "nomen", regel: "an", de: "ein Junge", deDual: "zwei Jungen" },
+  { s: "رَجُلٌ", d: "رَجُلَانِ", p: "رِجَالٌ", art: "nomen", regel: "an", de: "ein Mann", deDual: "zwei Männer" },
+  { s: "طَالِبٌ", d: "طَالِبَانِ", p: "طُلَّابٌ", art: "nomen", regel: "an", de: "ein Student", deDual: "zwei Studenten" },
+  { s: "مُدَرِّسٌ", d: "مُدَرِّسَانِ", p: "مُدَرِّسُونَ", art: "nomen", regel: "an", de: "ein Lehrer", deDual: "zwei Lehrer" },
+  { s: "طَبِيبٌ", d: "طَبِيبَانِ", p: "أَطِبَّاءُ", art: "nomen", regel: "an", de: "ein Arzt", deDual: "zwei Ärzte" },
+  { s: "صَدِيقٌ", d: "صَدِيقَانِ", p: "أَصْدِقَاءُ", art: "nomen", regel: "an", de: "ein Freund", deDual: "zwei Freunde" },
+  { s: "تَاجِرٌ", d: "تَاجِرَانِ", p: "تُجَّارٌ", art: "nomen", regel: "an", de: "ein Händler", deDual: "zwei Händler" },
+  { s: "أُخْتٌ", d: "أُخْتَانِ", p: "أَخَوَاتٌ", art: "nomen", regel: "an", de: "eine Schwester", deDual: "zwei Schwestern", falsch: ["أَخَوَاتٌ", "أَخَوَانِ", "أُخْتُونَ"] },
+  { s: "أَخٌ", d: "أَخَوَانِ", p: "إِخْوَةٌ", art: "nomen", regel: "sonder", de: "ein Bruder", deDual: "zwei Brüder", falsch: ["أَخَانِ", "إِخْوَةٌ", "أُخْتَانِ"] },
+  { s: "يَدٌ", d: "يَدَانِ", art: "nomen", regel: "an", de: "eine Hand", deDual: "zwei Hände" },
+  { s: "عَيْنٌ", d: "عَيْنَانِ", art: "nomen", regel: "an", de: "ein Auge", deDual: "zwei Augen" },
+  { s: "أُذُنٌ", d: "أُذُنَانِ", art: "nomen", regel: "an", de: "ein Ohr", deDual: "zwei Ohren" },
+  { s: "رِجْلٌ", d: "رِجْلَانِ", art: "nomen", regel: "an", de: "ein Bein", deDual: "zwei Beine" },
+  { s: "سَيَّارَةٌ", d: "سَيَّارَتَانِ", p: "سَيَّارَاتٌ", art: "nomen", regel: "ta", de: "ein Auto", deDual: "zwei Autos" },
+  { s: "سَاعَةٌ", d: "سَاعَتَانِ", p: "سَاعَاتٌ", art: "nomen", regel: "ta", de: "eine Uhr", deDual: "zwei Uhren" },
+  { s: "لُغَةٌ", d: "لُغَتَانِ", p: "لُغَاتٌ", art: "nomen", regel: "ta", de: "eine Sprache", deDual: "zwei Sprachen" },
+  { s: "مِلْعَقَةٌ", d: "مِلْعَقَتَانِ", art: "nomen", regel: "ta", de: "ein Löffel", deDual: "zwei Löffel" },
+  { s: "مِسْطَرَةٌ", d: "مِسْطَرَتَانِ", p: "مَسَاطِرُ", art: "nomen", regel: "ta", de: "ein Lineal", deDual: "zwei Lineale" },
+  { s: "عَجَلَةٌ", d: "عَجَلَتَانِ", p: "عَجَلَاتٌ", art: "nomen", regel: "ta", de: "ein Rad", deDual: "zwei Räder" },
+  { s: "نَافِذَةٌ", d: "نَافِذَتَانِ", art: "nomen", regel: "ta", de: "ein Fenster", deDual: "zwei Fenster" },
+  { s: "غُرْفَةٌ", d: "غُرْفَتَانِ", art: "nomen", regel: "ta", de: "ein Zimmer", deDual: "zwei Zimmer" },
+  { s: "مَدْرَسَةٌ", d: "مَدْرَسَتَانِ", art: "nomen", regel: "ta", de: "eine Schule", deDual: "zwei Schulen" },
+  { s: "رَكْعَةٌ", d: "رَكْعَتَانِ", p: "رَكَعَاتٌ", art: "nomen", regel: "ta", de: "eine Raka", deDual: "zwei Raka" },
+  { s: "بَقَرَةٌ", d: "بَقَرَتَانِ", art: "nomen", regel: "ta", de: "eine Kuh", deDual: "zwei Kühe" },
+  { s: "طَالِبَةٌ", d: "طَالِبَتَانِ", p: "طَالِبَاتٌ", art: "nomen", regel: "ta", de: "eine Studentin", deDual: "zwei Studentinnen" },
+  { s: "طَبِيبَةٌ", d: "طَبِيبَتَانِ", p: "طَبِيبَاتٌ", art: "nomen", regel: "ta", de: "eine Ärztin", deDual: "zwei Ärztinnen" },
+  { s: "امْرَأَةٌ", d: "امْرَأَتَانِ", p: "نِسَاءٌ", art: "nomen", regel: "ta", de: "eine Frau", deDual: "zwei Frauen" },
+  { s: "جَدِيدٌ", d: "جَدِيدَانِ", p: "جُدُدٌ", art: "adjektiv", regel: "an", de: "neu (m.)", deDual: "neu (zwei, m.)" },
+  { s: "صَغِيرٌ", d: "صَغِيرَانِ", p: "صِغَارٌ", art: "adjektiv", regel: "an", de: "klein (m.)", deDual: "klein (zwei, m.)" },
+  { s: "كَبِيرَةٌ", d: "كَبِيرَتَانِ", art: "adjektiv", regel: "ta", de: "groß (f.)", deDual: "groß (zwei, f.)" },
+  { s: "صَغِيرَةٌ", d: "صَغِيرَتَانِ", art: "adjektiv", regel: "ta", de: "klein (f.)", deDual: "klein (zwei, f.)" },
+  { s: "هَذَا", d: "هَذَانِ", p: "هَؤُلَاءِ", art: "pronomen", regel: "eigen", de: "dieser (m.)", deDual: "diese beiden (m.)", falsch: ["هَاتَانِ", "هَؤُلَاءِ", "هُمَا"] },
+  { s: "هَذِهِ", d: "هَاتَانِ", p: "هَؤُلَاءِ", art: "pronomen", regel: "eigen", de: "diese (f.)", deDual: "diese beiden (f.)", falsch: ["هَذَانِ", "هَؤُلَاءِ", "هُمَا"] },
+  { s: "هُوَ", d: "هُمَا", p: "هُمْ", art: "pronomen", regel: "eigen", de: "er", deDual: "sie beide (m.)", falsch: ["هُمْ", "هُنَّ", "هَذَانِ"] },
+  { s: "هِيَ", d: "هُمَا", p: "هُنَّ", art: "pronomen", regel: "eigen", de: "sie (f., eine)", deDual: "sie beide (f.)", falsch: ["هُنَّ", "هُمْ", "هَاتَانِ"] },
+];
+const DUAL_REGELN = {
+  an:     "An das Wort kommt die Endung ـَانِ.",
+  ta:     "Aus ة wird ت, dann kommt die Endung ـَانِ.",
+  sonder: "Ausnahme: أَخَوَانِ – nicht أَخَانِ.",
+  eigen:  "Eigene Form – einfach auswendig lernen."
+};
+/* Vergleich MIT Haraket (sonst wären رَجُلٌ/رِجْلٌ und مَدْرَسَةٌ/مُدَرِّسَةٌ gleich), ohne ال und ohne Endvokal */
+function dualKey(t){
+  let x = String(t || "").replace(/\u0640/g, "").trim().normalize("NFC");
+  if(/^\u0627\u0644\u0652?/.test(x)) x = x.replace(/^\u0627\u0644\u0652?/, "").replace(/^(.[\u064b-\u0650]*)\u0651/, "$1");
+  return x.replace(/[\u064b-\u0652]+$/, "").replace(/\u0652/g, "");
+}
+/* Dual-Eintrag zu einem Vokabelwort (oder null); Pronomen/Hinweiswörter sind eigene Vokabeln */
+function dualFor(w){
+  if(!w) return null;
+  const keys = [w.arabic, w.alt && w.alt.arabic].filter(Boolean).map(dualKey);
+  return DUAL_FORMEN.find(x => x.art !== "pronomen" && keys.includes(dualKey(x.s))) || null;
+}
+/* Arabisch in einem Satz als eigenen RTL-Abschnitt auszeichnen */
+function dualInline(text){
+  return String(text).replace(/[\u0600-\u06ff]+(?:[\s\u2190!]+[\u0600-\u06ff]+)*/g, m => `<bdi class="ar" dir="rtl">${m}</bdi>`);
+}
+function dualRegelHtml(x){ const r = DUAL_REGELN[x.regel]; return dualInline(window.t ? window.t(r) : r); }
+/* Einzahl | Dual | Mehrzahl nebeneinander (rechts beginnt die Einzahl) */
+function dualTrioHtml(x){
+  const c = (label, a, de, mark) => `<div class="fg-cell${mark ? " vt-mark" : ""}"><span class="fg-label">${label}</span>`
+    + (a ? `<bdi class="fg-ar ar" dir="rtl">${a}</bdi>` : `<span class="fg-ar">–</span>`) + `<span class="fg-de">${de}</span></div>`;
+  return `<div class="dual-trio">${c("Einzahl", x.s, x.de)}${c("Dual", x.d, x.deDual, true)}${c("Mehrzahl", x.p, "ab drei")}</div>`;
 }

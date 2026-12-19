@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=6"></script>
+<script src="lang-mode.js?v=7"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=25">
+<link rel="stylesheet" href="theme.css?v=26">
 <script>if(location.hash === "#glossar") location.replace("glossar.html");  /* alte Links aufs Glossar */</script>
 <script src="vocab.js"></script>
-<script src="i18n-data.js?v=6"></script>
+<script src="i18n-data.js?v=7"></script>
 </head>
 <body class="bb-trainer">
 
@@ -508,6 +508,8 @@ function lessonListHtml(words){
              : '<span class="ll-st" aria-hidden="true">·</span>';
     const extra = [];
     if(w.alt) extra.push(`<span class="ll-alt"><bdi dir="rtl" class="ar">${displayArabic(w.alt.arabic)}</bdi> ${escapeHtmlLL(w.alt.german)}</span>`);
+    const du = dualFor(w);
+    if(du) extra.push(`<span class="ll-pl"><span>Dual:</span> <bdi dir="rtl" class="ar">${displayArabic(du.d)}</bdi></span>`);
     if(w.plural) extra.push(`<span class="ll-pl">Plural: <bdi dir="rtl" class="ar">${displayArabic(w.plural)}</bdi></span>`);
     const p = typeof formenFor === "function" ? formenFor(w.arabic) : null;
     const grid = p && !shownGrids.has(p) ? (shownGrids.add(p), formenGridHtml(p, displayArabic)) : "";

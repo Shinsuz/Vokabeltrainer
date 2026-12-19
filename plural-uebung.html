@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=6"></script>
+<script src="lang-mode.js?v=7"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=25">
+<link rel="stylesheet" href="theme.css?v=26">
 <script src="plural-saetze.js"></script>
 <style>
 .pl-label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:14px 0 4px;text-align:center}
@@ -122,12 +122,13 @@
 
   <main>
     <div class="ctl-label ctl-label-out">Bereich</div>
-    <div class="pill-row" data-tip="Oben wählst du den Bereich: <b>Üben</b> (Plurale abfragen), <b>Liste</b> (alle Plurale mit Suche), <b>Sätze</b> oder <b>m/w</b> (männliche und weibliche Formen). Darunter kannst du nach <b>Lektion</b> und Pluralart filtern.">
+    <div class="pill-row" data-tip="Oben wählst du den Bereich: <b>Üben</b> (Plurale abfragen), <b>Liste</b> (alle Plurale mit Suche), <b>Sätze</b>, <b>m/w</b> (männliche und weibliche Formen) oder <b>Dual</b> (genau zwei). Darunter kannst du nach <b>Lektion</b> und Pluralart filtern.">
       <div class="pill-group seg" id="area-tabs" aria-label="Bereich">
         <button class="lesson-pill active" data-area="plurale"><span class="lbl-long">Plurale üben</span><span class="lbl-short">Üben</span></button>
         <button class="lesson-pill" data-area="liste"><span class="lbl-long">Plural-Liste</span><span class="lbl-short">Liste</span></button>
         <button class="lesson-pill" data-area="saetze"><span class="lbl-long">Übungssätze</span><span class="lbl-short">Sätze</span></button>
         <button class="lesson-pill" data-area="formen"><span class="lbl-long">Männlich &amp; weiblich</span><span class="lbl-short">m/w</span></button>
+        <button class="lesson-pill" data-area="dual">Dual</button>
       </div>
     </div>
     <div id="sec-plurale">
@@ -177,6 +178,36 @@
       </div>
     </div>
 
+    <div id="sec-dual" style="display:none">
+      <section class="panel" aria-label="Einstellungen">
+        <div class="tool-row" style="margin-top:0">
+          <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
+          <span>Haraket</span>
+          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
+        </label>
+        </div>
+        <div class="ctl-label">Filter</div>
+        <div class="pill-row chip-wrap dual-filter" id="dual-filter"></div>
+      </section>
+      <div id="dual-stats"></div>
+      <div class="card-outer">
+        <div class="card plural-card" id="dual-card"></div>
+      </div>
+      <div class="controls">
+        <button type="button" class="ghost-btn" id="dual-skip">🔀 Anderes Wort</button>
+        <button type="button" class="ghost-btn" id="dual-saetze">Dual in Sätzen üben</button>
+        <button type="button" class="ghost-btn danger" id="dual-reset">↺ Fortschritt zurücksetzen</button>
+      </div>
+      <details class="dual-box" open>
+        <summary>So geht der Dual</summary>
+        <div id="dual-info"></div>
+      </details>
+      <details class="dual-box">
+        <summary>Alle Dual-Formen</summary>
+        <div id="dual-list"></div>
+      </details>
+    </div>
+
     <div id="sec-saetze" style="display:none">
     <section class="panel" aria-label="Einstellungen">
       <div class="tool-row" style="margin-top:0">
@@ -192,7 +223,7 @@
         <div class="mastered">Gekonnt <b id="stat-mastered">0</b></div>
       </div>
     </section>
-    <div class="scope-hint" id="scope-hint">Wähle bei jedem markierten Wort die richtige Pluralform — auch Pronomen und Verben müssen mit.</div>
+    <div class="scope-hint" id="scope-hint">Wähle bei jedem markierten Wort die richtige Form — auch Pronomen und Verben müssen mit. Oben auf der Karte steht, ob Plural oder Dual gefragt ist.</div>
 
     <div class="progress-row">
       <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
@@ -204,7 +235,7 @@
       <div id="end-overlay" class="end-overlay" aria-hidden="true">
         <div class="end-modal" role="dialog" aria-modal="true" aria-labelledby="end-title">
           <h2 id="end-title">Alles gekonnt!</h2>
-          <p id="end-message">Du hast alle Sätze in diesem Bereich im Plural gekonnt.</p>
+          <p id="end-message">Du hast alle Sätze in diesem Bereich gekonnt.</p>
           <div class="end-actions">
             <button class="btn-replay" id="end-replay">Nochmal üben</button>
             <button class="btn-back" id="end-back">Zurück zur Übersicht</button>
@@ -226,7 +257,7 @@
   </footer>
 
 <script src="vocab.js"></script>
-<script src="i18n-data.js?v=6"></script>
+<script src="i18n-data.js?v=7"></script>
 <script>
 /* ===== Plurale trainieren (aus dem Vokabeltrainer hierher verschoben) ===== */
 (() => {
@@ -610,13 +641,14 @@ function saveProgress(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(p
 
 /* ---------- Daten ---------- */
 const isSlot = w => Array.isArray(w);
-const ALL_ITEMS = PLURAL_SAETZE.map(s => ({
-  key: "p:" + s.satz.map(w => isSlot(w) ? w[0] : w).join("|"),
+const ALL_ITEMS = [...PLURAL_SAETZE, ...DUAL_SAETZE].map(s => ({
+  dual: DUAL_SAETZE.includes(s),
+  key: (DUAL_SAETZE.includes(s) ? "d:" : "p:") + s.satz.map(w => isSlot(w) ? w[0] : w).join("|"),
   gruppe: s.gruppe || "Weitere",
   de: s.de, dePl: s.dePl, satz: s.satz
 }));
 /* Pool aller Pluralformen für automatische falsche Antworten */
-const PLURAL_POOL = [...new Set(ALL_ITEMS.flatMap(i => i.satz.filter(isSlot).map(w => w[1])))];
+const PLURAL_POOL = [...new Set(ALL_ITEMS.filter(i => !i.dual).flatMap(i => i.satz.filter(isSlot).map(w => w[1])))];
 function groupNames(){ return [...new Set(ALL_ITEMS.map(i => i.gruppe))]; }
 function currentDeck(){ return selectedGroup === "alle" ? ALL_ITEMS : ALL_ITEMS.filter(i => i.gruppe === selectedGroup); }
 
@@ -741,13 +773,13 @@ function renderCard(){
   }).join("");
   const w = cur.satz[slotNow];
   cardEl.innerHTML = `
-    <div class="prompt-hint">Setze den Satz in den Plural</div>
+    <div class="prompt-hint">${cur.dual ? "Setze den Satz in den Dual (genau zwei)" : "Setze den Satz in den Plural"}</div>
     <div class="pl-label">Singular</div>
     <div class="pl-de">${cur.de}</div>
     <div class="sentence-plaque"><div class="word-row">${sing}</div></div>
-    <div class="pl-label">Plural</div>
+    <div class="pl-label">${cur.dual ? "Dual" : "Plural"}</div>
     <div class="sentence-plaque"><div class="word-row">${plur}</div></div>
-    ${st.done ? `<div class="pl-de">${cur.dePl || ""}</div>` : `<div class="prompt-hint">Plural von <span class="ar">${w[0]}</span> ?</div>`}
+    ${st.done ? `<div class="pl-de">${cur.dePl || ""}</div>` : `<div class="prompt-hint">${cur.dual ? "Dual von" : "Plural von"} <span class="ar">${w[0]}</span> ?</div>`}
     <div class="feedback" id="feedback"></div>
     <div class="mc-grid" id="grid" ${st.done ? 'style="display:none"' : ""}></div>
     <button class="next-btn" id="next-btn" style="display:none;">Weiter ➔</button>`;
@@ -942,25 +974,137 @@ document.getElementById("formen-reset").addEventListener("click", () => {
   formenProgress = {}; saveFormen(); formenRetry = []; formenStats(); formenNext();
 });
 
+/* ---------- Dual: genau zwei (Lektion 18) ----------
+   Daten: DUAL_FORMEN (vocab.js). Einzahl ist vorgegeben, man wählt den Dual.
+   Nach der Antwort: Einzahl – Dual – Mehrzahl nebeneinander und die Regel dazu. */
+const DUAL_KEY = "dual_progress_v1";
+let dualProgress = (() => { try{ return JSON.parse(localStorage.getItem(DUAL_KEY)) || {}; }catch(e){ return {}; } })();
+function saveDual(){ try{ localStorage.setItem(DUAL_KEY, JSON.stringify(dualProgress)); }catch(e){} }
+const dualMastered = x => !!(dualProgress[x.s] && dualProgress[x.s].ok);
+const DUAL_FILTER = [["alle", "Alle"], ["nomen", "Nomen"], ["adjektiv", "Adjektive"], ["pronomen", "Pronomen"]];
+let dualFilter = "alle", dualLast = null, dualRetry = [];
+function dualPool(){ return DUAL_FORMEN.filter(x => dualFilter === "alle" || x.art === dualFilter); }
+function dualFilters(){
+  document.getElementById("dual-filter").innerHTML = DUAL_FILTER.map(([k, l]) => `<button class="lesson-pill${dualFilter === k ? " active" : ""}" data-df="${k}">${l}</button>`).join("");
+}
+function dualStats(){
+  const all = dualPool(), done = all.filter(dualMastered).length;
+  const pct = all.length ? Math.round(done / all.length * 100) : 0;
+  document.getElementById("dual-stats").innerHTML = `
+    <div class="plural-progress"><div class="plural-progress-fill" style="width:${pct}%"></div></div>
+    <div class="plural-progress-label"><b>${done}</b> von <b>${all.length}</b> gekonnt · noch <b class="open">${all.length - done}</b> offen<br>
+    <small>Dual-Formen aus Lektion 18</small></div>`;
+}
+function dualPick(){
+  const pool = dualPool(), notLast = l => l.filter(x => x.s !== dualLast);
+  dualRetry.forEach(r => r.after--);
+  const due = dualRetry.findIndex(r => r.after <= 0 && r.s !== dualLast && pool.some(x => x.s === r.s));
+  if(due >= 0){ const s = dualRetry.splice(due, 1)[0].s; return pool.find(x => x.s === s); }
+  let l = notLast(pool.filter(x => !dualMastered(x)));
+  if(!l.length) l = notLast(pool);
+  return l[Math.floor(Math.random() * l.length)];
+}
+/* falsche Antworten: Mehrzahl, falsches Geschlecht, ة nicht umgewandelt, falsche Endung */
+function dualWrongs(x){
+  if(x.falsch) return x.falsch;
+  const fem = x.regel === "ta";
+  const base = x.s.normalize("NFC").replace(fem ? /\u064e\u0629\u064c$/ : /\u064c$/, "");
+  const l = fem ? [x.p, base + "َانِ", base + "َةَانِ", base + "َاتٌ"] : [x.p, base + "َتَانِ", base + "ُونَ", base + "َاتٌ"];
+  return [...new Set(l.filter(Boolean))].filter(w => w !== x.d).slice(0, 3);
+}
+function dualNext(){
+  const x = dualPick(); dualLast = x.s;
+  /* sieht ein anderes Wort ohne Haraket gleich aus (رَجُلٌ / رِجْلٌ), bleiben sie hier stehen */
+  const twin = DUAL_FORMEN.some(y => y !== x && stripArabicDiacritics(y.s) === stripArabicDiacritics(x.s));
+  document.getElementById("dual-card").innerHTML = `
+    <div class="prompt-hint">Wie lautet der Dual (genau zwei) von</div>
+    <div class="prompt-row-flex"><div class="prompt-word"${twin ? " data-keep-harakat" : ""}>${x.s}</div></div>
+    <div class="plural-trans" style="text-align:center">${x.de}</div>
+    <div class="feedback" id="dual-feedback"></div>
+    <div id="dual-reveal"></div>
+    <div class="mc-grid" id="dual-grid"></div>
+    <button class="next-btn" id="dual-next" style="display:none;">Nächstes Wort ➔</button>`;
+  const grid = document.getElementById("dual-grid");
+  shuffle([x.d, ...dualWrongs(x)]).forEach(o => {
+    const b = document.createElement("button");
+    b.className = "opt-btn ar"; b.textContent = o; b.dataset.val = o;
+    b.onclick = () => dualAnswer(x, o, b);
+    grid.appendChild(b);
+  });
+  document.getElementById("dual-next").onclick = dualNext;
+}
+function dualAnswer(x, choice, btn){
+  const ok = choice === x.d;
+  document.querySelectorAll("#dual-grid .opt-btn").forEach(b => { b.disabled = true; if(b.dataset.val === x.d) b.classList.add("correct"); });
+  if(!ok) btn.classList.add("wrong");
+  const prev = dualProgress[x.s] || {};
+  dualProgress[x.s] = { ok, wrong: (prev.wrong || 0) + (ok ? 0 : 1) };
+  saveDual();
+  dualRetry = dualRetry.filter(r => r.s !== x.s);
+  if(!ok) dualRetry.push({ s: x.s, after: 3 });
+  try{ ok ? Sound.correct() : Sound.wrong(); }catch(e){}
+  const fb = document.getElementById("dual-feedback");
+  fb.textContent = ok ? "Richtig! 🎉" : "Falsch — das merk ich mir, kommt gleich nochmal";
+  fb.className = "feedback " + (ok ? "ok" : "bad");
+  document.getElementById("dual-reveal").innerHTML = dualTrioHtml(x) + `<div class="dual-rule" data-keep-harakat>${dualRegelHtml(x)}</div>`;
+  dualStats(); dualList();
+  const nb = document.getElementById("dual-next");
+  nb.style.display = "block";
+  if(window.autoAdvance) autoAdvance(nb, ok ? AUTO_DELAY.ok + 900 : AUTO_DELAY.long);
+}
+function dualList(){
+  document.getElementById("dual-list").innerHTML = `<div class="dual-row dual-head"><span>Einzahl</span><span>Dual</span><span>Mehrzahl</span></div>` + dualPool().map(x =>
+    `<div class="dual-row"><bdi class="fg-ar" dir="rtl">${x.s}</bdi><bdi class="fg-ar hl" dir="rtl">${x.d}</bdi><bdi class="fg-ar" dir="rtl">${x.p || "–"}</bdi><small><span>${x.deDual}</span>${dualMastered(x) ? ' <b class="dual-ok">✓</b>' : ""}</small></div>`).join("");
+}
+function dualInfo(){
+  document.getElementById("dual-info").innerHTML = "<ul>" + [
+    "Eins = Einzahl, genau zwei = Dual, ab drei = Mehrzahl.",
+    "Normal: Das Tanwîn fällt weg und ـَانِ kommt dran: كِتَابٌ ← كِتَابَانِ",
+    "Wörter mit ة: ة wird zu ت: سَيَّارَةٌ ← سَيَّارَتَانِ",
+    "Ausnahme: أَخٌ ← أَخَوَانِ",
+    "Mit ال bleibt die Endung gleich: الْوَلَدُ ← الْوَلَدَانِ",
+    "Hinweiswörter: هَذَا ← هَذَانِ und هَذِهِ ← هَاتَانِ",
+    "Pronomen: هُوَ und هِيَ werden beide zu هُمَا",
+    "Das Adjektiv muss mit: طَالِبٌ جَدِيدٌ ← طَالِبَانِ جَدِيدَانِ"
+  ].map(s => `<li>${dualInline(window.t ? t(s) : s)}</li>`).join("") + "</ul>";
+}
+document.getElementById("dual-filter").addEventListener("click", e => {
+  const b = e.target.closest("[data-df]"); if(!b) return;
+  Sound.click(); dualFilter = b.dataset.df; dualRetry = []; openDual();
+});
+function openDual(){ if(window.autoAdvance) autoAdvance(null); dualFilters(); dualStats(); dualInfo(); dualList(); dualNext(); }
+document.getElementById("dual-skip").addEventListener("click", () => { Sound.click(); if(window.autoAdvance) autoAdvance(null); dualNext(); });
+document.getElementById("dual-saetze").addEventListener("click", () => {
+  Sound.click(); selectedGroup = "Dual"; buildTabs(); showArea("saetze"); window.scrollTo({ top: 0 });
+});
+document.getElementById("dual-reset").addEventListener("click", () => {
+  const q = "Fortschritt beim Dual zurücksetzen?";
+  if(!confirm(window.t ? t(q) : q)) return;
+  dualProgress = {}; saveDual(); dualRetry = []; openDual();
+});
+
 /* ---------- Umschalter: Plurale trainieren <-> Übungssätze ---------- */
 function showArea(area){
   const pl = area === "plurale" || area === "liste";
   document.getElementById("sec-plurale").style.display = pl ? "" : "none";
   document.getElementById("sec-saetze").style.display = area === "saetze" ? "" : "none";
   document.getElementById("sec-formen").style.display = area === "formen" ? "" : "none";
+  document.getElementById("sec-dual").style.display = area === "dual" ? "" : "none";
   document.querySelectorAll("#area-tabs .lesson-pill").forEach(b => b.classList.toggle("active", b.dataset.area === area));
   try{ localStorage.setItem("plural_area", area); }catch(e){}
   if(pl) window.PluralTrainer.open(area === "liste" ? "overview" : "trainer");
   else if(area === "formen"){ if(window.autoAdvance) autoAdvance(null); formenStats(); formenNext(); }
+  else if(area === "dual") openDual();
   else { updateStats(); nextCard(); }
 }
 document.getElementById("area-tabs").addEventListener("click", e => {
   const b = e.target.closest(".lesson-pill"); if(!b) return; Sound.click(); showArea(b.dataset.area);
 });
 let __area = "plurale"; try{ __area = localStorage.getItem("plural_area") || "plurale"; }catch(e){}
-showArea(["saetze", "liste", "formen"].includes(__area) ? __area : "plurale");
+if(location.hash === "#dual") __area = "dual";   /* Link aus der Übersicht */
+showArea(["saetze", "liste", "formen", "dual"].includes(__area) ? __area : "plurale");
 </script>
-<script src="harakat-mode.js?v=1"></script>
+<script src="harakat-mode.js?v=2"></script>
 <script src="ui.js?v=13"></script>
 </body>
 </html>

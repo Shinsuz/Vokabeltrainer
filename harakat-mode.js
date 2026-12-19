@@ -11,7 +11,7 @@
 (function(){
   var KEY = "harakat_v1";
   var RE = /[ً-ْٖ-ٰٟۖ-ۭ]/g;
-  var ROOTS = "#card, #plural-card, #formen-card, #plural-overview";
+  var ROOTS = "#card, #plural-card, #formen-card, #dual-card, #plural-overview";
   var show = true;
   try{ show = localStorage.getItem(KEY) !== "0"; }catch(e){}
   var orig = new WeakMap();   /* Textknoten -> Originaltext mit Haraket */

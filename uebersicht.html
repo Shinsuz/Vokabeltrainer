@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=6"></script>
+<script src="lang-mode.js?v=7"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,10 +18,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=25">
+<link rel="stylesheet" href="theme.css?v=26">
 <script src="vocab.js"></script>
 <script src="main.js"></script>
-<script src="i18n-data.js?v=6"></script>
+<script src="i18n-data.js?v=7"></script>
 <style>
 /* ---------- Übersicht: alle Formen und Regeln auf einen Blick ---------- */
 .ov-jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
@@ -40,6 +40,7 @@
 .ov-table td.p small{display:block;font-weight:400;color:var(--text-dim);font-size:.72rem}
 .ov-table tr.grp td{background:rgba(212,176,114,.06)}
 .ov-table .ar,.ov-ar{font-family:var(--font-arabic);font-size:1.25rem;color:var(--cream);line-height:1.5}
+.ov-dual{min-width:0} .ov-dual td.p{white-space:normal} .ov-dual td{width:25%}
 .ov-table .ar.hl{color:var(--gold-bright)}
 .ov-table td.l{font-size:.72rem;color:var(--text-dim);white-space:nowrap}
 .ov-ex{margin:.5rem 0 0;padding:0;list-style:none}
@@ -142,7 +143,8 @@ const P = [
   ["er", "männlich", "هُوَ", "ـهُ", "بَيْتُهُ", "لَهُ", "عِنْدَهُ", "ذَهَبَ", "4, 10"],
   ["sie", "weiblich", "هِيَ", "ـهَا", "بَيْتُهَا", "لَهَا", "عِنْدَهَا", "ذَهَبَتْ", "4, 10, 12"],
   ["sie (Pl.)", "männlich", "هُمْ", "ـهُمْ", "بَيْتُهُمْ", "لَهُمْ", "عِنْدَهُمْ", "ذَهَبُوا", "13"],
-  ["sie (Pl.)", "weiblich", "هُنَّ", "ـهُنَّ", "بَيْتُهُنَّ", "لَهُنَّ", "عِنْدَهُنَّ", "ذَهَبْنَ", "13"]
+  ["sie (Pl.)", "weiblich", "هُنَّ", "ـهُنَّ", "بَيْتُهُنَّ", "لَهُنَّ", "عِنْدَهُنَّ", "ذَهَبْنَ", "13"],
+  ["sie beide", "m. + w.", "هُمَا", "–", "–", "–", "–", "–", "18"]
 ];
 const pRows = P.map((r, i) => `<tr class="${[0,1,6,7,8,9].includes(i) && i % 2 === 0 ? "grp" : ""}"><td class="p">${r[0]}<small>${r[1]}</small></td>${[2,3,4,5,6,7].map(j => `<td>${ar(r[j]).replace('class="ar"', j === 3 ? 'class="ar hl"' : 'class="ar"')}</td>`).join("")}<td class="l">L ${r[8]}</td></tr>`).join("");
 html.push(sec("pronomen", "Pronomen & Endungen", "الضَّمَائِرُ",
@@ -297,14 +299,35 @@ html.push(sec("plural", "Männlich, weiblich & Plural", "الْمُذَكَّر�
     <li>${ar("هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ.")}<span class="de">Plural von Menschen = Plural</span></li>
     <li>${ar("هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ.")}<span class="de">Plural von Sachen/Tieren = weibliche Einzahl</span></li>
     <li>${ar("الطُّلَّابُ خَرَجُوا – الْكِلَابُ خَرَجَتْ")}<span class="de">auch beim Verb</span></li>
-  </ul>
-  <div class="ov-sub">Dual – genau zwei (Lektion 18)</div>
-  <ul class="ov-ex">
-    <li>${ar("بَيْتٌ ← بَيْتَانِ، يَدٌ ← يَدَانِ")}<span class="de">Dual-Endung ـَانِ</span></li>
-    <li>${ar("سَيَّارَةٌ ← سَيَّارَتَانِ")}<span class="de">ة wird im Dual zu ت</span></li>
-    <li>${ar("أَخٌ ← أَخَوَانِ")}<span class="de">nicht أَخَانِ</span></li>
-    <li>${ar("هُمَا طَالِبَانِ جَدِيدَانِ")}<span class="de">هُمَا = Dual von هُوَ und هِيَ; das Adjektiv steht auch im Dual</span></li>
   </ul>`));
+
+/* ---------- 7b. Dual (Daten: DUAL_FORMEN in vocab.js) ---------- */
+const vgl = [
+  ["Nomen", "كِتَابٌ", "كِتَابَانِ", "كُتُبٌ"],
+  ["Nomen mit ة", "سَيَّارَةٌ", "سَيَّارَتَانِ", "سَيَّارَاتٌ"],
+  ["mit ال", "الْوَلَدُ", "الْوَلَدَانِ", "الْأَوْلَادُ"],
+  ["dieser (m.)", "هَذَا", "هَذَانِ", "هَؤُلَاءِ"],
+  ["diese (f.)", "هَذِهِ", "هَاتَانِ", "هَؤُلَاءِ"],
+  ["er", "هُوَ", "هُمَا", "هُمْ"],
+  ["sie (f., eine)", "هِيَ", "هُمَا", "هُنَّ"],
+  ["mit Adjektiv (m.)", "طَالِبٌ جَدِيدٌ", "طَالِبَانِ جَدِيدَانِ", "طُلَّابٌ جُدُدٌ"],
+  ["mit Adjektiv (f.)", "سَيَّارَةٌ كَبِيرَةٌ", "سَيَّارَتَانِ كَبِيرَتَانِ", "سَيَّارَاتٌ كَبِيرَةٌ"],
+  ["ganzer Satz", "هَذَا كِتَابٌ", "هَذَانِ كِتَابَانِ", "هَذِهِ كُتُبٌ"]
+];
+const hlAr = x => ar(x).replace('class="ar"', 'class="ar hl"');
+html.push(sec("dual", "Dual – genau zwei", "الْمُثَنَّى",
+  "Das Arabische zählt anders als das Deutsche: eins = Einzahl, genau zwei = Dual, ab drei = Mehrzahl. (Lektion 18)",
+  `<div class="ov-scroll"><table class="ov-table ov-dual"><thead><tr><th></th><th>Einzahl</th><th>Dual</th><th>Mehrzahl</th></tr></thead><tbody>${vgl.map(r => `<tr><td class="p">${arInline(T(r[0]))}</td><td>${ar(r[1])}</td><td>${hlAr(r[2])}</td><td>${ar(r[3])}</td></tr>`).join("")}</tbody></table></div>
+  <div class="ov-cards" style="margin-top:.7rem">
+    <div class="ov-card"><h3>So bildest du den Dual</h3><p>${arInline(T("Das Tanwîn fällt weg und ـَانِ kommt dran: بَيْتٌ ← بَيْتَانِ. Bei Wörtern mit ة wird ة zu ت: سَاعَةٌ ← سَاعَتَانِ."))}</p></div>
+    <div class="ov-card"><h3>Ausnahme beim Dual</h3><p>${arInline(T("أَخٌ ← أَخَوَانِ (zwei Brüder) – nicht أَخَانِ. Aber ganz normal: أُخْتٌ ← أُخْتَانِ (zwei Schwestern)."))}</p></div>
+    <div class="ov-card"><h3>Alles muss mit</h3><p>${arInline(T("Hinweiswort, Nomen, Adjektiv und Pronomen stehen alle im Dual: مَنْ هَذَانِ الْوَلَدَانِ؟ هُمَا طَالِبَانِ جَدِيدَانِ."))}</p></div>
+    <div class="ov-card"><h3>Dual oder Plural?</h3><p>${arInline(T("Der Plural ist oft gebrochen und muss gelernt werden: كِتَابٌ ← كُتُبٌ. Beim Dual bleibt das Wort gleich, nur die Endung kommt dazu: كِتَابَانِ."))}</p></div>
+    <div class="ov-card"><h3>Nach كَمْ kein Dual</h3><p>${arInline(T("Nach كَمْ (wie viele?) steht die Einzahl im Akkusativ. Der Dual kommt erst in der Antwort: كَمْ قَلَمًا عِنْدَكَ؟ عِنْدِي قَلَمَانِ."))}</p></div>
+  </div>
+  <div class="ov-sub">Alle Dual-Formen aus Lektion 18</div>
+  <div class="ov-scroll"><table class="ov-table ov-dual"><thead><tr><th></th><th>Einzahl</th><th>Dual</th><th>Mehrzahl</th></tr></thead><tbody>${DUAL_FORMEN.map(x => `<tr><td class="p">${esc(x.deDual)}</td><td>${ar(x.s)}</td><td>${hlAr(x.d)}</td><td>${x.p ? ar(x.p) : "–"}</td></tr>`).join("")}</tbody></table></div>
+  <p class="ov-lead" style="margin:.7rem 0 0"><a href="plural-uebung.html#dual" style="color:var(--gold-bright)">Dual jetzt üben</a></p>`));
 
 /* ---------- 8. Alle Regeln nach Lektion ---------- */
 const keys = Object.keys(SATZANALYSE).sort((a, b) => {
@@ -322,7 +345,7 @@ html.push(sec("regeln", "Alle Regeln nach Lektion", "الْقَوَاعِدُ",
   "Jede Regel aus dem Grammatik-Trainer mit Beispiel und Fundstelle im Buch.",
   `<label class="ov-search"><span aria-hidden="true">🔍</span><input type="search" id="ov-q" placeholder="Regel suchen – z. B. Mudâf, Plural, هُمْ" autocomplete="off"></label><div id="ov-rules">${rulesHtml}</div><p class="ov-empty" id="ov-none" hidden>Keine Regel gefunden.</p>`));
 
-const jump = [["pronomen","Pronomen & Endungen"],["verben","Verben"],["fail","Fi'l & Fâ'il"],["hinweis","Hinweiswörter"],["faelle","Fälle"],["zarf","Zarf"],["frage","Fragewörter"],["plural","m/w & Plural"],["regeln","Alle Regeln"]];
+const jump = [["pronomen","Pronomen & Endungen"],["verben","Verben"],["fail","Fi'l & Fâ'il"],["hinweis","Hinweiswörter"],["faelle","Fälle"],["zarf","Zarf"],["frage","Fragewörter"],["plural","m/w & Plural"],["dual","Dual"],["regeln","Alle Regeln"]];
 document.getElementById("ov").innerHTML = `<nav class="ov-jump" aria-label="Abschnitte">${jump.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</nav>` + html.join("");
 
 /* Suche in den Regeln (Deutsch und Arabisch, Arabisch ohne Haraket) */

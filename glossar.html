@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=6"></script>
+<script src="lang-mode.js?v=7"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=25">
+<link rel="stylesheet" href="theme.css?v=26">
 <script src="vocab.js"></script>
-<script src="i18n-data.js?v=6"></script>
+<script src="i18n-data.js?v=7"></script>
 </head>
 <body class="bb-trainer page-glossar">
 
@@ -76,6 +76,20 @@ function pluralHtml(w){
   const extra = typeof isBookPlural === "function" && !isBookPlural(w);
   return `<span class="plural-line${extra ? " not-book" : ""}">Plural${extra ? ' <small class="not-book-tag" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>' : ""}: <bdi class="ar" dir="rtl">${displayArabic(w.plural)}</bdi></span>`;
 }
+/* Dual (genau zwei), wenn er in Lektion 18 vorkommt */
+function dualHtml(w){
+  const x = dualFor(w);
+  return x ? `<span class="plural-line"><span>Dual:</span> <bdi class="ar" dir="rtl">${displayArabic(x.d)}</bdi></span>` : "";
+}
+function dualGroupHtml(){
+  const list = DUAL_FORMEN.filter(x => !glossaryQuery || [x.s, x.d, x.p, x.de, x.deDual, "Dual"].some(v => v && glossaryNorm(v).includes(glossaryQuery)));
+  if(!list.length) return "";
+  return `<section class="glossary-group">
+    <h2 class="glossary-group-title"><span>Dual – genau zwei</span> <span class="ar">الْمُثَنَّى</span><span class="count">${list.length}</span></h2>
+    <p class="formen-note">Alle Dual-Formen aus Lektion 18</p>
+    ${list.map(x => `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(x.d)}</span><span class="de"><span>${x.deDual}</span><span class="plural-line"><span>Einzahl</span>: <bdi class="ar" dir="rtl">${x.s}</bdi></span>${x.p ? `<span class="plural-line"><span>Mehrzahl</span>: <bdi class="ar" dir="rtl">${x.p}</bdi></span>` : ""}</span></div>`).join("")}
+  </section>`;
+}
 function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
 
 let glossaryFilter = "alle";
@@ -111,6 +125,7 @@ function matchesQuery(w){
   return glossaryNorm(w.arabic).includes(glossaryQuery)
       || glossaryNorm(w.german).includes(glossaryQuery)
       || (w.plural && glossaryNorm(w.plural).includes(glossaryQuery))
+      || (dualFor(w) && glossaryNorm(dualFor(w).d).includes(glossaryQuery))
       || (w.alt && (glossaryNorm(w.alt.arabic).includes(glossaryQuery) || glossaryNorm(w.alt.german).includes(glossaryQuery)));
 }
 function wordsOf(key){
@@ -126,7 +141,7 @@ function catTags(w){
 }
 function rowHtml(w, withTags){
   const alt = w.alt ? `<span class="alt-line"><bdi>${/^ال/.test(stripHarakat(w.alt.arabic)) ? "mit ال" : "ohne ال"}</bdi>: <bdi class="ar" dir="rtl">${displayArabic(w.alt.arabic)}</bdi> – ${w.alt.german}</span>` : "";
-  return `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(w.arabic)}</span><span class="de">${w.german}${alt}${pluralHtml(w)}${withTags ? catTags(w) : ""}</span></div>`;
+  return `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(w.arabic)}</span><span class="de">${w.german}${alt}${dualHtml(w)}${pluralHtml(w)}${withTags ? catTags(w) : ""}</span></div>`;
 }
 /* Personen: männlich & weiblich (PERSONEN_FORMEN in vocab.js) – eigener Block im Glossar */
 function formenMatches(p){
@@ -210,7 +225,7 @@ function render(){
       <h2 class="glossary-group-title">Alle Vokabeln<span class="count">${words.length}</span></h2>
       ${words.map(w => rowHtml(w, true)).join("")}
     </section>` : "";
-    html += grammatikGroupHtml() + formenGroupHtml() + verbGroupHtml();
+    html += grammatikGroupHtml() + formenGroupHtml() + dualGroupHtml() + verbGroupHtml();
   } else {
     html = groupHtml(glossaryFilter, CATEGORIES[glossaryFilter].de, CATEGORIES[glossaryFilter].ar);
   }

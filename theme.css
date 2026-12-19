@@ -1157,6 +1157,24 @@ body.has-overlay { overflow: hidden; }
 .fg-tag { font-size: 0.62rem; color: var(--gold-dim); font-style: italic; }
 .formen-note { font-size: 0.78rem; color: var(--text-dim); margin: 0.3rem 0 0; }
 
+/* ---------- Dual: Einzahl | Dual | Mehrzahl ---------- */
+.dual-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; direction: rtl; width: 100%; max-width: 460px; margin: 0.5rem auto; }
+.dual-trio .fg-label { font-size: 0.6rem; letter-spacing: 0; }
+.fg-cell.vt-mark { border-color: var(--gold-bright); background: var(--gold-soft); }
+.dual-rule { text-align: center; font-size: 0.9rem; color: var(--text); margin: 0 0 0.8rem; }
+.dual-rule .ar, .dual-box li .ar { font-family: var(--font-arabic); font-size: 1.2em; color: var(--gold-bright); }
+.dual-box li .ar { display: inline-block; white-space: nowrap; }
+.dual-filter { justify-content: center; flex-wrap: wrap; gap: 0.4rem; }
+.dual-box { margin: 0.9rem 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 0.2rem 1rem; }
+.dual-box summary { cursor: pointer; font-weight: 700; color: var(--gold-bright); padding: 0.7rem 0; }
+.dual-box ul { margin: 0 0 0.8rem; padding-left: 1.1rem; }
+.dual-box li { line-height: 1.8; color: var(--text); font-size: 0.95rem; }
+.dual-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); direction: rtl; text-align: center; padding: 0.35rem 0; border-top: 1px solid var(--line); }
+.dual-row .hl { color: var(--gold-bright); }
+.dual-row small { grid-column: 1 / -1; direction: ltr; color: var(--text-dim); }
+.dual-head { border-top: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+.dual-ok { color: var(--ok); }
+
 /* ---------- Verb-Tabelle (Vergangenheit): Einzahl | Mehrzahl ---------- */
 .verb-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; margin-top: 0.45rem; max-width: 460px; direction: rtl; }
 .vt-head { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; direction: rtl; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); font-weight: 700; text-align: center; }

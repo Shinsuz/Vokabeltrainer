@@ -13,7 +13,7 @@
   var SKIP = { arabic: 1, text: 1, tags: 1, role: 1, roles: 1, categories: 1, key: 1, id: 1,
                type: 1, kind: 1, plural: 1, satz: 1, options: 1, blank: 1, stem: 1, ar: 1,
                lesson: 1, lektion: 1, gruppe: 1, _key: 1, _de: 1, color: 1, icon: 1,
-               levels: 1, pluralType: 1, derived: 1, src: 1 };   /* Steuerwerte, keine Anzeige-Texte */
+               levels: 1, pluralType: 1, art: 1, regel: 1, derived: 1, src: 1 };   /* Steuerwerte, keine Anzeige-Texte */
   function hasLatin(s){ return /[A-Za-zÄÖÜäöüß]/.test(s); }
   function walk(o, depth){
     if(!o || typeof o !== "object" || depth > 12) return;
@@ -36,5 +36,5 @@
   }
   function tryWalk(name){ try{ var v = window[name] || eval(name); walk(v, 0); }catch(e){} }
   ["LESSONS", "SATZANALYSE", "SATZANALYSE_LABELS", "GRAMMATIK_THEMEN", "PLURAL_SAETZE",
-   "PERSONEN_FORMEN", "VERB_FORMEN"].forEach(tryWalk);
+   "PERSONEN_FORMEN", "VERB_FORMEN", "DUAL_SAETZE", "DUAL_FORMEN"].forEach(tryWalk);
 })();
