@@ -165,9 +165,10 @@
        zwischengespeicherte Fassung sieht. Beim allerersten Besuch (noch kein
        Service Worker aktiv) wird nicht neu geladen. */
     const hadController = !!navigator.serviceWorker.controller;
-    let reloading = false;
+    let reloading = false, touched = false;
+    ["pointerdown", "keydown"].forEach(t => window.addEventListener(t, () => { touched = true; }, { once: true, capture: true }));
     navigator.serviceWorker.addEventListener("controllerchange", () => {
-      if(!hadController || reloading) return;
+      if(!hadController || reloading || touched) return;   // nicht mitten in der Übung neu laden
       reloading = true;
       location.reload();
     });
