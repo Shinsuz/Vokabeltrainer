@@ -10,7 +10,7 @@
    - localhost (Entwicklung): zuerst aus dem Netz, damit Änderungen sofort sichtbar sind.
      Zum Testen des Speichers 127.0.0.1 statt localhost aufrufen.
    - Google Fonts: aus eigenem Speicher, der Updates überlebt (ändern sich nie). */
-const CACHE = "arabisch-trainer-v64";
+const CACHE = "arabisch-trainer-v65";
 const FONTS = "arabisch-trainer-fonts-v1";
 const DEV = self.location.hostname === "localhost";
 const checked = new Map();   // Adresse -> wann zuletzt im Hintergrund nachgefragt
@@ -21,20 +21,20 @@ const CORE = [
   "./plural-uebung.html",
   "./glossar.html",
   "./uebersicht.html",
-  "./theme.css?v=28",
+  "./theme.css?v=29",
   "./theme-mode.js?v=2",
-  "./lang-mode.js?v=13",
+  "./lang-mode.js?v=14",
   "./i18n-data.js?v=7",
-  "./lang/tr-ui.js?v=13",
-  "./lang/tr-vocab.js?v=13",
-  "./lang/tr-grammatik.js?v=13",
-  "./lang/tr-plural.js?v=13",
-  "./lang/tr-seiten.js?v=13",
-  "./lang/en-ui.js?v=13",
-  "./lang/en-vocab.js?v=13",
-  "./lang/en-grammatik.js?v=13",
-  "./lang/en-plural.js?v=13",
-  "./lang/en-seiten.js?v=13",
+  "./lang/tr-ui.js?v=14",
+  "./lang/tr-vocab.js?v=14",
+  "./lang/tr-grammatik.js?v=14",
+  "./lang/tr-plural.js?v=14",
+  "./lang/tr-seiten.js?v=14",
+  "./lang/en-ui.js?v=14",
+  "./lang/en-vocab.js?v=14",
+  "./lang/en-grammatik.js?v=14",
+  "./lang/en-plural.js?v=14",
+  "./lang/en-seiten.js?v=14",
   "./harakat-mode.js?v=3",
   "./ui.js?v=13",
   "./screen-scale.js?v=1",

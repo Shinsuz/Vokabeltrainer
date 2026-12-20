@@ -720,17 +720,6 @@ function formenFor(arabic){
   return PERSONEN_FORMEN.find(p => FORM_SLOTS.some(s => formNorm(p[s.key]) === n)) || null;
 }
 /* HTML für das 4er-Raster; display = Funktion für die arabische Anzeige */
-function formenGridHtml(p, display){
-  const d = display || (t => t);
-  const cell = (s, i) => {
-    const book = formIsBook(p[s.key]);
-    return `<div class="fg-cell${book ? "" : " fg-extra"}"><span class="fg-label">${s.label}</span>`
-      + `<bdi class="fg-ar ar" dir="rtl">${d(p[s.key])}</bdi><span class="fg-de">${p.de[i]}</span>`
-      + (book ? "" : `<span class="fg-tag" title="Steht nicht in der Wörterliste des Buchs">ergänzt</span>`) + `</div>`;
-  };
-  return `<div class="formen-grid" aria-label="Formen: männlich und weiblich, Einzahl und Mehrzahl">${FORM_SLOTS.map(cell).join("")}</div>`;
-}
-
 /* ---------- Verben: alle Formen der Vergangenheit ----------
    Für die Verben aus dem Buch (alle nach dem Muster فَعَلَ) die zehn Formen,
    die bis Lektion 16 vorkommen (ohne Dual – der kommt erst in Lektion 18).
@@ -751,7 +740,6 @@ const VERB_PERSONEN = [
   { key: "nahnu",   pron: "نَحْنُ",   de: "wir",             end: "ْنَا" },
 ];
 /* Zeilen der Tabelle: links Einzahl, rechts der passende Plural */
-const VERB_ZEILEN = [["hu", "hum"], ["hiya", "hunna"], ["anta", "antum"], ["anti", "antunna"], ["ana", "nahnu"]];
 /* Formen, die man leicht verwechselt – daraus kommen die falschen Antworten */
 const VERB_VERWECHSLER = [["anta", "anti", "ana", "hiya"], ["hunna", "nahnu"], ["antum", "antunna"], ["hu", "hum"]];
 const VERB_FORMEN = [
@@ -784,18 +772,6 @@ function verbFor(arabic){
   const n = verbNorm(arabic);
   return VERB_FORMEN.find(v => VERB_PERSONEN.some(p => verbForm(v, p.key) === n)) || null;
 }
-function verbTableHtml(v, markKey){
-  const cell = key => {
-    const p = VERB_PERSONEN.find(x => x.key === key), f = verbForm(v, key), book = verbFormIsBook(f);
-    return `<div class="vt-cell${book ? "" : " fg-extra"}${key === markKey ? " vt-mark" : ""}">`
-      + `<span class="vt-pron" dir="rtl">${p.pron}</span><bdi class="vt-ar" dir="rtl">${f}</bdi>`
-      + `<span class="fg-de">${v.de[key]}</span>${book ? "" : `<span class="fg-tag">ergänzt</span>`}</div>`;
-  };
-  return `<div class="verb-table" aria-label="Formen von ${v.inf} in der Vergangenheit">`
-    + `<div class="vt-head"><span>Einzahl</span><span>Mehrzahl</span></div>`
-    + VERB_ZEILEN.map(([a, b]) => cell(a) + cell(b)).join("") + `</div>`;
-}
-
 /* ---------- Dual (الْمُثَنَّى): genau zwei ----------
    Alle Dual-Formen, die in Lektion 18 vorkommen (Erklärungen und Übungen 1–6).
    Benutzt vom Plural-Trainer (Bereich „Dual“), der Übersicht, dem Glossar und der Wortliste.

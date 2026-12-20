@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=13"></script>
+<script src="lang-mode.js?v=14"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,12 +18,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=28">
+<link rel="stylesheet" href="theme.css?v=29">
 <script>if(location.hash === "#glossar") location.replace("glossar.html");  /* alte Links aufs Glossar */</script>
 <script src="vocab.js"></script>
 <script src="i18n-data.js?v=7"></script>
 </head>
-<body class="bb-trainer">
+<body class="bb-trainer cols">
 
   <nav class="tr-topbar" aria-label="Navigation">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ع</span><span class="brand-text">Arabisch-Trainer<small>Boycott-Buddy</small></span></a>
@@ -498,7 +498,6 @@ function buildLessonTabs(){
    Zeigt alle Vokabeln der Lektion auf einen Blick: Arabisch, Deutsch, die andere
    Nomenform (ein … / der …) und den Plural. ✓ = gekonnt. */
 function lessonListHtml(words){
-  const shownGrids = new Set();   // jedes Personen-Raster nur einmal pro Lektion
   return words.map(w => {
     const forms = [w].concat(w.alt ? [altCard(w)] : []);
     const done = forms.every(isMastered);
@@ -516,14 +515,9 @@ function lessonListHtml(words){
     if(wf.e) lz("ll-pl", "Einzahl", wf.e);
     if(wf.d) lz("ll-pl", "Dual", wf.d);
     if(wf.p) lz("ll-pl", "Plural", wf.p2 ? wf.p + " / " + wf.p2 : wf.p, wf.pErg ? ` <small class="not-book-tag" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>` : wf.pRegel ? ` <small class="not-book-tag">nach der Regel</small>` : "");
-    const p = typeof formenFor === "function" ? formenFor(w.arabic) : null;
-    const grid = p && !shownGrids.has(p) ? (shownGrids.add(p), formenGridHtml(p, displayArabic)) : "";
-    /* Verben: Tabelle aller Formen, immer mit Haraket (ohne sähen ذَهَبْتَ/ذَهَبْتِ gleich aus) */
-    const v = typeof verbFor === "function" ? verbFor(w.arabic) : null;
-    const vtab = v && !shownGrids.has(v) ? (shownGrids.add(v), verbTableHtml(v)) : "";
     return `<li class="ll-row${done ? " is-done" : ""}">${st}
       <bdi dir="rtl" class="ll-ar ar">${displayArabic(w.arabic)}</bdi>
-      <span class="ll-de">${escapeHtmlLL(w.german)}${extra.length ? `<span class="ll-extra">${extra.join("")}</span>` : ""}${grid}${vtab}</span></li>`;
+      <span class="ll-de">${escapeHtmlLL(w.german)}${extra.length ? `<span class="ll-extra">${extra.join("")}</span>` : ""}</span></li>`;
   }).join("");
 }
 function escapeHtmlLL(t){ return String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c])); }

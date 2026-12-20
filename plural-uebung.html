@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=13"></script>
+<script src="lang-mode.js?v=14"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=28">
+<link rel="stylesheet" href="theme.css?v=29">
 <script src="plural-saetze.js"></script>
 <style>
 .pl-label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:14px 0 4px;text-align:center}
@@ -98,7 +98,7 @@
   .plural-reveal-status{ margin-top:.5rem; font-size:.78rem; color:var(--text-dim); letter-spacing:.04em; }
 </style>
 </head>
-<body class="bb-trainer">
+<body class="bb-trainer cols">
 
   <nav class="tr-topbar" aria-label="Navigation">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ع</span><span class="brand-text">Arabisch-Trainer<small>Boycott-Buddy</small></span></a>
@@ -121,6 +121,7 @@
   </header>
 
   <main>
+    <div class="side">
     <div class="ctl-label ctl-label-out">Was übst du?</div>
     <div class="pill-row num-row" data-tip="Wähle zuerst <b>Plural</b> (ab drei) oder <b>Dual</b> (genau zwei). Darunter gibt es für beide dieselben Bereiche: <b>Üben</b>, <b>Liste</b>, <b>Sätze</b> und <b>m/w</b> (männlich und weiblich).">
       <div class="pill-group seg num-tabs" id="num-tabs" aria-label="Plural oder Dual">
@@ -137,8 +138,7 @@
         <button class="lesson-pill" data-area="formen"><span class="lbl-long">Männlich &amp; weiblich</span><span class="lbl-short">m/w</span></button>
       </div>
     </div>
-    <div id="sec-plurale">
-      <section class="panel" aria-label="Einstellungen">
+      <section class="panel" data-sec="sec-plurale" aria-label="Einstellungen">
         <div class="ctl-label">Lektion &amp; Anzeige</div>
         <div class="tool-row">
           <div data-picker-for="plural-lesson-row"></div>
@@ -151,6 +151,40 @@
         <div class="pill-row chip-wrap" id="plural-filter-row"></div>
         <div class="pill-group" id="plural-lesson-row" data-picker data-picker-label="Lektion" data-picker-title="Lektion wählen"></div>
       </section>
+      <section class="panel" data-sec="sec-formen" style="display:none" aria-label="Einstellungen">
+        <div class="tool-row" style="margin-top:0">
+          <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
+          <span>Haraket</span>
+          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
+        </label>
+        </div>
+      </section>
+      <section class="panel" data-sec="sec-dual" style="display:none" aria-label="Einstellungen">
+        <div class="tool-row" style="margin-top:0">
+          <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
+          <span>Haraket</span>
+          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
+        </label>
+        </div>
+        <div class="ctl-label">Filter</div>
+        <div class="pill-row chip-wrap dual-filter" id="dual-filter"></div>
+      </section>
+      <section class="panel" data-sec="sec-saetze" style="display:none" aria-label="Einstellungen">
+      <div class="tool-row" style="margin-top:0">
+        <div data-picker-for="lesson-tabs"></div>
+        <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
+          <span>Haraket</span>
+          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
+        </label>
+      </div>
+      <div class="pill-group" id="lesson-tabs" data-picker data-picker-label="Lektion" data-picker-title="Lektion wählen"></div>
+      <div class="stats-pill" hidden>
+        <div>Gesamt <b id="stat-total">0</b></div>
+        <div class="mastered">Gekonnt <b id="stat-mastered">0</b></div>
+      </div>
+    </section>
+    </div>
+    <div id="sec-plurale">
       <div id="plural-stats-box"></div>
       <div class="card-outer">
         <div class="card plural-card" id="plural-card"></div>
@@ -166,14 +200,6 @@
     </div>
 
     <div id="sec-formen" style="display:none">
-      <section class="panel" aria-label="Einstellungen">
-        <div class="tool-row" style="margin-top:0">
-          <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
-          <span>Haraket</span>
-          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
-        </label>
-        </div>
-      </section>
       <div id="formen-stats"></div>
       <div class="card-outer">
         <div class="card plural-card" id="formen-card"></div>
@@ -185,16 +211,6 @@
     </div>
 
     <div id="sec-dual" style="display:none">
-      <section class="panel" aria-label="Einstellungen">
-        <div class="tool-row" style="margin-top:0">
-          <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
-          <span>Haraket</span>
-          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
-        </label>
-        </div>
-        <div class="ctl-label">Filter</div>
-        <div class="pill-row chip-wrap dual-filter" id="dual-filter"></div>
-      </section>
       <div id="dual-stats"></div>
       <div id="dual-ueben">
         <div class="card-outer">
@@ -219,20 +235,6 @@
     </div>
 
     <div id="sec-saetze" style="display:none">
-    <section class="panel" aria-label="Einstellungen">
-      <div class="tool-row" style="margin-top:0">
-        <div data-picker-for="lesson-tabs"></div>
-        <label class="toggle-pill harakat-toggle" title="Vokalzeichen (Haraket) anzeigen">
-          <span>Haraket</span>
-          <span class="switch"><input type="checkbox" class="harakat-checkbox" checked><span class="slider"></span></span>
-        </label>
-      </div>
-      <div class="pill-group" id="lesson-tabs" data-picker data-picker-label="Lektion" data-picker-title="Lektion wählen"></div>
-      <div class="stats-pill" hidden>
-        <div>Gesamt <b id="stat-total">0</b></div>
-        <div class="mastered">Gekonnt <b id="stat-mastered">0</b></div>
-      </div>
-    </section>
     <div class="scope-hint" id="scope-hint">Wähle bei jedem markierten Wort die richtige Form — auch Pronomen und Verben müssen mit.</div>
 
     <div class="progress-row">
@@ -1119,7 +1121,7 @@ let curArea = "plurale";
 function showArea(area){
   curArea = area;
   const dual = numerus === "dual", words = area === "plurale" || area === "liste";
-  const show = (id, on) => { document.getElementById(id).style.display = on ? "" : "none"; };
+  const show = (id, on) => [document.getElementById(id), document.querySelector(`.side [data-sec="${id}"]`)].forEach(x => { x.style.display = on ? "" : "none"; });
   show("sec-plurale", words && !dual);
   show("sec-dual", words && dual);
   show("sec-saetze", area === "saetze");

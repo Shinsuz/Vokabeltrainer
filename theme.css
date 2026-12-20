@@ -1246,7 +1246,7 @@ html[data-theme="light"] body::before {
 
 /* Stellen mit fest eingebauten dunklen Farben */
 html[data-theme="light"] .nav-links { background: #efe4cf; box-shadow: 0 -6px 20px rgba(80, 55, 20, 0.12); }
-html[data-theme="light"] .switch .slider { background: rgba(90, 60, 20, 0.1); border-color: rgba(90, 60, 20, 0.25); }
+html[data-theme="light"] .switch input:not(:checked) + .slider { background: rgba(90, 60, 20, 0.1); border-color: rgba(90, 60, 20, 0.25); }
 html[data-theme="light"] .progress-track { background: rgba(90, 60, 20, 0.1); }
 html[data-theme="light"] .next-btn.auto-run { background-image: linear-gradient(rgba(246, 238, 221, 0.35), rgba(246, 238, 221, 0.35)); }
 html[data-theme="light"] .role-btn { border-color: rgba(90, 60, 20, 0.25); }
@@ -1299,3 +1299,60 @@ html[data-theme="light"] .gf-2 .gf-l, html[data-theme="light"] .gf-2 .ar { color
 /* Markierung für nicht herleitbare Plurale: dezent statt rot */
 .not-book-tag { border: 0; padding: 0; color: var(--text-dim); font-weight: 400; font-style: italic; }
 @media (min-width: 721px) { .page-glossar .swipe-hint { display: none; } }
+
+/* ---------- PC ab 1100px: links feste Leiste (Einstellungen, Wortarten, Inhalt), rechts der Inhalt ---------- */
+.side { margin: 0; }
+/* Die Auswahl steht direkt darüber bzw. links: „Du übst gerade … Ändern“ wäre doppelt, es bleibt nur der Knopf neben dem Fortschritt */
+html .cols .focus-text, html .cols .focus-change { display: none; }
+html .cols > main > .focus-line { float: right; margin: 0 0 0.5rem 0.8rem; padding: 0; background: none; border: 0; }
+.cols > main > .card-outer, .cols > main > .round-bar { clear: both; }
+.gl-links a { color: var(--gold-bright); }
+.gl-hit { font-size: 0.88rem; color: var(--text-dim); }
+.gl-hit .ar { font-family: var(--font-arabic); font-size: 1.2rem; color: var(--gold-bright); }
+@media (min-width: 1100px) {
+  html body.bb-trainer.cols > header, html body.bb-trainer.cols > main { max-width: 1148px; }
+  html body.bb-trainer.cols > header { padding-top: 1.3rem; }
+  html body.bb-trainer.cols > main {
+    display: grid; grid-template-columns: 18rem minmax(0, 1fr) auto; grid-template-rows: repeat(9, auto) 1fr;
+    grid-auto-flow: row dense; column-gap: 1.5rem; align-items: start;
+  }
+  .cols > main > * { grid-column: 2 / -1; }
+  .cols > main > #settings-panel, .cols > main > .side, .cols > main > .glossary-tools, .cols > main > .ov-jump {
+    grid-column: 1; grid-row: 1 / -1; position: sticky; top: 1rem;
+    max-height: calc(100vh - 2rem); overflow-y: auto; margin-bottom: 0; scrollbar-width: thin;
+  }
+  .side .panel { margin-bottom: 0; box-shadow: none; }
+
+  /* Knopfgruppen in der schmalen Leiste: zwei Spalten, Nomenformen untereinander */
+  html .cols #settings-panel #tabs, html .cols #settings-panel #form-tabs, html .cols .side #area-tabs, html .cols .side #num-tabs {
+    display: grid; grid-auto-flow: row; grid-template-columns: 1fr 1fr; width: 100%; overflow: visible; gap: 2px;
+  }
+  html .cols #settings-panel #form-tabs { grid-template-columns: 1fr; }
+  html .cols .side #area-tabs > *, html .cols #settings-panel #tabs > * { min-width: 0; padding-left: 0.1rem; padding-right: 0.1rem; font-size: 0.86rem; }
+  .side { overflow-x: hidden; }
+  .glossary-tools input { font-size: 0.92rem; }
+  .cols #settings-panel .form-row { display: block; margin-top: 0.8rem; }
+  .cols #settings-panel .form-row-label { display: block; margin: 0 0.2rem 0.35rem; }
+  .cols #settings-panel .tool-row > .picker-btn, .cols .side .tool-row > .picker-btn { flex: 1 1 100%; }
+  .cols #settings-panel .tool-row > .toggle-pill, .cols .side .tool-row > .toggle-pill { flex: 1 1 auto; justify-content: space-between; }
+
+  .cols > main > .focus-line { grid-column: 3; float: none; margin: 0; }
+  .cols > main > .focus-line ~ .progress-row { grid-column: 2; }
+
+  /* Glossar: Wortarten als Liste */
+  .page-glossar .glossary-tools { box-shadow: none; background: var(--surface); padding: 0.8rem; }
+  .page-glossar .glossary-tools .chip-scroll { display: flex; flex-flow: column nowrap; align-items: stretch; gap: 0; margin: 0; overflow: visible; }
+  .page-glossar .glossary-tools .lesson-pill {
+    display: flex; justify-content: space-between; align-items: center; min-height: 31px; padding: 0.15rem 0.6rem;
+    border: 0; border-radius: 8px; background: none; font-size: 0.9rem; font-weight: 400; text-align: left;
+  }
+  .page-glossar .glossary-tools .lesson-pill:hover { background: var(--surface-3); }
+  .page-glossar .glossary-tools .lesson-pill.active { background: var(--gold-soft); color: var(--gold-bright); font-weight: 500; }
+  .gl-row { padding: 0.6rem 0.2rem; }
+}
+/* kleines Tablet: obere Leiste ohne Symbole und Schriftzug, sonst ist sie zu breit */
+@media (min-width: 760px) and (max-width: 920px) {
+  html .nav-links svg { display: none; }
+  html .brand-text { display: none; }
+  html .brand { flex: none; }
+}

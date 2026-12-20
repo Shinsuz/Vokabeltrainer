@@ -151,7 +151,7 @@ module.exports = [
 ["Glossar durchsuchen","Sözlükte ara","Search the glossary"],
 ["Wortart","Kelime türü","Word type"],
 ["– zur Seite wischen für mehr →","– daha fazlası için kaydır →","– swipe sideways for more →"],
-["{} Vokabeln, jede genau einmal. Viele Wörter gehören zu mehreren Wortarten (z. B. Präposition und Mabnī) und stehen dann unter jeder davon.","{} kelime, her biri bir kez. Birçok kelime birden fazla türe aittir (ör. harf-i cer ve mabnī) ve her birinin altında yer alır.","{} words, each exactly once. Many words belong to several word types (e.g. preposition and mabnī) and then appear under each of them."],
+["{} Vokabeln, jede genau einmal.","{} kelime, her biri bir kez.","{} words, each exactly once."],
 ["Suche ein Wort auf Deutsch oder Arabisch – oder tippe unten auf eine <b>Wortart</b>, um nur z. B. Verben oder Präpositionen zu sehen.","Türkçe veya Arapça bir kelime ara – ya da sadece ör. fiilleri veya harf-i cerleri görmek için aşağıdan bir <b>kelime türüne</b> dokun.","Search for a word in English or Arabic – or tap a <b>word type</b> below to see only e.g. verbs or prepositions."],
 ["Verb","Fiil","Verb"],
 ["Präposition","Harf-i cer","Preposition"],

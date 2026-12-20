@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=13"></script>
+<script src="lang-mode.js?v=14"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,11 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=28">
+<link rel="stylesheet" href="theme.css?v=29">
 <script src="vocab.js"></script>
 <script src="i18n-data.js?v=7"></script>
 </head>
-<body class="bb-trainer page-glossar">
+<body class="bb-trainer page-glossar cols">
 
   <nav class="tr-topbar" aria-label="Navigation">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ع</span><span class="brand-text">Arabisch-Trainer<small>Boycott-Buddy</small></span></a>
@@ -142,11 +142,22 @@ function allVocabWords(){
 function glossaryNorm(t){
   return stripHarakat(t).toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/ـ/g, "").trim();
 }
+/* Personen- und Verbformen ohne eigenen Eintrag (z. B. طَالِبَةٌ, خَرَجْتُ): die Tabellen stehen in der Übersicht,
+   die Suche findet sie trotzdem und zeigt den Treffer beim Grundwort */
+function formTreffer(w){
+  if(!glossaryQuery) return [];
+  const hit = ([a, d]) => glossaryNorm(a).includes(glossaryQuery) || glossaryNorm(d).includes(glossaryQuery);
+  const p = formenFor(w.arabic), v = verbFor(w.arabic);
+  if(p && dualKey(p.m) === dualKey(w.arabic)) return FORM_SLOTS.map((s, i) => [p[s.key], p.de[i]]).filter(([a]) => !formIsBook(a)).filter(hit);
+  if(v && verbForm(v, "hu") === w.arabic.trim()) return VERB_PERSONEN.map(x => [verbForm(v, x.key), v.de[x.key]]).filter(([a]) => !verbFormIsBook(a)).filter(hit);
+  return [];
+}
 function matchesQuery(w){
   if(!glossaryQuery) return true;
   return glossaryNorm(w.arabic).includes(glossaryQuery)
       || glossaryNorm(w.german).includes(glossaryQuery)
       || Object.entries(wortFormen(w)).some(([k, f]) => ["zweit", "f", "d", "p", "p2", "e"].includes(k) && f && glossaryNorm(f).includes(glossaryQuery))
+      || formTreffer(w).length > 0
       || (w.alt && (glossaryNorm(w.alt.arabic).includes(glossaryQuery) || glossaryNorm(w.alt.german).includes(glossaryQuery)));
 }
 function wordsOf(key){
@@ -161,28 +172,7 @@ function catTags(w){
   return `<span class="gl-cats">${cats.map(c => `<span>${CATEGORIES[c].de.replace(/\s*\(.*\)$/, "")}</span>`).join("<i>·</i>")}</span>`;
 }
 function rowHtml(w){
-  return `<article class="gl-row"><span class="gl-ar ar" lang="ar" dir="rtl">${displayArabic(w.arabic)}</span><div class="gl-main">${germanHtml(w.german)}${catTags(w)}</div>${formsHtml(w)}</article>`;
-}
-/* Personen: männlich & weiblich (PERSONEN_FORMEN in vocab.js) – eigener Block im Glossar */
-function formenMatches(p){
-  if(!glossaryQuery) return true;
-  return FORM_SLOTS.some(s => glossaryNorm(p[s.key]).includes(glossaryQuery)) || p.de.some(d => glossaryNorm(d).includes(glossaryQuery));
-}
-/* Verben: alle Formen der Vergangenheit (VERB_FORMEN in vocab.js) – immer mit Haraket */
-function verbMatches(v){
-  if(!glossaryQuery) return true;
-  return VERB_PERSONEN.some(p => glossaryNorm(verbForm(v, p.key)).includes(glossaryQuery) || glossaryNorm(v.de[p.key]).includes(glossaryQuery))
-    || glossaryNorm(v.bed).includes(glossaryQuery);
-}
-function verbGroupHtml(){
-  if(typeof VERB_FORMEN === "undefined") return "";
-  const list = VERB_FORMEN.filter(verbMatches);
-  if(!list.length) return "";
-  return `<section class="glossary-group">
-    <h2 class="glossary-group-title">Verben: alle Formen (Vergangenheit)<span class="count">${list.length}</span></h2>
-    <p class="formen-note">Links Einzahl, rechts die passende Mehrzahl. Gestrichelt und „ergänzt“ = steht nicht in der Wörterliste des Buchs.</p>
-    ${list.map(v => `<div class="glossary-word-row"><span class="ar" lang="ar">${v.inf}</span><span class="de">${v.bed}${verbTableHtml(v)}</span></div>`).join("")}
-  </section>`;
+  return `<article class="gl-row"><span class="gl-ar ar" lang="ar" dir="rtl">${displayArabic(w.arabic)}</span><div class="gl-main">${germanHtml(w.german)}${catTags(w)}${formTreffer(w).slice(0, 4).map(([a, d]) => `<span class="gl-hit"><bdi class="ar" dir="rtl">${a}</bdi> <span>${d}</span></span>`).join("")}</div>${formsHtml(w)}</article>`;
 }
 /* Grammatik-Begriffe (LESSONS.Grammatik in vocab.js) – eigener Block im Glossar */
 function grammatikGroupHtml(){
@@ -196,17 +186,6 @@ function grammatikGroupHtml(){
     ${list.map(w => `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(w.arabic)}</span><span class="de">${w.german}</span></div>`).join("")}
   </section>`;
 }
-function formenGroupHtml(){
-  if(typeof PERSONEN_FORMEN === "undefined") return "";
-  const list = PERSONEN_FORMEN.filter(formenMatches);
-  if(!list.length) return "";
-  return `<section class="glossary-group">
-    <h2 class="glossary-group-title">Personen: männlich &amp; weiblich<span class="count">${list.length}</span></h2>
-    <p class="formen-note">Alle vier Formen auf einen Blick. Gestrichelt und „ergänzt“ = steht nicht in der Wörterliste des Buchs.</p>
-    ${list.map(p => `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(p.m)}</span><span class="de">${p.de[0]} / ${p.de[1]}${formenGridHtml(p, displayArabic)}</span></div>`).join("")}
-  </section>`;
-}
-
 function buildTabs(){
   const wrap = document.getElementById("glossary-cat-tabs");
   const keys = ["alle", ...Object.keys(CATEGORIES)];
@@ -243,10 +222,11 @@ function render(){
     const words = allVocabWords().filter(matchesQuery);
     html = words.length ? `<section class="glossary-group">
       <h2 class="glossary-group-title">Alle Vokabeln<span class="count">${words.length}</span></h2>
-      ${glossaryQuery ? "" : `<p class="formen-note">Namen, Stoffe (z. B. Wasser) und kleine Wörter wie „in“ haben keinen Dual und keinen Plural. Fehlt bei einem Adjektiv der Plural, kam er im Buch nicht vor.</p>`}
+      ${glossaryQuery ? "" : `<p class="formen-note">Namen, Stoffe (z. B. Wasser) und kleine Wörter wie „in“ haben keinen Dual und keinen Plural. Fehlt bei einem Adjektiv der Plural, kam er im Buch nicht vor.</p>
+      <p class="formen-note gl-links"><span>In der Übersicht:</span> <a href="uebersicht.html#plural">Personen: männlich &amp; weiblich</a> · <a href="uebersicht.html#verben">Verben: Vergangenheit</a></p>`}
       ${words.map(w => rowHtml(w)).join("")}
     </section>` : "";
-    html += grammatikGroupHtml() + formenGroupHtml() + verbGroupHtml();
+    html += grammatikGroupHtml();
   } else {
     html = groupHtml(glossaryFilter, CATEGORIES[glossaryFilter].de, CATEGORIES[glossaryFilter].ar);
   }
@@ -267,7 +247,7 @@ glossarySearch.addEventListener("input", () => {
 });
 
 const total = allVocabWords().length;
-document.getElementById("glossary-count").textContent = `${total} Vokabeln, jede genau einmal. Viele Wörter gehören zu mehreren Wortarten (z. B. Präposition und Mabnī) und stehen dann unter jeder davon.`;
+document.getElementById("glossary-count").textContent = `${total} Vokabeln, jede genau einmal.`;
 /* Direktlink auf eine Kategorie möglich, z. B. glossar.html#fiil */
 const hashKey = decodeURIComponent(location.hash.slice(1));
 if(CATEGORIES[hashKey]) glossaryFilter = hashKey;

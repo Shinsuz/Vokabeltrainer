@@ -189,6 +189,12 @@ module.exports = [
 ["Wie viele Autos? (auf ة, kein Alif)","Kaç araba? (ة ile biter, elif yok)","How many cars? (ends in ة, no alif)"],
 ["Wie viele Brüder hast du? – Ich habe zwei Brüder.","Kaç erkek kardeşin var? – İki erkek kardeşim var.","How many brothers do you have? – I have two brothers."],
 // Glossar
+["In der Übersicht:","Genel bakışta:","In the overview:"],
+["Jede Person hat ein eigenes Pronomen und eine Endung, die man an ein Nomen (Besitz) oder an لِ und عِنْدَ hängt. Die Endungen am Verb stehen im Bereich „Verben“.","Her şahsın kendi zamiri ve bir isme (sahiplik) ya da لِ ve عِنْدَ'ye eklenen bir eki vardır. Fiil ekleri „Fiiller“ bölümündedir.","Each person has its own pronoun and an ending that is added to a noun (possession) or to لِ and عِنْدَ. The verb endings are in the section “Verbs”."],
+["لِ bekommt vor Pronomen ein Fatha: لَكَ، لَهُ، لَهَا – nur bei „mir“ bleibt es Kasra: لِي.","لِ zamirlerden önce fatha alır: لَكَ، لَهُ، لَهَا – sadece „bana“da kasra kalır: لِي.","لِ takes a fatha before pronouns: لَكَ، لَهُ، لَهَا – only with “me” it keeps the kasra: لِي."],
+["An den Stamm (z. B. {0}) kommt je nach Person eine Endung. Die Endungen sind bei allen Verben gleich.","Köke (ör. {0}) şahsa göre bir ek gelir. Ekler bütün fiillerde aynıdır.","An ending is added to the stem (e.g. {0}) depending on the person. The endings are the same for all verbs."],
+["ich ging – die Endung ـتُ ist der Fâ'il","gittim – fâ'il ـتُ ekidir","I went – the ending ـتُ is the fâ'il"],
+["er ging – der Fâ'il هُوَ ist versteckt","o gitti – fâ'il olan هُوَ gizlidir","he went – the fâ'il هُوَ is hidden"],
 ["nach der Regel","kurala göre","by the rule"],
 ["leibliche Brüder","öz kardeşler","brothers by blood"],
 ["allgemein, als Anrede","genel, hitap olarak","general, as a form of address"],

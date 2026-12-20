@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=13"></script>
+<script src="lang-mode.js?v=14"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=28">
+<link rel="stylesheet" href="theme.css?v=29">
 <script src="vocab.js"></script>
 <script src="main.js"></script>
 <script src="i18n-data.js?v=7"></script>
@@ -28,11 +28,37 @@
 .ov-jg{display:grid;grid-template-columns:8.5rem 1fr;gap:.3rem .6rem;align-items:start}
 .ov-jg>span{font-size:.8rem;color:var(--text-dim);padding-top:.42rem}
 .ov-jg>div{display:flex;flex-wrap:wrap;gap:.4rem}
-@media (max-width:640px){.ov-jg{grid-template-columns:1fr}.ov-jg>span{padding-top:0}}
 .ov-jump a{padding:.35rem .8rem;border:1px solid var(--line-strong);border-radius:999px;color:var(--gold-bright);text-decoration:none;font-size:.85rem;font-weight:500;background:var(--surface)}
 .ov-jump a:hover{background:var(--gold-soft)}
 .ov-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1rem 1rem 1.1rem;margin:0 0 1.1rem;scroll-margin-top:1rem}
-.ov-sec h2{margin:0 0 .25rem;font-size:1.25rem;color:var(--cream);display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.ov-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.ov-sec>summary::-webkit-details-marker{display:none}
+.ov-sec>summary::after{content:"";flex:none;width:.5rem;height:.5rem;margin:0 .3rem;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ov-sec[open]>summary::after{transform:rotate(-135deg)}
+.ov-body{padding-top:.35rem}
+.ov-grp{margin:1.1rem .2rem .5rem;font-size:.85rem;font-weight:600;color:var(--text-dim)}
+.ov-grp:first-child{margin-top:0}
+.ov-table th small{display:block;font-size:.72rem;font-weight:400;letter-spacing:0;text-transform:none}
+@media (max-width:1099px){
+  .ov-jump{display:none!important}
+  .ov-sec{padding:.15rem 1rem;margin-bottom:.5rem}
+  .ov-sec>summary{padding:.7rem 0}
+  .ov-sec h2{font-size:1.08rem}
+  .ov-sec h2 .ar{font-size:1rem}
+  .ov-body{padding:0 0 .9rem}
+}
+@media (min-width:1100px){
+  .ov-jump{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:.8rem;gap:.75rem;align-content:start}
+  .ov-jump .ov-jg{display:block}
+  .ov-jump .ov-jg>span{display:block;padding:0 .6rem .15rem;font-size:.74rem}
+  .ov-jump .ov-jg>div{display:block}
+  .ov-jump a{display:block;border:0;border-radius:8px;background:none;padding:.26rem .6rem;font-size:.9rem;font-weight:400;color:var(--text)}
+  .ov-jump a.on{background:var(--gold-soft);color:var(--gold-bright);font-weight:500}
+  .ov-grp{display:none}
+  .ov-sec .ov-ex li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .ov-parse .ov-ps{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center}
+}
+.ov-sec h2{margin:0;font-size:1.25rem;color:var(--cream);display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
 .ov-sec h2 .ar{font-family:var(--font-arabic);font-size:1.15rem;color:var(--gold);font-weight:500}
 .ov-lead{margin:0 0 .8rem;color:var(--text-dim);font-size:.9rem;line-height:1.55}
 .ov-sub{margin:1rem 0 .45rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
@@ -60,9 +86,6 @@
 .ov-card h3{margin:0 0 .3rem;font-size:.95rem;color:var(--cream)}
 .ov-card p{margin:0;font-size:.86rem;line-height:1.6;color:var(--text)}
 .ar-inline{font-family:var(--font-arabic);font-size:1.12em;color:var(--gold-bright);line-height:1.6}
-.ov-verbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
-.ov-verbs h3{margin:0 0 .2rem;font-size:1rem;color:var(--cream)}
-.ov-verbs h3 .ar{font-family:var(--font-arabic);color:var(--gold-bright);font-size:1.2rem}
 .ov-search{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line-strong);border-radius:12px;padding:.45rem .7rem;margin:0 0 .8rem;background:var(--surface-2)}
 .ov-search input{flex:1;background:none;border:0;color:var(--cream);font:inherit;font-size:1rem;outline:none;min-width:0}
 .ov-lesson{margin:0 0 .25rem}
@@ -86,10 +109,10 @@ html[data-theme="light"] .ov-w.fi{--rc:#8a6420} html[data-theme="light"] .ov-w.f
 .ov-ps .de{color:var(--text-dim);font-size:.88rem;align-self:center}
 .ov-src{margin-top:.25rem;font-size:.75rem;color:var(--gold);font-weight:600}
 .ov-src.erg{color:var(--text-dim);font-style:italic;font-weight:500}
-.ov-print{margin-left:auto}
+header .head-row .ov-print{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .ov-empty{color:var(--text-dim);font-style:italic}
 @media print{
-  .tr-topbar,.ov-jump,.ov-search,.ov-print,footer,.tip-bubble{display:none!important}
+  .tr-topbar,.ov-jump,.ov-grp,.ov-search,.ov-print,footer,.tip-bubble{display:none!important}
   body{background:#fff!important;color:#000}
   .ov-sec{border:1px solid #bbb;background:#fff;break-inside:avoid-page}
   .ov-sec h2,.ov-table .ar,.ov-ar,.ov-card h3,.ov-rule b,.ov-ex .ar{color:#000!important}
@@ -99,7 +122,7 @@ html[data-theme="light"] .ov-w.fi{--rc:#8a6420} html[data-theme="light"] .ov-w.f
 }
 </style>
 </head>
-<body class="bb-trainer">
+<body class="bb-trainer cols">
 
   <nav class="tr-topbar" aria-label="Navigation">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">ع</span><span class="brand-text">Arabisch-Trainer<small>Boycott-Buddy</small></span></a>
@@ -136,7 +159,7 @@ function arInline(text){
   return esc(text).replace(/[؀-ۿ]+(?:[\s.،؟!←]+[؀-ۿ]+)*/g, m => `<bdi class="ar-inline" dir="rtl">${m}</bdi>`);
 }
 function sec(id, title, arTitle, lead, body){
-  return `<section class="ov-sec" id="${id}"><h2>${title}${arTitle ? ` <span class="ar">${arTitle}</span>` : ""}</h2>${lead ? `<p class="ov-lead">${lead}</p>` : ""}${body}</section>`;
+  return `<details class="ov-sec" id="${id}"><summary><h2>${title}${arTitle ? ` <span class="ar">${arTitle}</span>` : ""}</h2></summary><div class="ov-body">${lead ? `<p class="ov-lead">${lead}</p>` : ""}${body}</div></details>`;
 }
 const html = [];
 /* Bausteine für die Regel-Bereiche. Alle Texte laufen über T() (Übersetzung) und arInline() (Arabisch hervorheben). */
@@ -227,24 +250,23 @@ const P = [
   ["sie (Pl.)", "weiblich", "هُنَّ", "ـهُنَّ", "بَيْتُهُنَّ", "لَهُنَّ", "عِنْدَهُنَّ", "ذَهَبْنَ", "13"],
   ["sie beide", "m. + w.", "هُمَا", "–", "–", "–", "–", "–", "18"]
 ];
-const pRows = P.map((r, i) => `<tr class="${[0,1,6,7,8,9].includes(i) && i % 2 === 0 ? "grp" : ""}"><td class="p">${r[0]}<small>${r[1]}</small></td>${[2,3,4,5,6,7].map(j => `<td>${ar(r[j]).replace('class="ar"', j === 3 ? 'class="ar hl"' : 'class="ar"')}</td>`).join("")}<td class="l">L ${r[8]}</td></tr>`).join("");
+const pRows = P.map((r, i) => `<tr class="${[0,1,6,7,8,9].includes(i) && i % 2 === 0 ? "grp" : ""}"><td class="p">${r[0]}<small>${r[1]}</small></td>${[2,3,4,5,6].map(j => `<td>${ar(r[j]).replace('class="ar"', j === 3 ? 'class="ar hl"' : 'class="ar"')}</td>`).join("")}<td class="l">L ${r[8]}</td></tr>`).join("");
 html.push(sec("pronomen", "Pronomen & Endungen", "الضَّمَائِرُ",
-  "Jede Person hat ein eigenes Pronomen und eine Endung, die an ein Nomen (Besitz), an لِ / عِنْدَ oder an das Verb gehängt wird. Die Spalte „Endung“ ist das, was man an ein Wort anhängt.",
-  `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Person</th><th>Pronomen</th><th>Endung</th><th>Haus von …</th><th>gehört …</th><th>bei … / hat</th><th>ging (Verb)</th><th>Lektion</th></tr></thead><tbody>${pRows}</tbody></table></div>
+  X("Jede Person hat ein eigenes Pronomen und eine Endung, die man an ein Nomen (Besitz) oder an لِ und عِنْدَ hängt. Die Endungen am Verb stehen im Bereich „Verben“."),
+  `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Person</th><th>Pronomen</th><th>Endung</th><th>Haus von …</th><th>gehört …</th><th>bei … / hat</th><th>Lektion</th></tr></thead><tbody>${pRows}</tbody></table></div>
   <div class="ov-sub">Merkhilfe</div>
   <div class="ov-cards">
     <div class="ov-card"><h3>Männlich – weiblich</h3><p>${arInline(T("ـكَ (dein, m.) – ـكِ (dein, w.): nur der Vokal ist anders. Plural: ـكُمْ (euer, m.) – ـكُنَّ (euer, w.). Ebenso ـهُمْ (ihr, m.) – ـهُنَّ (ihr, w.)."))}</p></div>
     <div class="ov-card"><h3>Gleiche Form, zwei Bedeutungen</h3><p>${arInline(T("هُمْ = „sie“ (m. Pl.) und ـهُمْ = „ihr/deren“: هُمْ مُدَرِّسُونَ – Sie sind Lehrer. / أَيْنَ بَيْتُهُمْ؟ – Wo ist ihr Haus?"))}</p></div>
-    <div class="ov-card"><h3>لِ vor Pronomen</h3><p>${arInline(T("لِ bekommt vor Pronomen ein Fatha: لَكَ، لَهُ، لَهَا – nur bei „mir“ bleibt es Kasra: لِي. Verwandte/Körperteile mit لِ (لِي أَخٌ), Dinge mit عِنْدَ (عِنْدِي قَلَمٌ)."))}</p></div>
+    <div class="ov-card"><h3>لِ vor Pronomen</h3><p>${arInline(T("لِ bekommt vor Pronomen ein Fatha: لَكَ، لَهُ، لَهَا – nur bei „mir“ bleibt es Kasra: لِي."))}</p></div>
     <div class="ov-card"><h3>Betonung</h3><p>${arInline(T("Das Pronomen kann zur Betonung nach der Endung stehen: هَذَا كِتَابُكَ أَنْتَ – Dies ist DEIN Buch."))}</p></div>
   </div>`));
 
 /* ---------- 2. Verben ---------- */
-const verbBox = (typeof VERB_FORMEN !== "undefined") ? VERB_FORMEN.map(v => `<div><h3>${ar(v.inf)} – ${esc(v.bed)}</h3>${verbTableHtml(v)}</div>`).join("") : "";
 html.push(sec("verben", "Verben: Vergangenheit", "الْفِعْلُ الْمَاضِي",
-  T("An den Stamm (z. B. {0}) kommt je nach Person eine Endung. Links die Einzahl, rechts die passende Mehrzahl. Gestrichelt = Form steht so nicht in der Wörterliste des Buchs.", ar("ذَهَب")),
-  `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Person</th><th>Endung</th><th>ذَهَبَ</th><th>جَلَسَ</th><th>خَرَجَ</th><th>رَجَعَ</th></tr></thead><tbody>${
-    VERB_PERSONEN.map(p => `<tr><td class="p">${esc(p.de)}<small>${p.pron}</small></td><td>${ar("ـ" + p.end).replace('class="ar"','class="ar hl"')}</td>${["ذَهَب","جَلَس","خَرَج","رَجَع"].map(st => `<td>${ar((st + p.end).normalize("NFC"))}</td>`).join("")}</tr>`).join("")
+  T("An den Stamm (z. B. {0}) kommt je nach Person eine Endung. Die Endungen sind bei allen Verben gleich.", ar("ذَهَب")),
+  `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Person</th><th>Endung</th>${VERB_FORMEN.map(v => `<th>${ar(v.inf)}<small>${esc(v.bed)}</small></th>`).join("")}<th>Beispiel</th></tr></thead><tbody>${
+    VERB_PERSONEN.map(p => `<tr><td class="p">${esc(p.de)}<small>${p.pron}</small></td><td>${ar("ـ" + p.end).replace('class="ar"','class="ar hl"')}</td>${VERB_FORMEN.map(v => `<td>${ar(verbForm(v, p.key))}</td>`).join("")}<td class="t">${esc(VERB_FORMEN[0].de[p.key])}</td></tr>`).join("")
   }</tbody></table></div>
   <div class="ov-sub">Verwechslungsgefahr</div>
   <ul class="ov-ex">
@@ -253,12 +275,7 @@ html.push(sec("verben", "Verben: Vergangenheit", "الْفِعْلُ الْمَ�
     <li>${ar("ذَهَبْتِ")}<span class="de">du gingst (w.) – Kasra am Ende</span></li>
     <li>${ar("ذَهَبَتْ")}<span class="de">sie ging – Fatha auf ب, Sukûn auf ت</span></li>
     <li>${ar("ذَهَبْنَا")} / ${ar("ذَهَبْنَ")}<span class="de">wir gingen (langes â) / sie gingen, w. (kurzes a)</span></li>
-    <li>${ar("ذَهَبُوا")}<span class="de">sie gingen (m.) – das Alif am Ende wird nicht gesprochen</span></li>
-    <li>${ar("ذَهَبَتِ الْبِنْتُ")}<span class="de">vor ال wird das Sukûn von ـتْ zu Kasra</span></li>
-    <li>${ar("ذَهَبَ بِلَالٌ")}<span class="de">steht das Subjekt danach, fällt das „er“ weg</span></li>
-  </ul>
-  <div class="ov-sub">Alle vier Verben als Tabelle</div>
-  <div class="ov-verbs">${verbBox}</div>`));
+  </ul>`));
 
 /* ---------- 2b. Fi'l & Fâ'il ---------- */
 html.push(sec("fail", "Fi'l & Fâ'il: der Verbalsatz", "الْفِعْلُ وَالْفَاعِلُ",
@@ -273,14 +290,7 @@ html.push(sec("fail", "Fi'l & Fâ'il: der Verbalsatz", "الْفِعْلُ وَ�
   </div>
   <div class="ov-sub">Wenn kein Nomen als Fâ'il da ist</div>
   <p class="ov-lead" style="margin-top:0">${T("Dann steckt der Fâ'il in der <b>Verbendung</b> (angehängtes Pronomen) – bei {0} / {1} ist er „versteckt“ (هُوَ / هِيَ).", ar("ذَهَبَ"), ar("ذَهَبَتْ"))}</p>
-  <div class="ov-scroll"><table class="ov-table"><thead><tr><th>Verb</th><th>Fâ'il</th><th>Bedeutung</th></tr></thead><tbody>
-    <tr><td>${ar("ذَهَبْتُ")}</td><td>${ar("ـتُ").replace('class="ar"','class="ar hl"')} (ich)</td><td>ich ging</td></tr>
-    <tr><td>${ar("ذَهَبْتَ")} / ${ar("ذَهَبْتِ")}</td><td>${ar("ـتَ").replace('class="ar"','class="ar hl"')} / ${ar("ـتِ").replace('class="ar"','class="ar hl"')} (du)</td><td>du gingst (m. / w.)</td></tr>
-    <tr><td>${ar("ذَهَبْنَا")}</td><td>${ar("ـنَا").replace('class="ar"','class="ar hl"')} (wir)</td><td>wir gingen</td></tr>
-    <tr><td>${ar("ذَهَبْتُمْ")} / ${ar("ذَهَبْتُنَّ")}</td><td>${ar("ـتُمْ").replace('class="ar"','class="ar hl"')} / ${ar("ـتُنَّ").replace('class="ar"','class="ar hl"')} (ihr)</td><td>ihr gingt (m. / w.)</td></tr>
-    <tr><td>${ar("ذَهَبُوا")} / ${ar("ذَهَبْنَ")}</td><td>${ar("ـُوا").replace('class="ar"','class="ar hl"')} / ${ar("ـْنَ").replace('class="ar"','class="ar hl"')} (sie)</td><td>sie gingen (m. / w.)</td></tr>
-    <tr><td>${ar("ذَهَبَ")} / ${ar("ذَهَبَتْ")}</td><td>${T("versteckt: {0} / {1}", ar("هُوَ"), ar("هِيَ"))}</td><td>er ging / sie ging</td></tr>
-  </tbody></table></div>
+  ${exs([["ذَهَبْتُ", "ich ging – die Endung ـتُ ist der Fâ'il"], ["ذَهَبَ", "er ging – der Fâ'il هُوَ ist versteckt"]])}
   <div class="ov-cards" style="margin-top:.7rem">
     <div class="ov-card"><h3>Kein doppeltes „er/sie“</h3><p>${arInline(T("Steht der Fâ'il als Nomen da, fällt das Pronomen weg: ذَهَبَتْ مَرْيَمُ – nicht هِيَ ذَهَبَتْ مَرْيَمُ. (Lektion 4A, S. 16; Lektion 12, Punkt 2, S. 41)"))}</p></div>
     <div class="ov-card"><h3>Männlich – weiblich</h3><p>${arInline(T("Das Verb richtet sich im Geschlecht nach dem Fâ'il: ذَهَبَ الطَّالِبُ – ذَهَبَتِ الطَّالِبَةُ."))}</p></div>
@@ -484,7 +494,6 @@ html.push(sec("dual", "Dual – genau zwei", "الْمُثَنَّى",
     <div class="ov-card"><h3>Ausnahme beim Dual</h3><p>${arInline(T("أَخٌ ← أَخَوَانِ (zwei Brüder) – nicht أَخَانِ. Aber ganz normal: أُخْتٌ ← أُخْتَانِ (zwei Schwestern)."))}</p></div>
     <div class="ov-card"><h3>Alles muss mit</h3><p>${arInline(T("Hinweiswort, Nomen, Adjektiv und Pronomen stehen alle im Dual: مَنْ هَذَانِ الْوَلَدَانِ؟ هُمَا طَالِبَانِ جَدِيدَانِ."))}</p></div>
     <div class="ov-card"><h3>Dual oder Plural?</h3><p>${arInline(T("Der Plural ist oft gebrochen und muss gelernt werden: كِتَابٌ ← كُتُبٌ. Beim Dual bleibt das Wort gleich, nur die Endung kommt dazu: كِتَابَانِ."))}</p></div>
-    <div class="ov-card"><h3>Nach كَمْ kein Dual</h3><p>${arInline(T("Nach كَمْ (wie viele?) steht die Einzahl im Akkusativ. Der Dual kommt erst in der Antwort: كَمْ قَلَمًا عِنْدَكَ؟ عِنْدِي قَلَمَانِ."))}</p></div>
   </div>
   <p class="ov-lead" style="margin:.8rem 0 0"><a href="plural-uebung.html#dual" style="color:var(--gold-bright)">Dual jetzt üben</a> · <a href="plural-uebung.html#dual-liste" style="color:var(--gold-bright)">Alle Dual-Formen in der Liste</a></p>`));
 
@@ -494,7 +503,8 @@ html.push(sec("kam", T("Wie viele? – Fragen mit {0}", ar("كَمْ")), "",
   exs([
     ["كَمْ كِتَابًا؟", "Wie viele Bücher? (mit Extra-Alif)"],
     ["كَمْ سَيَّارَةً؟", "Wie viele Autos? (auf ة, kein Alif)"],
-    ["كَمْ أَخًا لَكَ؟ – لِي أَخَوَانِ", "Wie viele Brüder hast du? – Ich habe zwei Brüder."]])));
+    ["كَمْ أَخًا لَكَ؟ – لِي أَخَوَانِ", "Wie viele Brüder hast du? – Ich habe zwei Brüder."]])
+  + cards([["Nach كَمْ kein Dual", "Nach كَمْ (wie viele?) steht die Einzahl im Akkusativ. Der Dual kommt erst in der Antwort: كَمْ قَلَمًا عِنْدَكَ؟ عِنْدِي قَلَمَانِ."]])));
 
 /* ---------- 8. Alle Regeln nach Lektion ---------- */
 const keys = Object.keys(SATZANALYSE).sort((a, b) => {
@@ -523,8 +533,33 @@ const GRUPPEN = [
 ];
 const byId = {};
 html.forEach(h => { byId[h.match(/id="([^"]+)"/)[1]] = h; });
-document.getElementById("ov").innerHTML = `<nav class="ov-jump" aria-label="Abschnitte">${GRUPPEN.map(([g, l]) => `<div class="ov-jg"><span>${X(g)}</span><div>${l.map(([id, t]) => `<a href="#${id}">${X(t)}</a>`).join("")}</div></div>`).join("")}</nav>`
-  + GRUPPEN.map(([, l]) => l.map(([id]) => byId[id]).join("")).join("");
+document.getElementById("ov").innerHTML = `<nav class="ov-jump" aria-label="Abschnitte">${GRUPPEN.map(([g, l]) => `<div class="ov-jg"><span>${X(g)}</span><div>${l.map(([id, t]) => `<a href="#${id}">${X(t)}</a>`).join("")}</div></div>`).join("")}</nav><div class="ov-main">`
+  + GRUPPEN.map(([g, l]) => `<h3 class="ov-grp">${X(g)}</h3>` + l.map(([id]) => byId[id]).join("")).join("") + `</div>`;
+
+/* PC: alle Bereiche offen, links das Inhaltsverzeichnis. Handy: Bereiche zugeklappt, Antippen öffnet. */
+const breit = window.matchMedia("(min-width:1100px)");
+const secs = [...document.querySelectorAll(".ov-sec")];
+const stellen = () => secs.forEach(s => { s.open = breit.matches || "#" + s.id === location.hash; });
+stellen();
+breit.addEventListener("change", stellen);
+function springe(){
+  const z = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if(z){ if(z.matches(".ov-sec")) z.open = true; z.scrollIntoView(); }
+}
+window.addEventListener("hashchange", springe);
+/* Im Inhaltsverzeichnis markieren, wo man gerade liest */
+const links = new Map([...document.querySelectorAll(".ov-jump a")].map(a => [a.getAttribute("href").slice(1), a]));
+let spyWait = false;
+function spy(){
+  spyWait = false;
+  if(!breit.matches) return;
+  const unten = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+  const cur = unten ? secs[secs.length - 1] : secs.filter(s => s.getBoundingClientRect().top < 140).pop() || secs[0];
+  links.forEach((a, id) => { const on = id === cur.id; a.classList.toggle("on", on); if(on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+}
+window.addEventListener("scroll", () => { if(!spyWait){ spyWait = true; requestAnimationFrame(spy); } }, { passive: true });
+window.addEventListener("resize", spy);
+spy();
 
 /* Suche in den Regeln (Deutsch und Arabisch, Arabisch ohne Haraket) */
 const norm = t => String(t).toLowerCase().replace(/[ً-ٰٟـ]/g, "").normalize("NFKD").replace(/[̀-ͯ]/g, "");
@@ -541,10 +576,10 @@ document.getElementById("ov-q").addEventListener("input", e => {
 });
 /* Beim Drucken alle Lektionen aufklappen, danach wie vorher */
 let printOpen = [];
-window.addEventListener("beforeprint", () => { printOpen = [...document.querySelectorAll(".ov-lesson:not([open])")]; printOpen.forEach(d => d.open = true); });
+window.addEventListener("beforeprint", () => { printOpen = [...document.querySelectorAll(".ov-lesson:not([open]), .ov-sec:not([open])")]; printOpen.forEach(d => d.open = true); });
 window.addEventListener("afterprint", () => { printOpen.forEach(d => d.open = false); });
 /* Die Bereiche entstehen erst hier – ein Link wie uebersicht.html#dual muss danach noch springen */
-if(location.hash){ const z = document.getElementById(location.hash.slice(1)); if(z) z.scrollIntoView(); }
+springe();
 </script>
 <script src="ui.js?v=13"></script>
 </body>
