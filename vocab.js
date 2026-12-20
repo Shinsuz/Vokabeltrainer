@@ -60,7 +60,7 @@ const LESSONS = {
     { arabic: "ثَقِيلٌ", german: "schwer", categories: ["adjektiv"] },
     { arabic: "الْوَرَقُ", german: "das Papier", categories: ["ism"] },
     { arabic: "الْمَاءُ", german: "das Wasser", categories: ["ism"] },
-    { arabic: "التُّفَّاحُ", german: "die Äpfel", categories: ["ism"] },
+    { arabic: "التُّفَّاحُ", german: "die Äpfel (Äpfel allgemein; ein einzelner Apfel ist تُفَّاحَةٌ)", categories: ["ism"] },
     { arabic: "جَمِيلٌ", german: "schön", categories: ["adjektiv"] },
     { arabic: "الدُّكَّانُ", german: "das Geschäft", alt: { arabic: "دُكَّانٌ", german: "ein Geschäft" }, categories: ["ism"] },
     { arabic: "حُلْوٌ", german: "süß", categories: ["adjektiv"] },
@@ -70,8 +70,7 @@ const LESSONS = {
     { arabic: "مَفْتُوحٌ", german: "offen", categories: ["adjektiv"] },
     { arabic: "لَذِيذٌ", german: "lecker", categories: ["adjektiv"] },
     { arabic: "سَاعَةٌ ", german: "eine Uhr", plural: "سَاعَاتٌ", pluralBook: true, alt: { arabic: "السَّاعَةُ", german: "die Uhr" }, categories: ["ism"] },
-    { arabic: "تُفَّاحَةٌ ", german: "ein Apfel", categories: ["ism"] },
-    { arabic: "التُّفَّاحَةُ ", german: "der Apfel", categories: ["ism"] },
+    { arabic: "تُفَّاحَةٌ", german: "ein Apfel", alt: { arabic: "التُّفَّاحَةُ", german: "der Apfel" }, categories: ["ism"] },
 
   ],
 
@@ -118,28 +117,22 @@ const LESSONS = {
   ],
 
   6: [
-    { arabic: "يَدٌ", german: "eine Hand", categories: ["ism"] },
-    { arabic: "رِجْلٌ", german: "ein Bein", categories: ["ism"] },
-    { arabic: "عَيْنٌ", german: "ein Auge", categories: ["ism"] },
-    { arabic: "أُذُنٌ", german: "ein Ohr", categories: ["ism"] },
+    { arabic: "يَدٌ", german: "eine Hand", alt: { arabic: "الْيَدُ", german: "die Hand" }, categories: ["ism"] },
+    { arabic: "رِجْلٌ", german: "ein Bein", alt: { arabic: "الرِّجْلُ", german: "das Bein" }, categories: ["ism"] },
+    { arabic: "عَيْنٌ", german: "ein Auge", alt: { arabic: "الْعَيْنُ", german: "das Auge" }, categories: ["ism"] },
+    { arabic: "أُذُنٌ", german: "ein Ohr", alt: { arabic: "الْأُذُنُ", german: "das Ohr" }, categories: ["ism"] },
     { arabic: "رَأْسٌ", german: "ein Kopf", alt: { arabic: "الرَّأْسُ", german: "der Kopf" }, categories: ["ism"] },
-    { arabic: "أَنْفٌ", german: "eine Nase", categories: ["ism"] },
-    { arabic: "فَمٌ", german: "ein Mund", categories: ["ism"] },
+    { arabic: "أَنْفٌ", german: "eine Nase", alt: { arabic: "الْأَنْفُ", german: "die Nase" }, categories: ["ism"] },
+    { arabic: "فَمٌ", german: "ein Mund", alt: { arabic: "الْفَمُ", german: "der Mund" }, categories: ["ism"] },
     { arabic: "وَجْهٌ", german: "ein Gesicht", alt: { arabic: "الْوَجْهُ", german: "das Gesicht" }, categories: ["ism"] },
     { arabic: "الْمِكْوَاةُ", german: "das Bügeleisen", alt: { arabic: "مِكْوَاةٌ", german: "ein Bügeleisen" }, categories: ["ism"] },
-    { arabic: "الْأَنْفُ", german: "die Nase", categories: ["ism"] },
     { arabic: "الْبَقَرَةُ", german: "die Kuh", alt: { arabic: "بَقَرَةٌ", german: "eine Kuh" }, categories: ["ism"] },
-    { arabic: "الْفَمُ", german: "der Mund", categories: ["ism"] },
     { arabic: "الدَّرَّاجَةُ", german: "das Fahrrad", alt: { arabic: "دَرَّاجَةٌ", german: "ein Fahrrad" }, categories: ["ism"] },
     { arabic: "الْقِدْرُ", german: "der Kochtopf", alt: { arabic: "قِدْرٌ", german: "ein Kochtopf" }, categories: ["ism"] },
     { arabic: "الْمِلْعَقَةُ", german: "der Löffel", alt: { arabic: "مِلْعَقَةٌ", german: "ein Löffel" }, categories: ["ism"] },
-    { arabic: "الْأُذُنُ", german: "das Ohr", categories: ["ism"] },
     { arabic: "الْفَلَّاحُ", german: "der Bauer", categories: ["ism"] },
-    { arabic: "الْعَيْنُ", german: "das Auge", categories: ["ism"] },
     { arabic: "الْأُمُّ", german: "die Mutter", categories: ["ism"] },
-    { arabic: "الْيَدُ", german: "die Hand", categories: ["ism"] },
     { arabic: "الْأَبُ", german: "der Vater", categories: ["ism"] },
-    { arabic: "الرِّجْلُ", german: "das Bein", categories: ["ism"] },
     { arabic: "الثَّلَّاجَةُ", german: "der Kühlschrank", alt: { arabic: "ثَلَّاجَةٌ", german: "ein Kühlschrank" }, categories: ["ism"] },
     { arabic: "سَرِيعٌ", german: "schnell", categories: ["adjektiv"] },
     { arabic: "الشَّايُ", german: "der Tee", categories: ["ism"] },
@@ -1025,6 +1018,7 @@ function wortFormen(w){
     const de = (w._de || w.german).match(/Plural von ([\u0600-\u06ff]+)/);
     return { art: "sonst", e: de ? de[1] : null };
   }
+  if(dualKey(a) === dualKey("التُّفَّاحُ")) return { art: "sonst", e: "تُفَّاحَةٌ" };   /* Sammelwort */
   const dual = dualFor(w), isDef = /^\u0627\u0644/.test(a) && !/\u064c/.test(a);
   const plus = [a, w.alt && w.alt.arabic].filter(Boolean).map(t => _plusByKey.get(dualKey(t))).find(Boolean);
   const indef = !isDef ? a : (w.alt ? w.alt.arabic : dual ? dual.s : plus ? plus.s : null);
@@ -1034,7 +1028,7 @@ function wortFormen(w){
   if(is("adjektiv")){
     if(!/\u064c|\u064f$/.test(a) || /\u0629/.test(a) || / /.test(a)) return { art: "adjektiv" };
     const f = (plus && plus.f) || femOf(a);
-    return { art: "adjektiv", f, d: (plus && plus.d) || dualOf(a), p, pErg, pSache: p ? null : f };
+    return { art: "adjektiv", f, d: (plus && plus.d) || dualOf(a), p, pErg };
   }
   if(!p || !indef) return { art: "nomen", zweit: w.alt ? w.alt.arabic : null, zweitDe: w.alt ? w.alt.german : null, isDef };
   return { art: "nomen", isDef, zweit: isDef ? indef : (w.alt ? w.alt.arabic : defOf(a)), zweitDe: w.alt ? w.alt.german : null,

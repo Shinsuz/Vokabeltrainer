@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=10"></script>
+<script src="lang-mode.js?v=11"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -512,7 +512,7 @@ function lessonListHtml(words){
     const lz = (cls, label, a, tag) => extra.push(`<span class="${cls}"><span>${label}:</span> <bdi dir="rtl" class="ar">${displayArabic(a)}</bdi>${tag || ""}</span>`);
     if(w.alt) extra.push(`<span class="ll-alt"><bdi dir="rtl" class="ar">${displayArabic(zweit)}</bdi> ${escapeHtmlLL(w.alt.german)}</span>`);
     else if(zweit) lz("ll-alt", wf.isDef ? "ohne ال" : "mit ال", zweit);
-    if(wf.f) lz("ll-pl", "Weiblich", wf.f);
+    if(wf.f) lz("ll-pl", "Weiblich Singular", wf.f);
     if(wf.e) lz("ll-pl", "Einzahl", wf.e);
     if(wf.d) lz("ll-pl", "Dual", wf.d);
     if(wf.p) lz("ll-pl", "Plural", wf.p2 ? wf.p + " / " + wf.p2 : wf.p, wf.pErg ? ` <small class="not-book-tag" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>` : "");

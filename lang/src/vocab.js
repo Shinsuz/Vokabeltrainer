@@ -81,7 +81,7 @@ module.exports = [
 ["schwer","ağır","heavy"],
 ["das Papier","kâğıt","the paper"],
 ["das Wasser","su","the water"],
-["die Äpfel","elmalar","the apples"],
+["die Äpfel (Äpfel allgemein; ein einzelner Apfel ist تُفَّاحَةٌ)","elmalar (genel olarak elma; tek bir elma تُفَّاحَةٌ olur)","the apples (apples in general; a single apple is تُفَّاحَةٌ)"],
 ["schön","güzel","beautiful"],
 ["das Geschäft","dükkân","the shop"],
 ["ein Geschäft","bir dükkân","a shop"],

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=10"></script>
+<script src="lang-mode.js?v=11"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -77,13 +77,12 @@ function formCell(col, label, arabic, note){
 function formsHtml(w){
   const f = wortFormen(w), c = [];
   if(f.zweit) c.push(formCell(1, f.isDef || (w.alt && /^ال/.test(stripHarakat(w.arabic))) ? "ohne ال" : "mit ال", f.zweit));
-  if(f.f) c.push(formCell(1, "Weiblich", f.f));
+  if(f.f) c.push(formCell(1, "Weiblich Singular", f.f));
   if(f.e) c.push(formCell(1, "Einzahl", f.e));
   if(f.d) c.push(formCell(2, "Dual", f.d));
   if(f.p2) c.push(`<span class="gf gf-3"><span class="gf-l">Plural</span>${[[f.p, f.n1], [f.p2, f.n2]].map(([a, n]) =>
     `<bdi class="ar" dir="rtl">${displayArabic(a)}</bdi>${n ? `<small class="gf-nb">${n}</small>` : ""}`).join("")}</span>`);
   else if(f.p) c.push(formCell(3, "Plural", f.p, f.pErg ? `<small class="gf-nb" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>` : ""));
-  else if(f.pSache) c.push(formCell(3, "Plural (Sachen)", f.pSache));
   return c.length ? `<div class="gl-forms">${c.join("")}</div>` : "";
 }
 /* Übersetzung: langer Zusatz in Klammern oder nach dem Strich kleiner darunter */
@@ -123,6 +122,20 @@ function allVocabWords(){
       if(!prev.plural && w.plural) prev.plural = w.plural;
       if(!prev.alt && w.alt) prev.alt = w.alt;
     });
+  /* „der Vater“ (Lektion 6) und „ein Vater“ (Lektion 12) sind dasselbe Wort: nur die Form ohne ال bleibt,
+     die mit ال steht in der Spalte daneben */
+  const ohneAl = new Map();
+  const istDef = a => /^\u0627\u0644/.test(a) && !/\u064c/.test(a);
+  byKey.forEach((w, a) => { if(w.categories.includes("ism") && !istDef(a)) ohneAl.set(dualKey(a), w); });
+  [...byKey].forEach(([a, w]) => {
+    const x = w.categories.includes("ism") && istDef(a) ? ohneAl.get(dualKey(a)) : null;
+    if(!x) return;
+    if(!x.alt) x.alt = { arabic: a, german: w.german.trim() };
+    if(!x.plural && w.plural) x.plural = w.plural;
+    w.categories.forEach(c => { if(!x.categories.includes(c)) x.categories.push(c); });
+    if(w.german.split(",").length > x.german.split(",").length && !x.german.includes("(")) x.german += ` (${w.german.trim()})`;
+    byKey.delete(a);
+  });
   return (_vocabCache = [...byKey.values()]);
 }
 /* Suche: Deutsch ohne Groß/Klein und Akzente, Arabisch ohne Haraket */
@@ -230,7 +243,7 @@ function render(){
     const words = allVocabWords().filter(matchesQuery);
     html = words.length ? `<section class="glossary-group">
       <h2 class="glossary-group-title">Alle Vokabeln<span class="count">${words.length}</span></h2>
-      ${glossaryQuery ? "" : `<p class="formen-note">Namen, Stoffe (z. B. Wasser) und kleine Wörter wie „in“ haben keinen Dual und keinen Plural.</p>`}
+      ${glossaryQuery ? "" : `<p class="formen-note">Namen, Stoffe (z. B. Wasser) und kleine Wörter wie „in“ haben keinen Dual und keinen Plural. Fehlt bei einem Adjektiv der Plural, kam er im Buch nicht vor.</p>`}
       ${words.map(w => rowHtml(w)).join("")}
     </section>` : "";
     html += grammatikGroupHtml() + formenGroupHtml() + verbGroupHtml();

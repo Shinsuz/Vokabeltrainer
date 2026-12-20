@@ -191,7 +191,7 @@ module.exports = [
 // Glossar
 ["leibliche Brüder","öz kardeşler","brothers by blood"],
 ["allgemein, als Anrede","genel, hitap olarak","general, as a form of address"],
-["Weiblich","Dişil","Feminine"],
+["Weiblich Singular","Dişil tekil","Feminine singular"],
 ["Plural (Sachen)","Çoğul (eşya)","Plural (things)"],
-["Namen, Stoffe (z. B. Wasser) und kleine Wörter wie „in“ haben keinen Dual und keinen Plural.","İsimler, maddeler (ör. su) ve „içinde“ gibi küçük kelimelerin ikili ve çoğulu yoktur.","Names, substances (e.g. water) and small words like “in” have no dual and no plural."],
+["Namen, Stoffe (z. B. Wasser) und kleine Wörter wie „in“ haben keinen Dual und keinen Plural. Fehlt bei einem Adjektiv der Plural, kam er im Buch nicht vor.","İsimler, maddeler (ör. su) ve „içinde“ gibi küçük kelimelerin ikili ve çoğulu yoktur. Bir sıfatın çoğulu yazmıyorsa kitapta geçmemiştir.","Names, substances (e.g. water) and small words like “in” have no dual and no plural. If an adjective shows no plural, it did not appear in the book."],
 ];
