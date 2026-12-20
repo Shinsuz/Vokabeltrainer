@@ -564,6 +564,24 @@ function springe(){
   setTimeout(() => z.classList.remove("sofort"), 50);
 }
 window.addEventListener("hashchange", springe);
+/* Klick im Inhaltsverzeichnis: Inhalt kurz ausblenden, springen, am neuen Bereich sanft einblenden */
+const inhalt = document.querySelector(".ov-main");
+let blende = null, sprung = 0;
+document.getElementById("ov").addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if(!a || e.ctrlKey || e.metaKey || e.shiftKey || !inhalt.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  e.preventDefault();
+  const hash = a.getAttribute("href");
+  clearTimeout(sprung);
+  if(blende) blende.cancel();                       // schnell hintereinander geklickt: nur der letzte Klick zählt
+  const raus = blende = inhalt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
+  sprung = setTimeout(() => {
+    if(location.hash !== hash) history.pushState(null, "", hash);
+    springe();                                      // erst an die richtige Stelle, dann einblenden
+    blende = inhalt.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    raus.cancel();
+  }, 130);
+});
 /* Im Inhaltsverzeichnis markieren, wo man gerade liest */
 const links = new Map([...document.querySelectorAll(".ov-jump a")].map(a => [a.getAttribute("href").slice(1), a]));
 let spyWait = false;
