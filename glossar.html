@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=12"></script>
+<script src="lang-mode.js?v=13"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -82,7 +82,7 @@ function formsHtml(w){
   if(f.d) c.push(formCell(2, "Dual", f.d));
   if(f.p2) c.push(`<span class="gf gf-3"><span class="gf-l">Plural</span>${[[f.p, f.n1], [f.p2, f.n2]].map(([a, n]) =>
     `<bdi class="ar" dir="rtl">${displayArabic(a)}</bdi>${n ? `<small class="gf-nb">${n}</small>` : ""}`).join("")}</span>`);
-  else if(f.p) c.push(formCell(3, "Plural", f.p, f.pErg ? `<small class="gf-nb" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>` : ""));
+  else if(f.p) c.push(formCell(3, "Plural", f.p, f.pErg ? `<small class="gf-nb" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>` : f.pRegel ? `<small class="gf-nb">nach der Regel</small>` : ""));
   return c.length ? `<div class="gl-forms">${c.join("")}</div>` : "";
 }
 /* Übersetzung: langer Zusatz in Klammern oder nach dem Strich kleiner darunter */
