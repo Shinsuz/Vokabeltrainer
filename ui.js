@@ -357,3 +357,21 @@
     }
   }
 })();
+
+/* Sprechen-Knopf: nur sichtbar, wenn dieser Browser ihn freigeschaltet hat
+   (einmalig die Seite mit ?sprechen=an öffnen, ?sprechen=aus nimmt ihn weg).
+   Der Sprechtrainer selbst läuft nur auf dem eigenen PC (127.0.0.1) und liegt nicht im Netz. */
+(function(){
+  try{
+    const m = location.search.match(/[?&]sprechen=(an|aus)/);
+    if(m){ if(m[1] === "an") localStorage.setItem("sprechen", "1"); else localStorage.removeItem("sprechen"); }
+    if(localStorage.getItem("sprechen") !== "1") return;
+    const box = document.querySelector(".tr-topbar .nav-links");
+    if(!box || box.querySelector(".nav-sprechen")) return;
+    const a = document.createElement("a");
+    a.className = "nav-sprechen";
+    a.href = "http://127.0.0.1:8791/";
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Sprechen</span>';
+    box.appendChild(a);
+  }catch(e){}
+})();
