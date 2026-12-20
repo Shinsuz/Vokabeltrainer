@@ -106,12 +106,12 @@ module.exports = [
 ["ذَهَبَ الطَّالِبُ – Verb vorne: Fi'l + Fâ'il. الطَّالِبُ ذَهَبَ – Nomen vorne: Mubtada + Khabar (das Verb mit seinem versteckten هُوَ ist der Khabar).","ذَهَبَ الطَّالِبُ – fi'l önde: fi'l + fâ'il. الطَّالِبُ ذَهَبَ – isim önde: mubtada + khabar (gizli هُوَ'su ile fi'l khabardir).","ذَهَبَ الطَّالِبُ – verb first: fi'l + fâ'il. الطَّالِبُ ذَهَبَ – noun first: mubtada + khabar (the verb with its hidden هُوَ is the khabar)."],
 
 // 3. Hinweiswörter
-["Für den Plural von <b>Sachen und Tieren</b> nimmt man die weibliche Einzahl ({0} / {1}), für Menschen {2} / {3} (Lektion 16).","<b>Eşya ve hayvanların</b> çoğulu için dişil tekil kullanılır ({0} / {1}), insanlar için {2} / {3} (16. ders).","For the plural of <b>things and animals</b> you use the feminine singular ({0} / {1}), for people {2} / {3} (lesson 16)."],
+["Für den Plural von <b>nicht Vernunftbegabten</b> (Sachen, Tiere) nimmt man die weibliche Einzahl ({0} / {1}), für Vernunftbegabte (Menschen) {2} / {3} (Lektion 16).","<b>Akıl sahibi olmayanların</b> (eşya, hayvanlar) çoğulu için dişil tekil kullanılır ({0} / {1}), akıl sahipleri (insanlar) için {2} / {3} (16. ders).","For the plural of <b>non-rational nouns</b> (things, animals) you use the feminine singular ({0} / {1}), for rational ones (humans) {2} / {3} (lesson 16)."],
 ["nah: dies","yakın: bu","near: this"],
 ["fern: jenes","uzak: şu","far: that"],
 ["Beispiel","Örnek","Example"],
-["Plural (Menschen)","Çoğul (insanlar)","Plural (people)"],
-["Plural (Sachen)","Çoğul (eşyalar)","Plural (things)"],
+["Plural (vernunftbegabt)","Çoğul (akıl sahibi)","Plural (rational)"],
+["Plural (nicht vernunftbegabt)","Çoğul (akıl sahibi olmayan)","Plural (non-rational)"],
 ["Dies ist ein Buch. (ganzer Satz)","Bu bir kitap. (tam cümle)","This is a book. (complete sentence)"],
 ["dieses Buch – noch kein Satz (Lektion 8)","bu kitap – henüz cümle değil (8. ders)","this book – not yet a sentence (lesson 8)"],
 ["Dieses Buch ist neu.","Bu kitap yeni.","This book is new."],

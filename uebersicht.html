@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
-<script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=14"></script>
+<script src="theme-mode.js?v=3"></script>
+<script src="lang-mode.js?v=15"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=30">
+<link rel="stylesheet" href="theme.css?v=31">
 <script src="vocab.js"></script>
 <script src="main.js"></script>
 <script src="i18n-data.js?v=7"></script>
@@ -300,12 +300,12 @@ html.push(sec("fail", "Fi'l & Fâ'il: der Verbalsatz", "الْفِعْلُ وَ�
 
 /* ---------- 3. Hinweiswörter ---------- */
 html.push(sec("hinweis", "Hinweiswörter", "أَسْمَاءُ الْإِشَارَةِ",
-  T("Für den Plural von <b>Sachen und Tieren</b> nimmt man die weibliche Einzahl ({0} / {1}), für Menschen {2} / {3} (Lektion 16).", ar("هَذِهِ"), ar("تِلْكَ"), ar("هَؤُلَاءِ"), ar("أُولَئِكَ")),
+  T("Für den Plural von <b>nicht Vernunftbegabten</b> (Sachen, Tiere) nimmt man die weibliche Einzahl ({0} / {1}), für Vernunftbegabte (Menschen) {2} / {3} (Lektion 16).", ar("هَذِهِ"), ar("تِلْكَ"), ar("هَؤُلَاءِ"), ar("أُولَئِكَ")),
   `<div class="ov-scroll"><table class="ov-table"><thead><tr><th></th><th>nah: dies</th><th>fern: jenes</th><th>Beispiel</th></tr></thead><tbody>
     <tr><td class="p">männlich</td><td>${ar("هَذَا")}</td><td>${ar("ذَلِكَ")}</td><td>${ar("هَذَا بَيْتٌ وَذَلِكَ مَسْجِدٌ")}</td></tr>
     <tr><td class="p">weiblich</td><td>${ar("هَذِهِ")}</td><td>${ar("تِلْكَ")}</td><td>${ar("هَذِهِ سَاعَةٌ وَتِلْكَ سَيَّارَةٌ")}</td></tr>
-    <tr><td class="p">Plural (Menschen)</td><td>${ar("هَؤُلَاءِ")}</td><td>${ar("أُولَئِكَ")}</td><td>${ar("هَؤُلَاءِ طُلَّابٌ وَأُولَئِكَ مُدَرِّسُونَ")}</td></tr>
-    <tr><td class="p">Plural (Sachen)</td><td>${ar("هَذِهِ")}</td><td>${ar("تِلْكَ")}</td><td>${ar("هَذِهِ كُتُبٌ جَدِيدَةٌ")}</td></tr>
+    <tr><td class="p">Plural (vernunftbegabt)</td><td>${ar("هَؤُلَاءِ")}</td><td>${ar("أُولَئِكَ")}</td><td>${ar("هَؤُلَاءِ طُلَّابٌ وَأُولَئِكَ مُدَرِّسُونَ")}</td></tr>
+    <tr><td class="p">Plural (nicht vernunftbegabt)</td><td>${ar("هَذِهِ")}</td><td>${ar("تِلْكَ")}</td><td>${ar("هَذِهِ كُتُبٌ جَدِيدَةٌ")}</td></tr>
     <tr><td class="p">Dual (Lektion 18)</td><td>${ar("هَذَانِ / هَاتَانِ")}</td><td>–</td><td>${ar("هَذَانِ كِتَابَانِ، هَاتَانِ سَيَّارَتَانِ")}</td></tr>
   </tbody></table></div>
   <ul class="ov-ex">
@@ -317,9 +317,9 @@ html.push(sec("hinweis", "Hinweiswörter", "أَسْمَاءُ الْإِشَا�
 /* ---------- 4. Fälle ---------- */
 html.push(sec("faelle", "Fälle & Endungen", "الْإِعْرَابُ",
   "Die Endung zeigt die Aufgabe des Wortes im Satz. Mit ال nur ein Vokal, ohne ال mit Tanwîn.",
-  `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Fall</th><th>mit ال</th><th>ohne ال</th><th>Wann?</th></tr></thead><tbody>
+  `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>Fall</th><th>mit ال</th><th>ohne ال</th><th>Wann? (Beispiele)</th></tr></thead><tbody>
     <tr><td class="p">marfû'<small>Nominativ</small></td><td>${ar("الْبَيْتُ")}</td><td>${ar("بَيْتٌ")}</td><td style="text-align:left">Mubtada, Khabar, Fa'il: ${ar("الْبَيْتُ جَدِيدٌ")}</td></tr>
-    <tr><td class="p">majrûr<small>Genitiv</small></td><td>${ar("الْبَيْتِ")}</td><td>${ar("بَيْتٍ")}</td><td style="text-align:left">nach Präposition, Mudâf ilaihi: ${ar("فِي الْبَيْتِ")}، ${ar("بَابُ الْبَيْتِ")}</td></tr>
+    <tr><td class="p">majrûr<small>Genitiv</small></td><td>${ar("الْبَيْتِ")}</td><td>${ar("بَيْتٍ")}</td><td style="text-align:left"><span>nach Harf al-Jarr (Präposition):</span> ${ar("فِي الْبَيْتِ")}<br><span>als Mudâf ilaihi:</span> ${ar("بَابُ الْبَيْتِ")}</td></tr>
     <tr><td class="p">mansûb<small>Akkusativ</small></td><td>${ar("الْبَيْتَ")}</td><td>${ar("بَيْتًا")}</td><td style="text-align:left">Zarf, Objekt: ${ar("أَمَامَ الْبَيْتِ")}، ${ar("أُحِبُّ الْمُدَرِّسَ")}</td></tr>
   </tbody></table></div>
   ${cards([
@@ -342,8 +342,21 @@ html.push(sec("mabni", "Mu'rab & Mabnī", "الْمُعْرَبُ وَالْمَ
     ["فِي، عَلَى، مِنْ، إِلَى", "Präpositionen"],
     ["ذَهَبَ", "Verben in der Vergangenheit"]])
   + cards([
-    ["Mahall: der Platz im Satz", "Ein mabnī-Wort hat trotzdem eine Aufgabe. In هَذَا كِتَابٌ ist هَذَا das Mubtada, also mahallan marfû'."],
-    ["Angehängte Pronomen", "Am Nomen oder nach einer Präposition: mahallan majrûr (كِتَابُهُ، لَهُ). Als Objekt am Verb: mahallan mansûb (أُحِبُّهُ). Als Fâ'il am Verb: mahallan marfû' (ذَهَبْتُ)."],
+    ["Aufgabe im Satz", "Auch ein mabnī-Wort hat im Satz eine Aufgabe. Das steht im Bereich „Mahallan“."]])
+  + ERG));
+
+/* ---------- Mahallan (Lektion 11, Unterricht des Lehrers) ---------- */
+html.push(sec("mahall", "Mahallan: der Platz im Satz", "فِي مَحَلِّ رَفْعٍ، جَرٍّ، نَصْبٍ",
+  X("Ein mabnī-Wort kann seine Endung nicht ändern. Es steht aber trotzdem an der Stelle von marfû', majrûr oder mansûb. Dann sagt man „mahallan“ dazu."),
+  tab(["", "Wann?", "Beispiel", "mabnī-Wort"], [
+    ["mahallan marfû'", "als Mubtada", "هَذَا كِتَابٌ", "*هَذَا"],
+    ["", "als Fâ'il am Verb", "ذَهَبْتُ", "*ـتُ"],
+    ["mahallan majrûr", "nach Harf al-Jarr (Präposition)", "لَهُ أَخٌ", "*ـهُ"],
+    ["", "als Mudâf ilaihi", "كِتَابُهُ جَدِيدٌ", "*ـهُ"],
+    ["mahallan mansûb", "als Objekt am Verb", "أُحِبُّهُ", "*ـهُ"],
+    ["", "an der Stelle eines Zarf", "الْكِتَابُ هُنَا", "*هُنَا"]])
+  + cards([
+    ["So findest du es heraus", "Setz in Gedanken ein mu'rab-Wort ein: Aus هَذَا جَدِيدٌ wird الْبَيْتُ جَدِيدٌ. Dort steht ein Damma, also ist هَذَا mahallan marfû'."],
     ["Ohne Mahall", "Präpositionen und Verben in der Vergangenheit haben keinen Platz in einem Fall. Sie werden im Trainer deshalb nicht danach abgefragt."]])
   + ERG));
 
@@ -364,7 +377,7 @@ html.push(sec("idafa", "Idâfa: Wem gehört es?", "الْإِضَافَةُ",
 
 /* ---------- Präpositionen ---------- */
 html.push(sec("praep", "Präpositionen", "حُرُوفُ الْجَرِّ",
-  X("Nach einer Präposition steht das Nomen immer im Genitiv (majrûr, Kasra)."),
+  X("Nach einer Präposition (Harf al-Jarr) steht das Nomen immer im Genitiv (majrûr, Kasra)."),
   tab(["Präposition", "Bedeutung", "Beispiel", "Übersetzung"], [
     ["فِي", "in", "فِي الْبَيْتِ", "in dem Haus"],
     ["عَلَى", "auf", "عَلَى الْمَكْتَبِ", "auf dem Schreibtisch"],
@@ -386,8 +399,8 @@ html.push(sec("adjektiv", "Adjektiv (Na't)", "النَّعْتُ",
     ["Bestimmtheit", "مُدَرِّسٌ جَدِيدٌ", "*الْمُدَرِّسُ الْجَدِيدُ"],
     ["Fall", "الْبَيْتُ الْجَدِيدُ", "*فِي الْبَيْتِ الْجَدِيدِ"],
     ["Zahl: zwei", "طَالِبٌ جَدِيدٌ", "*طَالِبَانِ جَدِيدَانِ"],
-    ["Zahl: Menschen ab drei", "طَالِبٌ جَدِيدٌ", "*طُلَّابٌ جُدُدٌ"],
-    ["Zahl: Sachen ab drei", "كِتَابٌ جَدِيدٌ", "*كُتُبٌ جَدِيدَةٌ"]])
+    ["Zahl: Vernunftbegabte ab drei", "طَالِبٌ جَدِيدٌ", "*طُلَّابٌ جُدُدٌ"],
+    ["Zahl: nicht Vernunftbegabte ab drei", "كِتَابٌ جَدِيدٌ", "*كُتُبٌ جَدِيدَةٌ"]])
   + cards([
     ["Beschreibung oder ganzer Satz?", "الْبَيْتُ الْجَدِيدُ heißt „das neue Haus“. الْبَيْتُ جَدِيدٌ heißt „Das Haus ist neu“. Der Unterschied ist nur das ال am Adjektiv."],
     ["Adjektive auf ـَانُ", "Sie haben kein Tanwîn: كَسْلَانُ (faul), جَوْعَانُ (hungrig), عَطْشَانُ (durstig), غَضْبَانُ (ärgerlich), مَلْآنُ (voll)."],
@@ -461,17 +474,17 @@ html.push(sec("plural", "Männlich, weiblich & Plural", "الْمُذَكَّر�
     ["Körperteile", "Doppelte sind meistens weiblich, auch ohne ة: يَدٌ، رِجْلٌ، عَيْنٌ، أُذُنٌ. Einzelne sind männlich: رَأْسٌ، أَنْفٌ، فَمٌ، وَجْهٌ."]])}`));
 
 /* ---------- Menschen oder Sachen ---------- */
-html.push(sec("sachen", "Plural: Menschen oder Sachen?", "الْعَاقِلُ وَغَيْرُ الْعَاقِلِ",
-  X("In der Einzahl gibt es keinen Unterschied. Im Plural schon: Menschen bleiben Plural, Sachen und Tiere werden wie eine einzelne Frau behandelt (weibliche Einzahl)."),
-  tab(["", "Menschen", "Sachen und Tiere"], [
+html.push(sec("sachen", "Plural: vernunftbegabt oder nicht?", "الْعَاقِلُ وَغَيْرُ الْعَاقِلِ",
+  X("Man unterscheidet vernunftbegabt, rational (Menschen) und nicht vernunftbegabt, irrational (Sachen, Tiere, Begriffe). In der Einzahl gibt es keinen Unterschied. Im Plural schon: Vernunftbegabte bleiben Plural, nicht Vernunftbegabte werden wie die weibliche Einzahl behandelt."),
+  tab(["", "عَاقِلٌ – vernunftbegabt", "غَيْرُ عَاقِلٍ – nicht vernunftbegabt"], [
     ["diese", "هَؤُلَاءِ طُلَّابٌ", "*هَذِهِ كُتُبٌ"],
     ["jene", "أُولَئِكَ الرِّجَالُ", "*تِلْكَ سَيَّارَاتٌ"],
-    ["sie", "هُمْ صِغَارٌ", "*هِيَ صَغِيرَةٌ"],
+    ["sie (Pl.)", "هُمْ صِغَارٌ", "*هِيَ صَغِيرَةٌ"],
     ["Adjektiv", "طُلَّابٌ جُدُدٌ", "*كُتُبٌ جَدِيدَةٌ"],
     ["Verb", "الطُّلَّابُ خَرَجُوا", "*الْكِلَابُ خَرَجَتْ"]])
   + cards([
-    ["So gehst du vor", "Frag dich zuerst: Sind es Menschen? Wenn nein, nimm im Plural immer die weibliche Einzahl: هَذِهِ، تِلْكَ، هِيَ und Adjektiv mit ة."],
-    ["Tiere zählen zu den Sachen", "هَذِهِ الْحُمُرُ لِلْفَلَّاحِ – Diese Esel gehören dem Bauern."]])));
+    ["So gehst du vor", "Frag dich zuerst: Ist es عَاقِلٌ (vernunftbegabt)? Wenn nein, nimm im Plural immer die weibliche Einzahl: هَذِهِ، تِلْكَ، هِيَ und Adjektiv mit ة."],
+    ["Tiere sind غَيْرُ عَاقِلٍ", "هَذِهِ الْحُمُرُ لِلْفَلَّاحِ – Diese Esel gehören dem Bauern."]])));
 
 /* ---------- 7b. Dual (Daten: DUAL_FORMEN in vocab.js) ---------- */
 const vgl = [
@@ -526,9 +539,9 @@ html.push(sec("regeln", "Nachschlagen: alle Regeln nach Lektion", "الْقَو�
 const GRUPPEN = [
   ["Grundlagen", [["artikel","Artikel & Tanwîn"],["aussprache","Aussprache"],["hinweis","Hinweiswörter"],["frage","Fragewörter"]]],
   ["Satzbau", [["nominal","Mubtada & Khabar"],["fail","Fi'l & Fâ'il"],["idafa","Idâfa"],["praep","Präpositionen"],["zarf","Zarf"],["adjektiv","Adjektiv"],["relativ","Relativsatz"]]],
-  ["Fälle", [["faelle","Fälle & Endungen"],["mabni","Mu'rab & Mabnī"]]],
+  ["Fälle", [["faelle","Fälle & Endungen"],["mabni","Mu'rab & Mabnī"],["mahall","Mahallan"]]],
   ["Person & Verb", [["pronomen","Pronomen & Endungen"],["verben","Verben"]]],
-  ["Ein, zwei, viele", [["plural","m/w & Plural"],["sachen","Menschen oder Sachen?"],["dual","Dual"],["kam","كَمْ"]]],
+  ["Ein, zwei, viele", [["plural","m/w & Plural"],["sachen","Vernunftbegabt oder nicht?"],["dual","Dual"],["kam","كَمْ"]]],
   ["Nachschlagen", [["regeln","Alle Regeln"]]]
 ];
 const byId = {};
@@ -544,7 +557,11 @@ stellen();
 breit.addEventListener("change", stellen);
 function springe(){
   const z = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if(z){ if(z.matches(".ov-sec")) z.open = true; z.scrollIntoView(); }
+  if(!z) return;
+  /* beim Sprung sofort öffnen: während des Aufklappens wäre die Seite noch zu kurz zum Scrollen */
+  if(z.matches(".ov-sec")){ z.classList.add("sofort"); z.open = true; }
+  z.scrollIntoView();
+  setTimeout(() => z.classList.remove("sofort"), 50);
 }
 window.addEventListener("hashchange", springe);
 /* Im Inhaltsverzeichnis markieren, wo man gerade liest */
@@ -581,6 +598,6 @@ window.addEventListener("afterprint", () => { printOpen.forEach(d => d.open = fa
 /* Die Bereiche entstehen erst hier – ein Link wie uebersicht.html#dual muss danach noch springen */
 springe();
 </script>
-<script src="ui.js?v=13"></script>
+<script src="ui.js?v=14"></script>
 </body>
 </html>

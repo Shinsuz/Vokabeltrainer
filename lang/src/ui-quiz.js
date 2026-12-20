@@ -102,10 +102,10 @@ module.exports = [
 ["{0}: {1}.","{0}: {1}.","{0}: {1}."],
 ["nah, männlich Einzahl","yakın, eril tekil","near, masculine singular"],
 ["fern, männlich Einzahl","uzak, eril tekil","far, masculine singular"],
-["nah, weiblich Einzahl – auch für den Plural von Sachen","yakın, dişil tekil – eşyaların çoğulu için de","near, feminine singular – also for the plural of things"],
-["fern, weiblich Einzahl – auch für den Plural von Sachen","uzak, dişil tekil – eşyaların çoğulu için de","far, feminine singular – also for the plural of things"],
-["nah, Plural von Menschen","yakın, insanların çoğulu","near, plural of people"],
-["fern, Plural von Menschen","uzak, insanların çoğulu","far, plural of people"],
+["nah, weiblich Einzahl – auch für den Plural von nicht Vernunftbegabtem","yakın, dişil tekil – akıl sahibi olmayanların çoğulu için de","near, feminine singular – also for the plural of non-rational nouns"],
+["fern, weiblich Einzahl – auch für den Plural von nicht Vernunftbegabtem","uzak, dişil tekil – akıl sahibi olmayanların çoğulu için de","far, feminine singular – also for the plural of non-rational nouns"],
+["nah, Plural von Vernunftbegabten","yakın, akıl sahiplerinin çoğulu","near, plural of rational beings"],
+["fern, Plural von Vernunftbegabten","uzak, akıl sahiplerinin çoğulu","far, plural of rational beings"],
 ["{0}<br><small>{1}</small><br>Welche Form passt?","{0}<br><small>{1}</small><br>Hangi şekil uyar?","{0}<br><small>{1}</small><br>Which form fits?"],
 
 // Sonnen- & Mondbuchstaben

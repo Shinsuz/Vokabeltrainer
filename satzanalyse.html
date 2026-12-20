@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
-<script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=14"></script>
+<script src="theme-mode.js?v=3"></script>
+<script src="lang-mode.js?v=15"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=30">
+<link rel="stylesheet" href="theme.css?v=31">
 <script src="main.js"></script>
 <script src="vocab.js"></script>
 <script src="plural-saetze.js"></script>
@@ -515,7 +515,7 @@ function aqlItems(key){
 }
 /* Hinweiswörter: im Satz fehlt das Hinweiswort */
 const DEMS = ["هَذَا", "هَذِهِ", "ذَلِكَ", "تِلْكَ", "هَؤُلَاءِ", "أُولَئِكَ", "هَذَانِ", "هَاتَانِ"];
-const DEM_WHY = { "هَذَا": "nah, männlich Einzahl", "هَذِهِ": "nah, weiblich Einzahl – auch für den Plural von Sachen", "ذَلِكَ": "fern, männlich Einzahl", "تِلْكَ": "fern, weiblich Einzahl – auch für den Plural von Sachen", "هَؤُلَاءِ": "nah, Plural von Menschen", "أُولَئِكَ": "fern, Plural von Menschen", "هَذَانِ": "nah, Dual männlich (zwei)", "هَاتَانِ": "nah, Dual weiblich (zwei)" };
+const DEM_WHY = { "هَذَا": "nah, männlich Einzahl", "هَذِهِ": "nah, weiblich Einzahl – auch für den Plural von nicht Vernunftbegabtem", "ذَلِكَ": "fern, männlich Einzahl", "تِلْكَ": "fern, weiblich Einzahl – auch für den Plural von nicht Vernunftbegabtem", "هَؤُلَاءِ": "nah, Plural von Vernunftbegabten", "أُولَئِكَ": "fern, Plural von Vernunftbegabten", "هَذَانِ": "nah, Dual männlich (zwei)", "هَاتَانِ": "nah, Dual weiblich (zwei)" };
 function hinweisItems(key){
   const items = [], seen = new Set();
   allSentences().forEach(sn => {
@@ -2201,6 +2201,6 @@ window.addEventListener("scroll", () => { if(window.scrollX) window.scrollTo(0, 
 
 </script>
 <script src="harakat-mode.js?v=3"></script>
-<script src="ui.js?v=13"></script>
+<script src="ui.js?v=14"></script>
 </body>
 </html>

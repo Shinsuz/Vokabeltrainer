@@ -1719,12 +1719,12 @@ const SATZANALYSE = {
       },
       {
         term: "Plural von Vernunftbegabtem = Plural",
-        explanation: "Auf den Plural von Menschen weist man mit Plural-Wörtern hin (هَؤُلَاءِ, أُولَئِكَ, هُمْ): هَذَا طَالِبٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ.",
+        explanation: "Auf den Plural von Vernunftbegabten (Menschen) weist man mit Plural-Wörtern hin (هَؤُلَاءِ, أُولَئِكَ, هُمْ): هَذَا طَالِبٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ.",
         quelle: "Lektion 16, Punkt 1, S. 58"
       },
       {
         term: "Plural von Nicht-Vernunftbegabtem = weiblicher Singular",
-        explanation: "Der Plural von Sachen und Tieren wird wie ein weiblicher Singular behandelt (هَذِهِ, تِلْكَ, هِيَ, Adjektiv mit ـة): هَذَا كِتَابٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ. Ebenso: هَذِهِ بُيُوتٌ، تِلْكَ سَيَّارَاتٌ.",
+        explanation: "Der Plural von nicht Vernunftbegabtem (Sachen, Tiere) wird wie ein weiblicher Singular behandelt (هَذِهِ, تِلْكَ, هِيَ, Adjektiv mit ـة): هَذَا كِتَابٌ جَدِيدٌ. هُوَ صَغِيرٌ. ← هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ. Ebenso: هَذِهِ بُيُوتٌ، تِلْكَ سَيَّارَاتٌ.",
         quelle: "Lektion 16, Punkt 1, S. 58"
       },
       {
@@ -1765,7 +1765,7 @@ const SATZANALYSE = {
       },
       {
         type: "tf",
-        statement: "Der Plural von Sachen und Tieren wird wie ein weiblicher Singular behandelt.",
+        statement: "Der Plural von nicht Vernunftbegabtem (Sachen, Tiere) wird wie ein weiblicher Singular behandelt.",
         correct: true
       },
       {
@@ -1810,7 +1810,7 @@ const SATZANALYSE = {
     concepts: [
       {
         term: "Fortsetzung von Lektion 16",
-        explanation: "Lektion 17 bringt keine neuen Strukturen, sondern übt Lektion 16: Der Plural von Sachen und Tieren wird wie ein weiblicher Singular behandelt – أَبْوَابُ الْمَسْجِدِ مَفْتُوحَةٌ (Die Türen der Moschee sind offen), النُّجُومُ جَمِيلَةٌ (Die Sterne sind schön), هَذِهِ الدُّرُوسُ سَهْلَةٌ (Diese Lektionen sind leicht), تِلْكَ السُّرُرُ مَكْسُورَةٌ (Jene Betten sind kaputt).",
+        explanation: "Lektion 17 bringt keine neuen Strukturen, sondern übt Lektion 16: Der Plural von nicht Vernunftbegabtem (Sachen, Tiere) wird wie ein weiblicher Singular behandelt – أَبْوَابُ الْمَسْجِدِ مَفْتُوحَةٌ (Die Türen der Moschee sind offen), النُّجُومُ جَمِيلَةٌ (Die Sterne sind schön), هَذِهِ الدُّرُوسُ سَهْلَةٌ (Diese Lektionen sind leicht), تِلْكَ السُّرُرُ مَكْسُورَةٌ (Jene Betten sind kaputt).",
         quelle: "Lektion 17, S. 60"
       },
       {
@@ -1819,8 +1819,8 @@ const SATZANALYSE = {
         quelle: "Lektion 17, S. 60"
       },
       {
-        term: "Plural von Menschen bleibt Plural",
-        explanation: "Bei Menschen gilt weiter der Plural: هَذَا طَالِبٌ جَدِيدٌ ← هَؤُلَاءِ طُلَّابٌ جُدُدٌ، ذَلِكَ الرَّجُلُ تَاجِرٌ كَبِيرٌ ← أُولَئِكَ الرِّجَالُ تُجَّارٌ كِبَارٌ. Bei Sachen: هَذِهِ سَاعَةٌ رَخِيصَةٌ ← هَذِهِ سَاعَاتٌ رَخِيصَةٌ.",
+        term: "Plural von Vernunftbegabtem bleibt Plural",
+        explanation: "Bei Vernunftbegabten (Menschen) gilt weiter der Plural: هَذَا طَالِبٌ جَدِيدٌ ← هَؤُلَاءِ طُلَّابٌ جُدُدٌ، ذَلِكَ الرَّجُلُ تَاجِرٌ كَبِيرٌ ← أُولَئِكَ الرِّجَالُ تُجَّارٌ كِبَارٌ. Bei nicht Vernunftbegabtem (Sachen): هَذِهِ سَاعَةٌ رَخِيصَةٌ ← هَذِهِ سَاعَاتٌ رَخِيصَةٌ.",
         quelle: "Lektion 17, Übung 2 – Beispiele aus der Übung"
       }
     ],
@@ -1842,7 +1842,7 @@ const SATZANALYSE = {
         correct: "<span class='ar'>هَؤُلَاءِ طُلَّابٌ جُدُدٌ</span>" },
       { type: "tf", statement: "<span class='ar'>حُمُرٌ</span> und <span class='ar'>حَمِيرٌ</span> sind beide richtige Plurale von <span class='ar'>حِمَارٌ</span>.", correct: true },
       { type: "tf", statement: "Man sagt <span class='ar'>هَؤُلَاءِ الْقُمْصَانُ</span> (diese Hemden).", correct: false,
-        explanation: "Hemden sind Sachen – ihr Plural wird wie ein weiblicher Singular behandelt: هَذِهِ الْقُمْصَانُ." }
+        explanation: "Hemden sind nicht vernunftbegabt (غَيْرُ عَاقِلٍ) – ihr Plural wird wie ein weiblicher Singular behandelt: هَذِهِ الْقُمْصَانُ." }
     ],
     sentences: [
       { words: [{text:"أَبْوَابُ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"الْمَسْجِدِ", tags:{1:"Mubtada",2:"Mudaf ilaihi"}}, {text:"مَفْتُوحَةٌ", tags:{1:"Khabar"}, blank:{options:["مَفْتُوحٌ","مَفْتُوحَةٌ","مَفْتُوحُونَ"]}}], translation: "Die Türen der Moschee sind offen." },
@@ -2148,7 +2148,7 @@ Object.assign(GRAMMATIK_THEMEN, {
     concepts: [["13", 0], ["13", 1], ["13", 2], ["13", 3], ["13", 4], ["13", 13], ["16", 4], ["17", 1], ["18", 0], ["18", 8], ["18", 6], ["18", 7]]
   },
   aql: {
-    label: "Plural: Menschen vs. Sachen (عَاقِل)",
+    label: "Plural: vernunftbegabt oder nicht (عَاقِلٌ / غَيْرُ عَاقِلٍ)",
     derived: "aql",
     concepts: [["16", 0], ["16", 1], ["16", 2], ["16", 3], ["17", 0], ["17", 2], ["13", 5], ["13", 6]]
   },

@@ -85,7 +85,7 @@ module.exports = [
 ["In أَيْنَ الْبَيْتُ؟ oder الْكِتَابُ هُنَا steht das mabnī-Wort an der Stelle eines Zarf – es ist deshalb mahallan mansûb (فِي مَحَلِّ نَصْبٍ), nicht marfû'.","أَيْنَ الْبَيْتُ؟ veya الْكِتَابُ هُنَا cümlesinde mabnī kelime bir zarfın yerindedir – bu yüzden marfû' değil, mahallan mansûbdur (فِي مَحَلِّ نَصْبٍ).","In أَيْنَ الْبَيْتُ؟ or الْكِتَابُ هُنَا the mabnī word stands in the place of a zarf – it is therefore mahallan mansûb (فِي مَحَلِّ نَصْبٍ), not marfû'."],
 ["Bestimmt & unbestimmt (ال / Tanwîn)","Belirli & belirsiz (ال / tanwîn)","Definite & indefinite (ال / tanwîn)"],
 ["Einzahl & Mehrzahl (gesund / gebrochen)","Tekil & çoğul (sâlim / mükesser)","Singular & plural (sound / broken)"],
-["Plural: Menschen vs. Sachen (عَاقِل)","Çoğul: insanlar ve eşyalar (عَاقِل)","Plural: people vs. things (عَاقِل)"],
+["Plural: vernunftbegabt oder nicht (عَاقِلٌ / غَيْرُ عَاقِلٍ)", "Çoğul: akıl sahibi mi, değil mi (عَاقِلٌ / غَيْرُ عَاقِلٍ)", "Plural: rational or non-rational (عَاقِلٌ / غَيْرُ عَاقِلٍ)"],
 ["Hinweiswörter (هَذَا، ذَلِكَ …)","İşaret isimleri (هَذَا، ذَلِكَ …)","Demonstratives (هَذَا، ذَلِكَ …)"],
 ["Pronomen & Endungen (ـكَ، ـهُ، ـنَا …)","Zamirler & ekler (ـكَ، ـهُ، ـنَا …)","Pronouns & endings (ـكَ، ـهُ، ـنَا …)"],
 ["Relativsatz (الَّذِي / الَّتِي)","İsm-i mevsûl (الَّذِي / الَّتِي)","Relative clause (الَّذِي / الَّتِي)"],

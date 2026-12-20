@@ -120,7 +120,8 @@
     else el.parentNode.insertBefore(tip, el.previousElementSibling && el.previousElementSibling.classList.contains("ctl-label") ? el.previousElementSibling : el);
     tip.querySelector(".tip-ok").addEventListener("click", () => {
       try{ localStorage.setItem(key, "1"); }catch(e){}
-      tip.remove();
+      tip.classList.add("weg");            // kurz ausblenden, dann entfernen
+      setTimeout(() => tip.remove(), 200);
     });
   });
 

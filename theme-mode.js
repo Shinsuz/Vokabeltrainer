@@ -45,7 +45,11 @@
     b.type = "button";
     b.id = "theme-toggle";
     b.className = "icon-btn theme-toggle";
-    b.addEventListener("click", function(){ window.ThemeMode.toggle(); });
+    b.addEventListener("click", function(){
+      /* Hell/Dunkel weich überblenden, wo der Browser das kann */
+      if(document.startViewTransition && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(function(){ window.ThemeMode.toggle(); }).ready.catch(function(){});
+      else window.ThemeMode.toggle();
+    });
     bar.appendChild(b);
     syncBtn();
   }
