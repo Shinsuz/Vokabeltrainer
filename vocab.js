@@ -995,10 +995,16 @@ function defOf(s){
   return (/^[\u062a\u062b\u062f-\u0638\u0644\u0646]/.test(x) ? "\u0627\u0644" + x[0] + "\u0651" : "\u0627\u0644\u0652" + x[0]) + x.slice(1);
 }
 const _plusByKey = new Map(Object.entries(FORMEN_PLUS).map(([k, v]) => [dualKey(k), { s: k, ...v }]));
-/* Wörter mit zwei Pluralen aus dem Buch: p2 = zweite Form, n1/n2 = wann welche (optional) */
+/* Wörter mit zwei Pluralen: p2 = zweite Form, n1/n2 = wann welche (optional).
+   Esel und Bruder aus dem Buch; die weiblichen Wörter haben laut Wörterbuch (Wiktionary) auch die regelmäßige Form */
 const ZWEI_PLURALE = {
   "حِمَارٌ": { p2: "حَمِيرٌ" },
-  "أَخٌ": { p2: "إِخْوَانٌ", n1: "leibliche Brüder", n2: "allgemein, als Anrede" }
+  "أَخٌ": { p2: "إِخْوَانٌ", n1: "leibliche Brüder", n2: "allgemein, als Anrede" },
+  "مَدْرَسَةٌ": { p2: "مَدْرَسَاتٌ", n1: "üblich, nicht aus dem Buch", n2: "nach der Regel" },
+  "غُرْفَةٌ": { p2: "غُرْفَاتٌ", n1: "üblich, nicht aus dem Buch", n2: "nach der Regel" },
+  "مِلْعَقَةٌ": { p2: "مِلْعَقَاتٌ", n1: "üblich, nicht aus dem Buch", n2: "nach der Regel" },
+  "مِرْوَحَةٌ": { p2: "مِرْوَحَاتٌ", n1: "üblich, nicht aus dem Buch", n2: "nach der Regel" },
+  "نَاقَةٌ": { p2: "نَاقَاتٌ", n1: "üblich, nicht aus dem Buch", n2: "nach der Regel" }
 };
 const _zweiByKey = new Map(Object.entries(ZWEI_PLURALE).map(([k, v]) => [dualKey(k), v]));
 function zweiterPlural(w){ return (w && w.plural && _zweiByKey.get(dualKey(w.arabic))) || null; }
@@ -1032,7 +1038,7 @@ function wortFormen(w){
   }
   if(!p || !indef) return { art: "nomen", zweit: w.alt ? w.alt.arabic : null, zweitDe: w.alt ? w.alt.german : null, isDef };
   return { art: "nomen", isDef, zweit: isDef ? indef : (w.alt ? w.alt.arabic : defOf(a)), zweitDe: w.alt ? w.alt.german : null,
-    d: (dual && dual.d) || (plus && plus.d) || dualOf(indef), p, pErg, ...(zweiterPlural(w) || {}) };
+    d: (dual && dual.d) || (plus && plus.d) || dualOf(indef), p, pErg, ...(_zweiByKey.get(dualKey(indef)) || {}) };
 }
 /* Ergibt sich die Mehrzahl aus der Regel des Buchs? بَقَرَةٌ → بَقَرَاتٌ, مُدِيرٌ → مُدِيرُونَ – dann keine Markierung */
 function regelPlural(s, p){

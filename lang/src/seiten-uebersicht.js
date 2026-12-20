@@ -189,6 +189,8 @@ module.exports = [
 ["Wie viele Autos? (auf ة, kein Alif)","Kaç araba? (ة ile biter, elif yok)","How many cars? (ends in ة, no alif)"],
 ["Wie viele Brüder hast du? – Ich habe zwei Brüder.","Kaç erkek kardeşin var? – İki erkek kardeşim var.","How many brothers do you have? – I have two brothers."],
 // Glossar
+["üblich, nicht aus dem Buch","yaygın, kitapta yok","usual, not from the book"],
+["nach der Regel","kurala göre","by the rule"],
 ["leibliche Brüder","öz kardeşler","brothers by blood"],
 ["allgemein, als Anrede","genel, hitap olarak","general, as a form of address"],
 ["Weiblich Singular","Dişil tekil","Feminine singular"],
