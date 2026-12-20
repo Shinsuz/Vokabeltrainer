@@ -1002,6 +1002,15 @@ function defOf(s){
   return (/^[\u062a\u062b\u062f-\u0638\u0644\u0646]/.test(x) ? "\u0627\u0644" + x[0] + "\u0651" : "\u0627\u0644\u0652" + x[0]) + x.slice(1);
 }
 const _plusByKey = new Map(Object.entries(FORMEN_PLUS).map(([k, v]) => [dualKey(k), { s: k, ...v }]));
+/* Wörter mit zwei Pluralen aus dem Buch: p2 = zweite Form, n1/n2 = wann welche (optional) */
+const ZWEI_PLURALE = {
+  "حِمَارٌ": { p2: "حَمِيرٌ" },
+  "أَخٌ": { p2: "إِخْوَانٌ", n1: "leibliche Brüder", n2: "allgemein, als Anrede" }
+};
+const _zweiByKey = new Map(Object.entries(ZWEI_PLURALE).map(([k, v]) => [dualKey(k), v]));
+function zweiterPlural(w){ return (w && w.plural && _zweiByKey.get(dualKey(w.arabic))) || null; }
+/* Mehrzahl zum Anzeigen: beide Formen mit „/“, wenn es zwei gibt */
+function pluralText(w){ const z = zweiterPlural(w); return z ? w.plural + " / " + z.p2 : w.plural; }
 /* Liefert { art, zweit, zweitDe, d, p, pErg, e } – nur was es gibt. art: "nomen" | "adjektiv" | "sonst" */
 function wortFormen(w){
   const cats = w.categories || [], a = w.arabic.trim();
@@ -1029,7 +1038,7 @@ function wortFormen(w){
   }
   if(!p || !indef) return { art: "nomen", zweit: w.alt ? w.alt.arabic : null, zweitDe: w.alt ? w.alt.german : null, isDef };
   return { art: "nomen", isDef, zweit: isDef ? indef : (w.alt ? w.alt.arabic : defOf(a)), zweitDe: w.alt ? w.alt.german : null,
-    d: (dual && dual.d) || (plus && plus.d) || dualOf(indef), p, pErg };
+    d: (dual && dual.d) || (plus && plus.d) || dualOf(indef), p, pErg, ...(zweiterPlural(w) || {}) };
 }
 /* Ergibt sich die Mehrzahl aus der Regel des Buchs? بَقَرَةٌ → بَقَرَاتٌ, مُدِيرٌ → مُدِيرُونَ – dann keine Markierung */
 function regelPlural(s, p){

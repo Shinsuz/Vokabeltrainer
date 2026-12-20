@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=9"></script>
+<script src="lang-mode.js?v=10"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -443,7 +443,7 @@ function pluralSearchQuery(){ const el = document.getElementById("plural-search"
 function renderPluralOverview(){
   const ov = document.getElementById("plural-overview");
   const q = pluralSearchQuery();
-  const pool = pluralPool().filter(w => !q || pNorm(w.arabic).includes(q) || pNorm(w.plural).includes(q) || pNorm(w.german).includes(q));
+  const pool = pluralPool().filter(w => !q || pNorm(w.arabic).includes(q) || pNorm(pluralText(w)).includes(q) || pNorm(w.german).includes(q));
   if(pool.length === 0){
     const raw = document.getElementById("plural-search").value.trim().replace(/[&<>"]/g, "");
     ov.innerHTML = q
@@ -461,7 +461,7 @@ function renderPluralOverview(){
       const stLabel = st[0] === "done" ? "gekonnt" : (st[0] === "prog" ? "angefangen" : "offen");
       return `<div class="plural-ov-row ${st[0]}">
         <span class="st" title="${stLabel}" aria-label="${stLabel}">${st[1]}</span>
-        <span class="ov-pair" lang="ar"><span class="ar">${displayArabic(w.arabic)}</span><span class="ov-arrow" aria-hidden="true">←</span><span class="ar pl">${displayArabic(w.plural)}</span></span>
+        <span class="ov-pair" lang="ar"><span class="ar">${displayArabic(w.arabic)}</span><span class="ov-arrow" aria-hidden="true">←</span><span class="ar pl">${displayArabic(pluralText(w))}</span></span>
         <span class="de">${w.german.replace(/\s*\([^)]*\)/g, "").trim()}${wr ? ` <small title="so oft falsch">✗${wr}</small>` : ""}${pluralBekannt(w) ? "" : ' <span class="not-book-tag">nicht aus dem Buch</span>'}</span>
       </div>`;
     }).join("");
@@ -618,7 +618,7 @@ function selectPlural(choice, btn, correctPlural, word){
   document.getElementById("plural-trans-btn").style.display = "none";
 
   const reveal = document.getElementById("plural-reveal");
-  document.getElementById("plural-reveal-word").innerText = displayArabic(word.plural);
+  document.getElementById("plural-reveal-word").innerText = displayArabic(pluralText(word));
   document.getElementById("plural-reveal-badge").innerHTML = badgeHtml +
     (pluralBekannt(word) ? "" : ' <span class="not-book-tag" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</span>');
   const left = Math.max(0, PLURAL_MASTER - e.streak);
@@ -1077,7 +1077,7 @@ function dualList(){
   const pool = dualPool().filter(x => !q || [x.s, x.d, x.p, x.de, x.deDual].some(v => dualNorm(v).includes(q)));
   el.innerHTML = !pool.length ? `<div class="glossary-empty">Nichts gefunden.</div>` :
     `<div class="dual-row dual-head"><span>Einzahl</span><span>Dual</span><span>Mehrzahl</span></div>` + pool.map(x =>
-    `<div class="dual-row"><bdi class="fg-ar" dir="rtl">${x.s}</bdi><bdi class="fg-ar hl" dir="rtl">${x.d}</bdi><bdi class="fg-ar" dir="rtl">${x.p}</bdi><small><span>${x.deDual}</span>${dualMastered(x) ? ' <b class="dual-ok" title="gekonnt">✓</b>' : ""}${x.pErg ? ' · <i class="fg-tag">Mehrzahl ergänzt</i>' : ""}</small></div>`).join("");
+    `<div class="dual-row"><bdi class="fg-ar" dir="rtl">${x.s}</bdi><bdi class="fg-ar hl" dir="rtl">${x.d}</bdi><bdi class="fg-ar" dir="rtl">${x.p}${_zweiByKey.has(dualKey(x.s)) ? " / " + _zweiByKey.get(dualKey(x.s)).p2 : ""}</bdi><small><span>${x.deDual}</span>${dualMastered(x) ? ' <b class="dual-ok" title="gekonnt">✓</b>' : ""}${x.pErg ? ' · <i class="fg-tag">Mehrzahl ergänzt</i>' : ""}</small></div>`).join("");
 }
 function dualInfo(){
   document.getElementById("dual-info").innerHTML = "<ul>" + [

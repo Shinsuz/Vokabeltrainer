@@ -189,6 +189,8 @@ module.exports = [
 ["Wie viele Autos? (auf ة, kein Alif)","Kaç araba? (ة ile biter, elif yok)","How many cars? (ends in ة, no alif)"],
 ["Wie viele Brüder hast du? – Ich habe zwei Brüder.","Kaç erkek kardeşin var? – İki erkek kardeşim var.","How many brothers do you have? – I have two brothers."],
 // Glossar
+["leibliche Brüder","öz kardeşler","brothers by blood"],
+["allgemein, als Anrede","genel, hitap olarak","general, as a form of address"],
 ["Weiblich","Dişil","Feminine"],
 ["Plural (Sachen)","Çoğul (eşya)","Plural (things)"],
 ["Namen, Stoffe (z. B. Wasser) und kleine Wörter wie „in“ haben keinen Dual und keinen Plural.","İsimler, maddeler (ör. su) ve „içinde“ gibi küçük kelimelerin ikili ve çoğulu yoktur.","Names, substances (e.g. water) and small words like “in” have no dual and no plural."],

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=9"></script>
+<script src="lang-mode.js?v=10"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -80,14 +80,16 @@ function formsHtml(w){
   if(f.f) c.push(formCell(1, "Weiblich", f.f));
   if(f.e) c.push(formCell(1, "Einzahl", f.e));
   if(f.d) c.push(formCell(2, "Dual", f.d));
-  if(f.p) c.push(formCell(3, "Plural", f.p, f.pErg ? `<small class="gf-nb" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>` : ""));
+  if(f.p2) c.push(`<span class="gf gf-3"><span class="gf-l">Plural</span>${[[f.p, f.n1], [f.p2, f.n2]].map(([a, n]) =>
+    `<bdi class="ar" dir="rtl">${displayArabic(a)}</bdi>${n ? `<small class="gf-nb">${n}</small>` : ""}`).join("")}</span>`);
+  else if(f.p) c.push(formCell(3, "Plural", f.p, f.pErg ? `<small class="gf-nb" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>` : ""));
   else if(f.pSache) c.push(formCell(3, "Plural (Sachen)", f.pSache));
   return c.length ? `<div class="gl-forms">${c.join("")}</div>` : "";
 }
 /* Übersetzung: langer Zusatz in Klammern oder nach dem Strich kleiner darunter */
 function germanHtml(text){
   const m = String(text).match(/^(.*?\S)\s+(\(.*\)|\(.*\)\s*—.*|—\s.*)$/);
-  return m ? `<span class="gl-de">${m[1]}</span><span class="gl-note">${m[2].replace(/^\((.*)\)$/, "$1").replace(/^—\s*/, "")}</span>` : `<span class="gl-de">${text}</span>`;
+  return m ? `<span class="gl-de">${m[1]}</span><span class="gl-note">${m[2].replace(/^\(((?:[^()]|\([^()]*\))*)\)(?=$|\s*—)/, "$1").replace(/^—\s*/, "")}</span>` : `<span class="gl-de">${text}</span>`;
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
 
@@ -96,6 +98,15 @@ let glossaryQuery = "";
 
 /* Jedes Wort genau einmal: Steht ein Wort in mehreren Lektionen, werden die Einträge
    zusammengeführt (Wortarten vereinigt, abweichende Übersetzungen mit " / " verbunden). */
+/* „ein Esel“ + „ein Esel (…)“ → nur die ausführliche; gleiche Bedeutung mit zwei Zusätzen → (a; b) */
+function mergeGerman(a, b){
+  const la = a.toLowerCase(), lb = b.toLowerCase();
+  if(la.includes(lb)) return a;
+  if(lb.startsWith(la) && /^[\s,(]/.test(b.slice(a.length))) return b;
+  const pa = a.match(/^(.+?) \(([^()]*)\)$/), pb = b.match(/^(.+?) \(([^()]*)\)$/);
+  if(pa && pb && pa[1].toLowerCase() === pb[1].toLowerCase()) return `${pa[1]} (${pa[2]}; ${pb[2]})`;
+  return a + " / " + b;
+}
 let _vocabCache = null;
 function allVocabWords(){
   if(_vocabCache) return _vocabCache;
@@ -108,8 +119,7 @@ function allVocabWords(){
       const prev = byKey.get(k);
       if(!prev){ byKey.set(k, { ...w, categories: [...(w.categories || [])] }); return; }
       (w.categories || []).forEach(c => { if(!prev.categories.includes(c)) prev.categories.push(c); });
-      const g = w.german.trim();
-      if(!prev.german.toLowerCase().includes(g.toLowerCase())) prev.german += " / " + g;
+      prev.german = mergeGerman(prev.german.trim(), w.german.trim());
       if(!prev.plural && w.plural) prev.plural = w.plural;
       if(!prev.alt && w.alt) prev.alt = w.alt;
     });
@@ -123,7 +133,7 @@ function matchesQuery(w){
   if(!glossaryQuery) return true;
   return glossaryNorm(w.arabic).includes(glossaryQuery)
       || glossaryNorm(w.german).includes(glossaryQuery)
-      || Object.entries(wortFormen(w)).some(([k, f]) => ["zweit", "f", "d", "p", "e"].includes(k) && f && glossaryNorm(f).includes(glossaryQuery))
+      || Object.entries(wortFormen(w)).some(([k, f]) => ["zweit", "f", "d", "p", "p2", "e"].includes(k) && f && glossaryNorm(f).includes(glossaryQuery))
       || (w.alt && (glossaryNorm(w.alt.arabic).includes(glossaryQuery) || glossaryNorm(w.alt.german).includes(glossaryQuery)));
 }
 function wordsOf(key){
