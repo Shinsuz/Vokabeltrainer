@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=8"></script>
+<script src="lang-mode.js?v=9"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=27">
+<link rel="stylesheet" href="theme.css?v=28">
 <script src="plural-saetze.js"></script>
 <style>
 .pl-label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:14px 0 4px;text-align:center}
@@ -124,8 +124,8 @@
     <div class="ctl-label ctl-label-out">Was übst du?</div>
     <div class="pill-row num-row" data-tip="Wähle zuerst <b>Plural</b> (ab drei) oder <b>Dual</b> (genau zwei). Darunter gibt es für beide dieselben Bereiche: <b>Üben</b>, <b>Liste</b>, <b>Sätze</b> und <b>m/w</b> (männlich und weiblich).">
       <div class="pill-group seg num-tabs" id="num-tabs" aria-label="Plural oder Dual">
-        <button class="lesson-pill active" data-num="plural"><b>Plural</b><small>ab drei</small></button>
-        <button class="lesson-pill" data-num="dual"><b>Dual</b><small>genau zwei</small></button>
+        <button class="lesson-pill active" data-num="plural"><span>Plural</span><small>ab drei</small></button>
+        <button class="lesson-pill" data-num="dual"><span>Dual</span><small>genau zwei</small></button>
       </div>
     </div>
     <div class="ctl-label ctl-label-out">Bereich</div>
@@ -462,7 +462,7 @@ function renderPluralOverview(){
       return `<div class="plural-ov-row ${st[0]}">
         <span class="st" title="${stLabel}" aria-label="${stLabel}">${st[1]}</span>
         <span class="ov-pair" lang="ar"><span class="ar">${displayArabic(w.arabic)}</span><span class="ov-arrow" aria-hidden="true">←</span><span class="ar pl">${displayArabic(w.plural)}</span></span>
-        <span class="de">${w.german.replace(/\s*\([^)]*\)/g, "").trim()}${wr ? ` <small title="so oft falsch">✗${wr}</small>` : ""}${isBookPlural(w) ? "" : ' <span class="not-book-tag">nicht aus dem Buch</span>'}</span>
+        <span class="de">${w.german.replace(/\s*\([^)]*\)/g, "").trim()}${wr ? ` <small title="so oft falsch">✗${wr}</small>` : ""}${pluralBekannt(w) ? "" : ' <span class="not-book-tag">nicht aus dem Buch</span>'}</span>
       </div>`;
     }).join("");
     return `<section class="ov-group"><h2 class="ov-group-title">${title} <span class="count">${c.mastered}/${c.total} gekonnt</span></h2><div class="ov-head" aria-hidden="true"><span></span><span class="ov-pair-head"><span>Singular</span><span>←</span><span>Plural</span></span><span>Deutsch</span></div>${rows}</section>`;
@@ -620,7 +620,7 @@ function selectPlural(choice, btn, correctPlural, word){
   const reveal = document.getElementById("plural-reveal");
   document.getElementById("plural-reveal-word").innerText = displayArabic(word.plural);
   document.getElementById("plural-reveal-badge").innerHTML = badgeHtml +
-    (isBookPlural(word) ? "" : ' <span class="not-book-tag" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</span>');
+    (pluralBekannt(word) ? "" : ' <span class="not-book-tag" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</span>');
   const left = Math.max(0, PLURAL_MASTER - e.streak);
   document.getElementById("plural-reveal-status").innerText =
     e.streak >= PLURAL_MASTER ? "✓ Gekonnt" : "Zuletzt falsch — kommt gleich nochmal";
@@ -1149,7 +1149,8 @@ document.getElementById("num-tabs").addEventListener("click", e => {
 });
 let __area = "plurale", __num = "plural";
 try{ __area = localStorage.getItem("plural_area") || "plurale"; __num = localStorage.getItem("plural_numerus") || "plural"; }catch(e){}
-if(location.hash === "#dual" || __area === "dual"){ __num = "dual"; __area = "plurale"; }   /* Link aus der Übersicht / alter Reiter */
+if(location.hash === "#dual-liste"){ __num = "dual"; __area = "liste"; }
+else if(location.hash === "#dual" || __area === "dual"){ __num = "dual"; __area = "plurale"; }   /* Link aus der Übersicht / alter Reiter */
 setNumerus(__num === "dual" ? "dual" : "plural");
 showArea(["saetze", "liste", "formen"].includes(__area) ? __area : "plurale");
 </script>

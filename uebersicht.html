@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=8"></script>
+<script src="lang-mode.js?v=9"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,14 +18,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=27">
+<link rel="stylesheet" href="theme.css?v=28">
 <script src="vocab.js"></script>
 <script src="main.js"></script>
 <script src="i18n-data.js?v=7"></script>
 <style>
 /* ---------- Übersicht: alle Formen und Regeln auf einen Blick ---------- */
-.ov-jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
-.ov-jump a{padding:.35rem .8rem;border:1px solid var(--line-strong);border-radius:999px;color:var(--gold-bright);text-decoration:none;font-size:.85rem;font-weight:600;background:var(--surface)}
+.ov-jump{display:grid;gap:.55rem;margin:0 0 1.1rem}
+.ov-jg{display:grid;grid-template-columns:8.5rem 1fr;gap:.3rem .6rem;align-items:start}
+.ov-jg>span{font-size:.8rem;color:var(--text-dim);padding-top:.42rem}
+.ov-jg>div{display:flex;flex-wrap:wrap;gap:.4rem}
+@media (max-width:640px){.ov-jg{grid-template-columns:1fr}.ov-jg>span{padding-top:0}}
+.ov-jump a{padding:.35rem .8rem;border:1px solid var(--line-strong);border-radius:999px;color:var(--gold-bright);text-decoration:none;font-size:.85rem;font-weight:500;background:var(--surface)}
 .ov-jump a:hover{background:var(--gold-soft)}
 .ov-sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:1rem 1rem 1.1rem;margin:0 0 1.1rem;scroll-margin-top:1rem}
 .ov-sec h2{margin:0 0 .25rem;font-size:1.25rem;color:var(--cream);display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
@@ -40,6 +44,9 @@
 .ov-table td.p small{display:block;font-weight:400;color:var(--text-dim);font-size:.72rem}
 .ov-table tr.grp td{background:rgba(212,176,114,.06)}
 .ov-table .ar,.ov-ar{font-family:var(--font-arabic);font-size:1.25rem;color:var(--cream);line-height:1.5}
+.ov-slim{min-width:0} .ov-slim td.p{white-space:normal} .ov-slim td.t{color:var(--text);font-size:.85rem;line-height:1.45} .ov-sec .ov-scroll+.ov-cards,.ov-ex+.ov-cards,.ov-parse+.ov-cards{margin-top:.8rem}
+@media (max-width:640px){.ov-slim th{font-size:.62rem;letter-spacing:0;text-transform:none;padding:.45rem .15rem}.ov-slim td{padding:.4rem .15rem}.ov-slim td.t{font-size:.78rem;overflow-wrap:anywhere}.ov-slim td.p{font-size:.8rem}}
+.ov-card h3 .ar-inline,.ov-sub .ar-inline{letter-spacing:0}
 .ov-dual{min-width:0} .ov-dual td.p{white-space:normal} .ov-dual td{width:25%}
 .ov-table .ar.hl{color:var(--gold-bright)}
 .ov-table td.l{font-size:.72rem;color:var(--text-dim);white-space:nowrap}
@@ -58,9 +65,10 @@
 .ov-verbs h3 .ar{font-family:var(--font-arabic);color:var(--gold-bright);font-size:1.2rem}
 .ov-search{display:flex;align-items:center;gap:.5rem;border:1px solid var(--line-strong);border-radius:12px;padding:.45rem .7rem;margin:0 0 .8rem;background:var(--surface-2)}
 .ov-search input{flex:1;background:none;border:0;color:var(--cream);font:inherit;font-size:1rem;outline:none;min-width:0}
-.ov-lesson{margin:0 0 .9rem}
-.ov-lesson h3{margin:0;padding:.5rem 0 .35rem;font-size:1rem;color:var(--gold-bright);border-bottom:1px solid var(--line-strong);display:flex;justify-content:space-between}
-.ov-lesson h3 span{font-size:.8rem;color:var(--text-dim);font-weight:600}
+.ov-lesson{margin:0 0 .25rem}
+.ov-lesson summary{cursor:pointer;padding:.6rem 0;font-size:.98rem;color:var(--gold-bright);border-bottom:1px solid var(--line-strong)}
+.ov-lesson summary b{font-weight:600}
+.ov-lesson summary span{font-size:.8rem;color:var(--text-dim);margin-left:.4rem}
 .ov-rule{padding:.6rem 0;border-bottom:1px solid var(--line)}
 .ov-rule:last-child{border-bottom:0}
 .ov-rule b{color:var(--cream)}
@@ -110,7 +118,7 @@ html[data-theme="light"] .ov-w.fi{--rc:#8a6420} html[data-theme="light"] .ov-w.f
       <span class="ar-sub">الْخُلَاصَةُ</span>
       <button type="button" class="ghost-btn ov-print" onclick="window.print()" title="Übersicht drucken oder als PDF speichern">🖨 Drucken</button>
     </div>
-    <p class="subtitle">Alle Formen und Regeln aus Lektion 1–17 auf einen Blick – mit Beispielen</p>
+    <p class="subtitle">Alle Formen und Regeln aus Lektion 1–18 auf einen Blick – mit Beispielen</p>
   </header>
 
   <main id="ov"></main>
@@ -131,6 +139,79 @@ function sec(id, title, arTitle, lead, body){
   return `<section class="ov-sec" id="${id}"><h2>${title}${arTitle ? ` <span class="ar">${arTitle}</span>` : ""}</h2>${lead ? `<p class="ov-lead">${lead}</p>` : ""}${body}</section>`;
 }
 const html = [];
+/* Bausteine für die Regel-Bereiche. Alle Texte laufen über T() (Übersetzung) und arInline() (Arabisch hervorheben). */
+const X = t => arInline(T(t));
+const hlAr = x => ar(x).replace('class="ar"', 'class="ar hl"');
+const ERG = `<div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div>`;
+const cards = list => `<div class="ov-cards">${list.map(([h, p, erg]) => `<div class="ov-card"><h3>${X(h)}</h3><p>${X(p)}</p>${erg ? ERG : ""}</div>`).join("")}</div>`;
+const exs = list => `<ul class="ov-ex">${list.map(([a, d]) => `<li>${ar(a)}<span class="de">${X(d)}</span></li>`).join("")}</ul>`;
+const sub = t => `<div class="ov-sub">${X(t)}</div>`;
+/* Zeile: erste Zelle = Beschriftung, danach Arabisch (mit "*" davor golden) */
+const tab = (heads, rows) => `<div class="ov-scroll"><table class="ov-table ov-slim"><thead><tr>${heads.map(h => `<th>${X(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r =>
+  `<tr><td class="p">${X(r[0])}</td>${r.slice(1).map(c => /[\u0600-\u06ff]/.test(c) && !/[a-zäöü]/i.test(c) ? `<td>${c[0] === "*" ? hlAr(c.slice(1)) : ar(c)}</td>` : `<td class="t">${X(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+/* Satz zerlegen: [Wort, Rolle] – Rolle "fi" = Fi'l, "fa" = Fâ'il, "mu" = Mubtada, "kh" = Khabar, sonst Beschriftung */
+const ROLE = { fi: ["fi", "Fi'l"], fa: ["fa", "Fâ'il"], mu: ["fa", "Mubtada"], kh: ["fi", "Khabar"], md: ["fi", "Mudâf"], mi: ["fa", "Mudâf ilaihi"], na: ["fi", "Na't"] };
+const parse = (words, de) => `<div class="ov-ps"><div class="ov-words" dir="rtl">${words.map(([w, r]) => {
+  const [cls, lbl] = ROLE[r] || ["", r || "&nbsp;"];
+  return `<span class="ov-w ${cls}">${ar(w)}<small dir="ltr">${lbl}</small></span>`;
+}).join("")}</div><span class="de">${de}</span></div>`;
+const parses = list => `<div class="ov-parse">${list.map(([w, d]) => parse(w, X(d))).join("")}</div>`;
+
+/* ---------- Artikel & Tanwîn ---------- */
+html.push(sec("artikel", "Artikel & Tanwîn", "التَّعْرِيفُ وَالتَّنْكِيرُ",
+  X("Ohne ال ist ein Wort unbestimmt (ein Haus) und hat meistens Tanwîn. Mit ال ist es bestimmt (das Haus) und hat nur einen einfachen Vokal. Beides zusammen geht nie."),
+  tab(["", "unbestimmt (ein …)", "bestimmt (der/die/das …)"], [
+    ["Haus", "بَيْتٌ", "*الْبَيْتُ"], ["Buch", "كِتَابٌ", "*الْكِتَابُ"], ["Auto", "سَيَّارَةٌ", "*السَّيَّارَةُ"]])
+  + sub("Wann steht kein Tanwîn?")
+  + exs([
+    ["الْبَيْتُ", "mit ال"],
+    ["كِتَابُ بِلَالٍ", "das erste Wort der Idâfa (Mudâf)"],
+    ["يَا مُحَمَّدُ", "nach يَا (Anrede)"],
+    ["آمِنَةُ، مَرْيَمُ", "weibliche Namen"],
+    ["حَمْزَةُ، أُسَامَةُ", "männliche Namen auf ة"],
+    ["إِبْرَاهِيمُ، لَنْدَنُ", "nicht-arabische Namen"],
+    ["كَسْلَانُ، جَوْعَانُ", "Adjektive auf ـَانُ"],
+    ["زُمَلَاءُ، أَصْدِقَاءُ، مَسَاجِدُ", "manche gebrochenen Plurale"]])
+  + cards([
+    ["Namen mit Tanwîn", "Bei männlichen arabischen Namen bedeutet das Tanwîn nicht „ein“: حَامِدٌ heißt einfach Hamid."],
+    ["Ausnahme: kurze Namen", "Nicht-arabische Männernamen mit nur drei Buchstaben und Sukûn in der Mitte haben doch Tanwîn: نُوحٌ، لُوطٌ."]])));
+
+/* ---------- Aussprache & Schreibung ---------- */
+html.push(sec("aussprache", "Aussprache & Schreibung", "النُّطْقُ وَالْكِتَابَةُ",
+  X("Im Arabischen wird nicht immer alles gesprochen, was dasteht. Hier stehen alle Fälle, die bisher vorkamen."),
+  sub("Sonnen- und Mondbuchstaben")
+  + tab(["", "Buchstaben", "Beispiel", "gesprochen"], [
+    ["Sonnenbuchstaben", "ت ث د ذ ر ز س ش ص ض ط ظ ل ن", "*الشَّمْسُ", "asch-schamsu (ohne l)"],
+    ["Mondbuchstaben", "ا ب ج ح خ ع غ ف ق ك م ه و ي", "*الْقَمَرُ", "al-qamaru (mit l)"]])
+  + sub("Geschrieben und gesprochen ist nicht gleich")
+  + exs([
+    ["هَذَا، هَذِهِ، ذَلِكَ", "langes â gesprochen, aber kein Alif geschrieben"],
+    ["أُولَئِكَ", "das و ist stumm: ulâ’ika"],
+    ["ذَهَبُوا", "das Alif am Ende ist stumm: dhahabû"],
+    ["كِتَابًا", "das Alif im Akkusativ ist kein langes â: kitâban"],
+    ["عَلَى، إِلَى", "ى ohne Punkte am Ende wird wie â gesprochen"],
+    ["فِي", "ي mit Punkten wird î gesprochen"]])
+  + sub("Wenn zwei Wörter zusammentreffen")
+  + cards([
+    ["ال nach einem Wort", "Das „a“ von ال fällt weg, wenn ein Wort davorsteht: وَالْبَيْتُ wird wa l-baitu gesprochen."],
+    ["اِسْمٌ und اِبْنٌ", "Auch hier fällt der erste Vokal nach einem anderen Wort weg: وَاسْمُ الْبِنْتِ آمِنَةُ wird wa smu l-binti gesprochen."],
+    ["فِي vor ال", "Das lange î wird kurz: فِي الْبَيْتِ wird fi l-baiti gesprochen."],
+    ["Sukûn vor ال", "Das Sukûn bekommt einen Hilfsvokal: مِنْ wird zu مِنَ الْمَسْجِدِ und ذَهَبَتْ wird zu ذَهَبَتِ الْبِنْتُ."]])));
+
+/* ---------- Nominalsatz ---------- */
+html.push(sec("nominal", "Mubtada & Khabar: der Nominalsatz", "الْمُبْتَدَأُ وَالْخَبَرُ",
+  X("Beginnt ein Satz mit einem Nomen, ist es ein Nominalsatz. Das Mubtada ist das, worüber man spricht. Der Khabar sagt etwas darüber. Ein Wort für „ist“ braucht man nicht."),
+  parses([
+    [[["الْبَيْتُ","mu"],["جَدِيدٌ","kh"]], "Das Haus ist neu."],
+    [[["هَذَا","mu"],["كِتَابٌ","kh"]], "Dies ist ein Buch."],
+    [[["الشُّيُوخُ","mu"],["فِي الْقَرْيَةِ","kh"]], "Die alten Männer sind im Dorf."],
+    [[["الْبَيْتُ","mu"],["خَلْفَ الْمَسْجِدِ","kh"]], "Das Haus ist hinter der Moschee."],
+    [[["عِنْدِي","kh"],["قَلَمٌ","mu"]], "Ich habe einen Stift."]])
+  + cards([
+    ["Beide sind marfû'", "Mubtada und Khabar stehen im Nominativ: الْبَيْتُ جَدِيدٌ. Das Mubtada ist meistens bestimmt, der Khabar meistens unbestimmt.", 1],
+    ["Khabar aus mehreren Wörtern", "Der Khabar kann auch eine Präposition oder ein Zarf mit dem Wort danach sein: فِي الْقَرْيَةِ، خَلْفَ الْمَسْجِدِ.", 1],
+    ["Khabar vorne", "Ist das Mubtada unbestimmt, steht der Khabar oft zuerst: عِنْدِي قَلَمٌ، لِي أَخٌ.", 1],
+    ["Verneinen mit مَا", "مَا heißt nicht nur „was“, sondern auch „nicht/kein“: مَا عِنْدِي سَيَّارَةٌ – Ich habe kein Auto."]])));
 
 /* ---------- 1. Pronomen & Endungen ---------- */
 const P = [
@@ -180,12 +261,6 @@ html.push(sec("verben", "Verben: Vergangenheit", "الْفِعْلُ الْمَ�
   <div class="ov-verbs">${verbBox}</div>`));
 
 /* ---------- 2b. Fi'l & Fâ'il ---------- */
-/* Satz zerlegen: [Wort, Rolle] – Rolle "fi" = Fi'l, "fa" = Fâ'il, sonst Beschriftung */
-const parse = (words, de) => `<div class="ov-ps"><div class="ov-words" dir="rtl">${words.map(([w, r]) => {
-  const cls = r === "fi" ? "fi" : r === "fa" ? "fa" : "";
-  const lbl = r === "fi" ? "Fi'l" : r === "fa" ? "Fâ'il" : (r || "&nbsp;");
-  return `<span class="ov-w ${cls}">${ar(w)}<small dir="ltr">${lbl}</small></span>`;
-}).join("")}</div><span class="de">${de}</span></div>`;
 html.push(sec("fail", "Fi'l & Fâ'il: der Verbalsatz", "الْفِعْلُ وَالْفَاعِلُ",
   T("Beginnt ein Satz mit einem Verb (<b>Fi'l</b>, {0}), ist es ein Verbalsatz. Wer die Handlung tut, ist der <b>Fâ'il</b> ({1}) – er steht im <b>Nominativ (marfû', Damma)</b>.", ar("فِعْلٌ"), ar("فَاعِلٌ")),
   `<div class="ov-parse">
@@ -237,12 +312,87 @@ html.push(sec("faelle", "Fälle & Endungen", "الْإِعْرَابُ",
     <tr><td class="p">majrûr<small>Genitiv</small></td><td>${ar("الْبَيْتِ")}</td><td>${ar("بَيْتٍ")}</td><td style="text-align:left">nach Präposition, Mudâf ilaihi: ${ar("فِي الْبَيْتِ")}، ${ar("بَابُ الْبَيْتِ")}</td></tr>
     <tr><td class="p">mansûb<small>Akkusativ</small></td><td>${ar("الْبَيْتَ")}</td><td>${ar("بَيْتًا")}</td><td style="text-align:left">Zarf, Objekt: ${ar("أَمَامَ الْبَيْتِ")}، ${ar("أُحِبُّ الْمُدَرِّسَ")}</td></tr>
   </tbody></table></div>
-  <div class="ov-cards" style="margin-top:.7rem">
-    <div class="ov-card"><h3>Mabnī & Mahall</h3><p>${arInline(T("Pronomen, Hinweiswörter, الَّذِي/الَّتِي, Fragewörter und Präpositionen sind mabnī – die Endung ändert sich nie. Sie stehen nur an der Stelle eines Falls: هَذَا بَيْتٌ → هَذَا ist mahallan marfû'."))}</p></div>
-    <div class="ov-card"><h3>Mudâf</h3><p>${arInline(T("Der Mudâf hat nie ال und nie Tanwîn: كِتَابُ بِلَالٍ (nicht الْكِتَابُ بِلَالٍ). Das Wort danach (Mudâf ilaihi) ist immer majrûr."))}</p></div>
-    <div class="ov-card"><h3>Adjektiv (Na't)</h3><p>${arInline(T("Das Adjektiv folgt dem Nomen in Geschlecht, Bestimmtheit und Fall: بَيْتٌ جَدِيدٌ، الْبَيْتُ الْجَدِيدُ، فِي بَيْتٍ جَدِيدٍ، بِنْتٌ صَغِيرَةٌ."))}</p></div>
-    <div class="ov-card"><h3>Ohne Tanwîn</h3><p>${arInline(T("Weibliche Namen (مَرْيَمُ)، Namen auf ة (حَمْزَةُ)، nicht-arabische Namen (إِبْرَاهِيمُ)، Adjektive auf ـَانُ (كَسْلَانُ)، Plurale wie زُمَلَاءُ، مَسَاجِدُ – und nach يَا: يَا مُحَمَّدُ."))}</p></div>
-  </div>`));
+  ${cards([
+    ["Extra-Alif im Akkusativ", "Mit Tanwîn kommt im Akkusativ ein stummes Alif dazu: كِتَابًا. Bei Wörtern auf ة nicht: سَيَّارَةً."],
+    ["Wörter auf langes â", "Sie bekommen gar keine Fall-Endung: أَمْرِيكَا bleibt immer gleich."],
+    ["Fürwörter und Partikel", "Manche Wörter ändern ihre Endung nie. Das steht im Bereich „Mu'rab & Mabnī“."]])}`));
+
+/* ---------- Mu'rab & Mabnī ---------- */
+html.push(sec("mabni", "Mu'rab & Mabnī", "الْمُعْرَبُ وَالْمَبْنِيُّ",
+  X("Mu'rab heißt: Die Endung ändert sich je nach Fall. Mabnī heißt: Das Wort sieht immer gleich aus."),
+  tab(["", "marfû'", "mansûb", "majrûr"], [
+    ["mu'rab", "*الْوَلَدُ", "*الْوَلَدَ", "*الْوَلَدِ"], ["mabnī", "هَذَا", "هَذَا", "هَذَا"]])
+  + sub("Diese Wörter sind mabnī")
+  + exs([
+    ["هُوَ، هِيَ، أَنَا، أَنْتَ", "Pronomen"],
+    ["ـكَ، ـهُ، ـهَا، ـي", "angehängte Endungen"],
+    ["هَذَا، هَذِهِ، ذَلِكَ، تِلْكَ", "Hinweiswörter (Dual ausgenommen)"],
+    ["الَّذِي، الَّتِي", "Relativpronomen"],
+    ["أَيْنَ، مَنْ، مَا", "Fragewörter"],
+    ["فِي، عَلَى، مِنْ، إِلَى", "Präpositionen"],
+    ["ذَهَبَ", "Verben in der Vergangenheit"]])
+  + cards([
+    ["Mahall: der Platz im Satz", "Ein mabnī-Wort hat trotzdem eine Aufgabe. In هَذَا كِتَابٌ ist هَذَا das Mubtada, also mahallan marfû'."],
+    ["Angehängte Pronomen", "Am Nomen oder nach einer Präposition: mahallan majrûr (كِتَابُهُ، لَهُ). Als Objekt am Verb: mahallan mansûb (أُحِبُّهُ). Als Fâ'il am Verb: mahallan marfû' (ذَهَبْتُ)."],
+    ["Ohne Mahall", "Präpositionen und Verben in der Vergangenheit haben keinen Platz in einem Fall. Sie werden im Trainer deshalb nicht danach abgefragt."]])
+  + ERG));
+
+/* ---------- Idâfa ---------- */
+html.push(sec("idafa", "Idâfa: Wem gehört es?", "الْإِضَافَةُ",
+  X("Zwei Nomen hintereinander zeigen Besitz. Zuerst steht die Sache (Mudâf), dann der Besitzer (Mudâf ilaihi)."),
+  parses([
+    [[["كِتَابُ","md"],["بِلَالٍ","mi"]], "Bilals Buch"],
+    [[["بَيْتُ","md"],["الْإِمَامِ","mi"]], "das Haus des Imams"],
+    [[["كِتَابُ","md"],["مَنْ؟","mi"]], "Wessen Buch?"],
+    [[["بَيْتُ","md"],["ـهُ","mi"]], "sein Haus (zusammen: بَيْتُهُ)"]])
+  + cards([
+    ["Regel für das erste Wort", "Der Mudâf hat nie ال und nie Tanwîn. Seine eigene Endung richtet sich nach dem Satz: بَيْتُ الْإِمَامِ، فِي بَيْتِ الْإِمَامِ."],
+    ["Regel für das zweite Wort", "Der Mudâf ilaihi ist immer majrûr (Kasra), mit ال oder mit Tanwîn: الْإِمَامِ، بِلَالٍ."],
+    ["Zweimal Genitiv", "In فِي غُرْفَةِ الْمُدَرِّسِ ist غُرْفَةِ majrûr wegen فِي und الْمُدَرِّسِ, weil es Mudâf ilaihi ist."],
+    ["أَبٌ und أَخٌ bekommen ein و", "أَبُو مُحَمَّدٍ، أَبُوهُ، أَخُوكَ. Nur bei „mein“ nicht: أَبِي، أَخِي."],
+    ["Mit Adjektiv", "Das Adjektiv steht ganz am Ende und hat ال. Die Endung zeigt, wozu es gehört: بَيْتُ الْإِمَامِ الْجَدِيدُ (das neue Haus) oder بَيْتُ الْإِمَامِ الْجَدِيدِ (der neue Imam)."]])));
+
+/* ---------- Präpositionen ---------- */
+html.push(sec("praep", "Präpositionen", "حُرُوفُ الْجَرِّ",
+  X("Nach einer Präposition steht das Nomen immer im Genitiv (majrûr, Kasra)."),
+  tab(["Präposition", "Bedeutung", "Beispiel", "Übersetzung"], [
+    ["فِي", "in", "فِي الْبَيْتِ", "in dem Haus"],
+    ["عَلَى", "auf", "عَلَى الْمَكْتَبِ", "auf dem Schreibtisch"],
+    ["مِنْ", "von, aus", "مِنَ الْمَسْجِدِ", "von der Moschee"],
+    ["إِلَى", "nach, zu", "إِلَى الْمَدْرَسَةِ", "zur Schule"],
+    ["لِ", "für, gehört", "لِبِلَالٍ", "gehört Bilal"],
+    ["بِ", "an, in", "بِالْجَامِعَةِ", "an der Universität"]])
+  + cards([
+    ["لِ und بِ kleben am Wort", "Sie werden mit dem nächsten Wort zusammengeschrieben. Bei لِ fällt dabei das Alif von ال weg: لِلْإِمَامِ."],
+    ["„haben“: عِنْدَ oder لِ?", "Dinge, die man weggeben kann, mit عِنْدَ: عِنْدِي قَلَمٌ. Familie und Körperteile mit لِ: لِي أَخٌ."],
+    ["عِنْدَ oder مَعَ?", "الْمُدَرِّسُ عِنْدَ الْمُدِيرِ: Er ist bei ihm, an dessen Ort. الْمُدَرِّسُ مَعَ الْمُدِيرِ: Sie sind zusammen, egal wo. Nach beiden kommt Kasra."],
+    ["darin: فِيهِ und فِيهَا", "فِيهِ für ein männliches Wort, فِيهَا für ein weibliches: مَنْ فِي الْغُرْفَةِ؟ أَخِي فِيهَا."]])));
+
+/* ---------- Adjektiv ---------- */
+html.push(sec("adjektiv", "Adjektiv (Na't)", "النَّعْتُ",
+  X("Das Adjektiv steht hinter dem Nomen und macht alles mit: Geschlecht, Bestimmtheit, Fall und Zahl."),
+  tab(["Was passt sich an?", "Beispiel", "Beispiel"], [
+    ["Geschlecht", "وَلَدٌ صَغِيرٌ", "*بِنْتٌ صَغِيرَةٌ"],
+    ["Bestimmtheit", "مُدَرِّسٌ جَدِيدٌ", "*الْمُدَرِّسُ الْجَدِيدُ"],
+    ["Fall", "الْبَيْتُ الْجَدِيدُ", "*فِي الْبَيْتِ الْجَدِيدِ"],
+    ["Zahl: zwei", "طَالِبٌ جَدِيدٌ", "*طَالِبَانِ جَدِيدَانِ"],
+    ["Zahl: Menschen ab drei", "طَالِبٌ جَدِيدٌ", "*طُلَّابٌ جُدُدٌ"],
+    ["Zahl: Sachen ab drei", "كِتَابٌ جَدِيدٌ", "*كُتُبٌ جَدِيدَةٌ"]])
+  + cards([
+    ["Beschreibung oder ganzer Satz?", "الْبَيْتُ الْجَدِيدُ heißt „das neue Haus“. الْبَيْتُ جَدِيدٌ heißt „Das Haus ist neu“. Der Unterschied ist nur das ال am Adjektiv."],
+    ["Adjektive auf ـَانُ", "Sie haben kein Tanwîn: كَسْلَانُ (faul), جَوْعَانُ (hungrig), عَطْشَانُ (durstig), غَضْبَانُ (ärgerlich), مَلْآنُ (voll)."],
+    ["sehr: جِدًّا", "جِدًّا steht hinter dem Adjektiv: هَذَا كَبِيرٌ جِدًّا."]])));
+
+/* ---------- Relativsatz ---------- */
+html.push(sec("relativ", "Relativsatz: der, die, das …", "الِاسْمُ الْمَوْصُولُ",
+  X("Mit الَّذِي (männlich) und الَّتِي (weiblich) beschreibt man ein Nomen mit einem ganzen Satzteil."),
+  exs([
+    ["الْبَيْتُ الَّذِي أَمَامَ الْمَسْجِدِ", "das Haus, das vor der Moschee ist"],
+    ["الطَّالِبَةُ الَّتِي جَلَسَتْ أَمَامَ الْمُدَرِّسَةِ", "die Studentin, die vor der Lehrerin saß"]])
+  + cards([
+    ["Das Wort davor", "Es muss bestimmt sein, also zum Beispiel ال haben: الْبَيْتُ الَّذِي …"],
+    ["Wie ein langes Adjektiv", "Der Relativsatz ist Na't zum Wort davor, genau wie ein einfaches Adjektiv."],
+    ["Noch kein ganzer Satz", "الْبَيْتُ الَّذِي أَمَامَ الْمَسْجِدِ ist erst das Mubtada. Es fehlt noch der Khabar, zum Beispiel جَدِيدٌ."]])));
 
 /* ---------- 5. Zarf ---------- */
 html.push(sec("zarf", "Zarf: Ort & Zeit", "الظَّرْفُ",
@@ -294,12 +444,24 @@ html.push(sec("plural", "Männlich, weiblich & Plural", "الْمُذَكَّر�
     <li>${ar("حِمَارٌ ← حُمُرٌ / حَمِيرٌ")}<span class="de">zwei Plurale, beide richtig (Lektion 17)</span></li>
     <li>${ar("بِنْتٌ ← بَنَاتٌ، أُخْتٌ ← أَخَوَاتٌ، فَتَاةٌ ← فَتَيَاتٌ")}<span class="de">Plural auf ـَاتٌ, aber das Wort verändert sich (im Buch „unregelmäßig“)</span></li>
   </ul>
-  <div class="ov-sub">Menschen oder Sachen? (Lektion 16)</div>
-  <ul class="ov-ex">
-    <li>${ar("هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ.")}<span class="de">Plural von Menschen = Plural</span></li>
-    <li>${ar("هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ.")}<span class="de">Plural von Sachen/Tieren = weibliche Einzahl</span></li>
-    <li>${ar("الطُّلَّابُ خَرَجُوا – الْكِلَابُ خَرَجَتْ")}<span class="de">auch beim Verb</span></li>
-  </ul>`));
+  ${sub("Männlich oder weiblich?")}
+  ${cards([
+    ["Meistens an ة zu erkennen", "Aus مُدَرِّسٌ wird مُدَرِّسَةٌ. Vor dem ة steht immer ein Fatha."],
+    ["Eigenes Wort", "Manche Paare haben zwei verschiedene Wörter: أَخٌ – أُخْتٌ und ابْنٌ – بِنْتٌ."],
+    ["Körperteile", "Doppelte sind meistens weiblich, auch ohne ة: يَدٌ، رِجْلٌ، عَيْنٌ، أُذُنٌ. Einzelne sind männlich: رَأْسٌ، أَنْفٌ، فَمٌ، وَجْهٌ."]])}`));
+
+/* ---------- Menschen oder Sachen ---------- */
+html.push(sec("sachen", "Plural: Menschen oder Sachen?", "الْعَاقِلُ وَغَيْرُ الْعَاقِلِ",
+  X("In der Einzahl gibt es keinen Unterschied. Im Plural schon: Menschen bleiben Plural, Sachen und Tiere werden wie eine einzelne Frau behandelt (weibliche Einzahl)."),
+  tab(["", "Menschen", "Sachen und Tiere"], [
+    ["diese", "هَؤُلَاءِ طُلَّابٌ", "*هَذِهِ كُتُبٌ"],
+    ["jene", "أُولَئِكَ الرِّجَالُ", "*تِلْكَ سَيَّارَاتٌ"],
+    ["sie", "هُمْ صِغَارٌ", "*هِيَ صَغِيرَةٌ"],
+    ["Adjektiv", "طُلَّابٌ جُدُدٌ", "*كُتُبٌ جَدِيدَةٌ"],
+    ["Verb", "الطُّلَّابُ خَرَجُوا", "*الْكِلَابُ خَرَجَتْ"]])
+  + cards([
+    ["So gehst du vor", "Frag dich zuerst: Sind es Menschen? Wenn nein, nimm im Plural immer die weibliche Einzahl: هَذِهِ، تِلْكَ، هِيَ und Adjektiv mit ة."],
+    ["Tiere zählen zu den Sachen", "هَذِهِ الْحُمُرُ لِلْفَلَّاحِ – Diese Esel gehören dem Bauern."]])));
 
 /* ---------- 7b. Dual (Daten: DUAL_FORMEN in vocab.js) ---------- */
 const vgl = [
@@ -314,7 +476,6 @@ const vgl = [
   ["mit Adjektiv (f.)", "سَيَّارَةٌ كَبِيرَةٌ", "سَيَّارَتَانِ كَبِيرَتَانِ", "سَيَّارَاتٌ كَبِيرَةٌ"],
   ["ganzer Satz", "هَذَا كِتَابٌ", "هَذَانِ كِتَابَانِ", "هَذِهِ كُتُبٌ"]
 ];
-const hlAr = x => ar(x).replace('class="ar"', 'class="ar hl"');
 html.push(sec("dual", "Dual – genau zwei", "الْمُثَنَّى",
   "Das Arabische zählt anders als das Deutsche: eins = Einzahl, genau zwei = Dual, ab drei = Mehrzahl. (Lektion 18)",
   `<div class="ov-scroll"><table class="ov-table ov-dual"><thead><tr><th></th><th>Einzahl</th><th>Dual</th><th>Mehrzahl</th></tr></thead><tbody>${vgl.map(r => `<tr><td class="p">${arInline(T(r[0]))}</td><td>${ar(r[1])}</td><td>${hlAr(r[2])}</td><td>${ar(r[3])}</td></tr>`).join("")}</tbody></table></div>
@@ -325,9 +486,15 @@ html.push(sec("dual", "Dual – genau zwei", "الْمُثَنَّى",
     <div class="ov-card"><h3>Dual oder Plural?</h3><p>${arInline(T("Der Plural ist oft gebrochen und muss gelernt werden: كِتَابٌ ← كُتُبٌ. Beim Dual bleibt das Wort gleich, nur die Endung kommt dazu: كِتَابَانِ."))}</p></div>
     <div class="ov-card"><h3>Nach كَمْ kein Dual</h3><p>${arInline(T("Nach كَمْ (wie viele?) steht die Einzahl im Akkusativ. Der Dual kommt erst in der Antwort: كَمْ قَلَمًا عِنْدَكَ؟ عِنْدِي قَلَمَانِ."))}</p></div>
   </div>
-  <div class="ov-sub">Alle Dual-Formen aus Lektion 18</div>
-  <div class="ov-scroll"><table class="ov-table ov-dual"><thead><tr><th></th><th>Einzahl</th><th>Dual</th><th>Mehrzahl</th></tr></thead><tbody>${DUAL_FORMEN.map(x => `<tr><td class="p">${esc(x.deDual)}</td><td>${ar(x.s)}</td><td>${hlAr(x.d)}</td><td>${ar(x.p)}${x.pErg ? `<small class="fg-tag" style="display:block">ergänzt</small>` : ""}</td></tr>`).join("")}</tbody></table></div>
-  <p class="ov-lead" style="margin:.7rem 0 0"><span>Plurale mit „ergänzt“ stehen nicht in der Wörterliste des Buchs.</span> <a href="plural-uebung.html#dual" style="color:var(--gold-bright)">Dual jetzt üben</a></p>`));
+  <p class="ov-lead" style="margin:.8rem 0 0"><a href="plural-uebung.html#dual" style="color:var(--gold-bright)">Dual jetzt üben</a> · <a href="plural-uebung.html#dual-liste" style="color:var(--gold-bright)">Alle Dual-Formen in der Liste</a></p>`));
+
+/* ---------- Zählen mit كَمْ ---------- */
+html.push(sec("kam", T("Wie viele? – Fragen mit {0}", ar("كَمْ")), "",
+  X("Nach كَمْ steht das Nomen in der Einzahl und im Akkusativ (mansûb), auch wenn man im Deutschen die Mehrzahl sagt."),
+  exs([
+    ["كَمْ كِتَابًا؟", "Wie viele Bücher? (mit Extra-Alif)"],
+    ["كَمْ سَيَّارَةً؟", "Wie viele Autos? (auf ة, kein Alif)"],
+    ["كَمْ أَخًا لَكَ؟ – لِي أَخَوَانِ", "Wie viele Brüder hast du? – Ich habe zwei Brüder."]])));
 
 /* ---------- 8. Alle Regeln nach Lektion ---------- */
 const keys = Object.keys(SATZANALYSE).sort((a, b) => {
@@ -338,15 +505,26 @@ const rulesHtml = keys.map(k => {
   const cs = SATZANALYSE[k].concepts || [];
   if(!cs.length) return "";
   const label = (typeof SATZANALYSE_LABELS !== "undefined" && SATZANALYSE_LABELS[k]) || `Lektion ${k}`;
-  return `<div class="ov-lesson" data-lesson="${esc(k)}"><h3>${esc(label)} <span>${cs.length} Regeln</span></h3>${cs.map(c => `<div class="ov-rule" data-text="${esc((c.term + " " + c.explanation).toLowerCase())}"><b>${arInline(c.term)}</b><p>${arInline(c.explanation)}</p>${
-    c.quelle === undefined ? "" : (c.quelle === null ? `<div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div>` : `<div class="ov-src">📖 ${esc(c.quelle)}</div>`)}</div>`).join("")}</div>`;
+  return `<details class="ov-lesson" data-lesson="${esc(k)}"><summary><b>${esc(label)}</b> <span>${cs.length} Regeln</span></summary>${cs.map(c => `<div class="ov-rule" data-text="${esc((c.term + " " + c.explanation).toLowerCase())}"><b>${arInline(c.term)}</b><p>${arInline(c.explanation)}</p>${
+    c.quelle === undefined ? "" : (c.quelle === null ? `<div class="ov-src erg">Ergänzung – steht so nicht im deutschen Madina-Buch</div>` : `<div class="ov-src">📖 ${esc(c.quelle)}</div>`)}</div>`).join("")}</details>`;
 }).join("");
-html.push(sec("regeln", "Alle Regeln nach Lektion", "الْقَوَاعِدُ",
-  "Jede Regel aus dem Grammatik-Trainer mit Beispiel und Fundstelle im Buch.",
+html.push(sec("regeln", "Nachschlagen: alle Regeln nach Lektion", "الْقَوَاعِدُ",
+  "Tippe auf eine Lektion, um ihre Regeln mit Fundstelle im Buch zu sehen, oder suche direkt.",
   `<label class="ov-search"><span aria-hidden="true">🔍</span><input type="search" id="ov-q" placeholder="Regel suchen – z. B. Mudâf, Plural, هُمْ" autocomplete="off"></label><div id="ov-rules">${rulesHtml}</div><p class="ov-empty" id="ov-none" hidden>Keine Regel gefunden.</p>`));
 
-const jump = [["pronomen","Pronomen & Endungen"],["verben","Verben"],["fail","Fi'l & Fâ'il"],["hinweis","Hinweiswörter"],["faelle","Fälle"],["zarf","Zarf"],["frage","Fragewörter"],["plural","m/w & Plural"],["dual","Dual"],["regeln","Alle Regeln"]];
-document.getElementById("ov").innerHTML = `<nav class="ov-jump" aria-label="Abschnitte">${jump.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("")}</nav>` + html.join("");
+/* Reihenfolge und Gruppen der Bereiche – neue Bereiche hier eintragen */
+const GRUPPEN = [
+  ["Grundlagen", [["artikel","Artikel & Tanwîn"],["aussprache","Aussprache"],["hinweis","Hinweiswörter"],["frage","Fragewörter"]]],
+  ["Satzbau", [["nominal","Mubtada & Khabar"],["fail","Fi'l & Fâ'il"],["idafa","Idâfa"],["praep","Präpositionen"],["zarf","Zarf"],["adjektiv","Adjektiv"],["relativ","Relativsatz"]]],
+  ["Fälle", [["faelle","Fälle & Endungen"],["mabni","Mu'rab & Mabnī"]]],
+  ["Person & Verb", [["pronomen","Pronomen & Endungen"],["verben","Verben"]]],
+  ["Ein, zwei, viele", [["plural","m/w & Plural"],["sachen","Menschen oder Sachen?"],["dual","Dual"],["kam","كَمْ"]]],
+  ["Nachschlagen", [["regeln","Alle Regeln"]]]
+];
+const byId = {};
+html.forEach(h => { byId[h.match(/id="([^"]+)"/)[1]] = h; });
+document.getElementById("ov").innerHTML = `<nav class="ov-jump" aria-label="Abschnitte">${GRUPPEN.map(([g, l]) => `<div class="ov-jg"><span>${X(g)}</span><div>${l.map(([id, t]) => `<a href="#${id}">${X(t)}</a>`).join("")}</div></div>`).join("")}</nav>`
+  + GRUPPEN.map(([, l]) => l.map(([id]) => byId[id]).join("")).join("");
 
 /* Suche in den Regeln (Deutsch und Arabisch, Arabisch ohne Haraket) */
 const norm = t => String(t).toLowerCase().replace(/[ً-ٰٟـ]/g, "").normalize("NFKD").replace(/[̀-ͯ]/g, "");
@@ -357,10 +535,16 @@ document.getElementById("ov-q").addEventListener("input", e => {
   document.querySelectorAll(".ov-lesson").forEach(l => {
     let vis = 0;
     l.querySelectorAll(".ov-rule").forEach(r => { const ok = !q || r.dataset.n.includes(q); r.hidden = !ok; if(ok) vis++; });
-    l.hidden = !vis; if(vis) any = true;
+    l.hidden = !vis; l.open = !!q && !!vis; if(vis) any = true;
   });
   document.getElementById("ov-none").hidden = any;
 });
+/* Beim Drucken alle Lektionen aufklappen, danach wie vorher */
+let printOpen = [];
+window.addEventListener("beforeprint", () => { printOpen = [...document.querySelectorAll(".ov-lesson:not([open])")]; printOpen.forEach(d => d.open = true); });
+window.addEventListener("afterprint", () => { printOpen.forEach(d => d.open = false); });
+/* Die Bereiche entstehen erst hier – ein Link wie uebersicht.html#dual muss danach noch springen */
+if(location.hash){ const z = document.getElementById(location.hash.slice(1)); if(z) z.scrollIntoView(); }
 </script>
 <script src="ui.js?v=13"></script>
 </body>

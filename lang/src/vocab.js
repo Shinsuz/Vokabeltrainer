@@ -13,7 +13,7 @@ module.exports = [
 ["der Stift","kalem","the pen"],
 ["ein Schlüssel","bir anahtar","a key"],
 ["der Schlüssel","anahtar","the key"],
-["ein Schreibtisch, ein Burö (nach Lektion 7)","bir çalışma masası, bir büro (7. dersten sonra)","a desk, an office (after lesson 7)"],
+["ein Schreibtisch, ein Büro (nach Lektion 7)","bir çalışma masası, bir büro (7. dersten sonra)","a desk, an office (after lesson 7)"],
 ["der Schreibtisch, das Büro","çalışma masası, büro","the desk, the office"],
 ["ein Bett","bir yatak","a bed"],
 ["das Bett","yatak","the bed"],

@@ -7,7 +7,7 @@ const LESSONS = {
     { arabic: "كِتَابٌ", german: "ein Buch", plural: "كُتُبٌ", pluralBook: true, alt: { arabic: "الْكِتَابُ", german: "das Buch" }, categories: ["ism"] },
     { arabic: "قَلَمٌ", german: "ein Stift", plural: "أَقْلَامٌ", pluralBook: true, alt: { arabic: "الْقَلَمُ", german: "der Stift" }, categories: ["ism"] },
     { arabic: "مِفْتَاحٌ", german: "ein Schlüssel", alt: { arabic: "الْمِفْتَاحُ", german: "der Schlüssel" }, categories: ["ism"] },
-    { arabic: "مَكْتَبٌ", german: "ein Schreibtisch, ein Burö (nach Lektion 7)", plural: "مَكَاتِبُ", pluralBook: true, alt: { arabic: "الْمَكْتَبُ", german: "der Schreibtisch, das Büro" }, categories: ["ism"] },
+    { arabic: "مَكْتَبٌ", german: "ein Schreibtisch, ein Büro (nach Lektion 7)", plural: "مَكَاتِبُ", pluralBook: true, alt: { arabic: "الْمَكْتَبُ", german: "der Schreibtisch, das Büro" }, categories: ["ism"] },
     { arabic: "سَرِيرٌ", german: "ein Bett", plural: "سُرُرٌ", pluralBook: true, alt: { arabic: "السَّرِيرُ", german: "das Bett" }, categories: ["ism"] },
     { arabic: "كُرْسِيٌّ", german: "ein Stuhl", alt: { arabic: "الْكُرْسِيُّ", german: "der Stuhl" }, categories: ["ism"] },
     { arabic: "نَجْمٌ", german: "ein Stern", plural: "نُجُومٌ", pluralBook: true, alt: { arabic: "النَّجْمُ", german: "der Stern" }, categories: ["ism"] },
@@ -40,35 +40,35 @@ const LESSONS = {
   ],
 
   3: [
-    { arabic: "غَنِيٌّ", german: "reich", plural: "أَغْنِيَاءُ", pluralBook: true, categories: ["ism"] },
-    { arabic: "فَقِيرٌ", german: "arm", plural: "فُقَرَاءُ", pluralBook: true, categories: ["ism"] },
-    { arabic: "طَوِيلٌ", german: "groß (lang)", plural: "طِوَالٌ", pluralBook: true, categories: ["ism"] },
-    { arabic: "قَصِيرٌ", german: "kurz", plural: "قِصَارٌ", pluralBook: true, categories: ["ism"] },
-    { arabic: "بَارِدٌ", german: "kalt", categories: ["ism"] },
-    { arabic: "حَارٌّ", german: "heiß", categories: ["ism"] },
-    { arabic: "جَالِسٌ", german: "sitzend", categories: ["ism"] },
-    { arabic: "وَاقِفٌ", german: "stehend", categories: ["ism"] },
-    { arabic: "جَدِيدٌ", german: "neu", plural: "جُدُدٌ", pluralBook: true, categories: ["ism"] },
-    { arabic: "قَدِيمٌ", german: "alt", categories: ["ism"] },
-    { arabic: "قَرِيبٌ", german: "nah", categories: ["ism"] },
-    { arabic: "بَعِيدٌ", german: "fern", categories: ["ism"] },
-    { arabic: "نَظِيفٌ", german: "sauber", categories: ["ism"] },
-    { arabic: "وَسِخٌ", german: "schmutzig", categories: ["ism"] },
-    { arabic: "صَغِيرٌ", german: "klein", plural: "صِغَارٌ", pluralBook: true, categories: ["ism"] },
-    { arabic: "كَبِيرٌ", german: "groß", plural: "كِبَارٌ", pluralBook: true, categories: ["ism"] },
-    { arabic: "خَفِيفٌ", german: "leicht (im Sinne des Gewichtes)", categories: ["ism"] },
-    { arabic: "ثَقِيلٌ", german: "schwer", categories: ["ism"] },
+    { arabic: "غَنِيٌّ", german: "reich", plural: "أَغْنِيَاءُ", pluralBook: true, categories: ["adjektiv"] },
+    { arabic: "فَقِيرٌ", german: "arm", plural: "فُقَرَاءُ", pluralBook: true, categories: ["adjektiv"] },
+    { arabic: "طَوِيلٌ", german: "groß (lang)", plural: "طِوَالٌ", pluralBook: true, categories: ["adjektiv"] },
+    { arabic: "قَصِيرٌ", german: "kurz", plural: "قِصَارٌ", pluralBook: true, categories: ["adjektiv"] },
+    { arabic: "بَارِدٌ", german: "kalt", categories: ["adjektiv"] },
+    { arabic: "حَارٌّ", german: "heiß", categories: ["adjektiv"] },
+    { arabic: "جَالِسٌ", german: "sitzend", categories: ["adjektiv"] },
+    { arabic: "وَاقِفٌ", german: "stehend", categories: ["adjektiv"] },
+    { arabic: "جَدِيدٌ", german: "neu", plural: "جُدُدٌ", pluralBook: true, categories: ["adjektiv"] },
+    { arabic: "قَدِيمٌ", german: "alt", categories: ["adjektiv"] },
+    { arabic: "قَرِيبٌ", german: "nah", categories: ["adjektiv"] },
+    { arabic: "بَعِيدٌ", german: "fern", categories: ["adjektiv"] },
+    { arabic: "نَظِيفٌ", german: "sauber", categories: ["adjektiv"] },
+    { arabic: "وَسِخٌ", german: "schmutzig", categories: ["adjektiv"] },
+    { arabic: "صَغِيرٌ", german: "klein", plural: "صِغَارٌ", pluralBook: true, categories: ["adjektiv"] },
+    { arabic: "كَبِيرٌ", german: "groß", plural: "كِبَارٌ", pluralBook: true, categories: ["adjektiv"] },
+    { arabic: "خَفِيفٌ", german: "leicht (im Sinne des Gewichtes)", categories: ["adjektiv"] },
+    { arabic: "ثَقِيلٌ", german: "schwer", categories: ["adjektiv"] },
     { arabic: "الْوَرَقُ", german: "das Papier", categories: ["ism"] },
     { arabic: "الْمَاءُ", german: "das Wasser", categories: ["ism"] },
-    { arabic: "التُّفَاحُ", german: "die Äpfel", categories: ["ism"] },
-    { arabic: "جَمِيلٌ", german: "schön", categories: ["ism"] },
+    { arabic: "التُّفَّاحُ", german: "die Äpfel", categories: ["ism"] },
+    { arabic: "جَمِيلٌ", german: "schön", categories: ["adjektiv"] },
     { arabic: "الدُّكَّانُ", german: "das Geschäft", alt: { arabic: "دُكَّانٌ", german: "ein Geschäft" }, categories: ["ism"] },
-    { arabic: "حُلْوٌ", german: "süß", categories: ["ism"] },
-    { arabic: "مَرِيضٌ", german: "krank", categories: ["ism"] },
-    { arabic: "مكْسُوْرٌ", german: "kaputt, gebrochen", categories: ["ism"] },
-    { arabic: "المهندس", german: "der Ingenieur", categories: ["ism"] },
-    { arabic: "مُفْتاحٌ", german: "offen", categories: ["ism"] },
-    { arabic: "لذيذٌ", german: "lecker", categories: ["ism"] },
+    { arabic: "حُلْوٌ", german: "süß", categories: ["adjektiv"] },
+    { arabic: "مَرِيضٌ", german: "krank", categories: ["adjektiv"] },
+    { arabic: "مَكْسُورٌ", german: "kaputt, gebrochen", categories: ["adjektiv"] },
+    { arabic: "الْمُهَنْدِسُ", german: "der Ingenieur", categories: ["ism"] },
+    { arabic: "مَفْتُوحٌ", german: "offen", categories: ["adjektiv"] },
+    { arabic: "لَذِيذٌ", german: "lecker", categories: ["adjektiv"] },
     { arabic: "سَاعَةٌ ", german: "eine Uhr", plural: "سَاعَاتٌ", pluralBook: true, alt: { arabic: "السَّاعَةُ", german: "die Uhr" }, categories: ["ism"] },
     { arabic: "تُفَّاحَةٌ ", german: "ein Apfel", categories: ["ism"] },
     { arabic: "التُّفَّاحَةُ ", german: "der Apfel", categories: ["ism"] },
@@ -87,12 +87,12 @@ const LESSONS = {
     { arabic: "فِي", german: "in", categories: ["praeposition", "harf", "mabni"] },
     { arabic: "مِنْ", german: "von (wenn الـ nachfolgt, wird es zu مِنَ)", categories: ["praeposition", "harf", "mabni"] },
     { arabic: "إِلَى", german: "nach", categories: ["praeposition", "harf", "mabni"] },
-    { arabic: "الْفِلِبِّينُ", german: "Philippinen", categories: ["ism"] },
-    { arabic: "الْيَابَانُ", german: "Japan", categories: ["ism"] },
+    { arabic: "الْفِلِبِّينُ", german: "Philippinen", categories: ["name"] },
+    { arabic: "الْيَابَانُ", german: "Japan", categories: ["name"] },
     { arabic: "الْمَدْرَسَةُ", german: "die Schule", alt: { arabic: "مَدْرَسَةٌ", german: "eine Schule" }, categories: ["ism"] },
-    { arabic: "الصِّينُ", german: "China", categories: ["ism"] },
+    { arabic: "الصِّينُ", german: "China", categories: ["name"] },
     { arabic: "السُّوقُ", german: "der Markt", alt: { arabic: "سُوقٌ", german: "ein Markt" }, categories: ["ism"] },
-    { arabic: "الْهِنْدُ", german: "Indien", categories: ["ism"] },
+    { arabic: "الْهِنْدُ", german: "Indien", categories: ["name"] },
     { arabic: "الْجَامِعَةُ", german: "die Universität", alt: { arabic: "جَامِعَةٌ", german: "eine Universität" }, categories: ["ism"] },
     { arabic: "الْمُدِيرُ", german: "der Direktor", alt: { arabic: "مُدِيرٌ", german: "ein Direktor" }, categories: ["ism"] },
     { arabic: "ذَهَبَ", german: "Er ist gegangen", plural: "ذَهَبُوا", pluralBook: true, pluralType: "pronomen", categories: ["fiil", "mabni"] },
@@ -101,16 +101,16 @@ const LESSONS = {
 
   5: [
     { arabic: "الرَّسُولُ", german: "der Gesandte", alt: { arabic: "رَسُولٌ", german: "ein Gesandter" }, categories: ["ism"] },
-    { arabic: "تَحْتَ", german: "unter", categories: ["ism", "mudaf", "zarfmakan"] },
+    { arabic: "تَحْتَ", german: "unter", categories: ["mudaf", "zarfmakan"] },
     { arabic: "الْعَمُّ", german: "der Onkel (Bruder des Vaters)", plural: "الْأَعْمَامُ", categories: ["ism"] },
     { arabic: "الِابْنُ", german: "der Sohn", categories: ["ism"] },
     { arabic: "الشَّارِعُ", german: "die Straße", alt: { arabic: "شَارِعٌ", german: "eine Straße" }, categories: ["ism"] },
     { arabic: "السَّيَّارَةُ", german: "das Auto", plural: "السَّيَّارَاتُ", pluralBook: true, alt: { arabic: "سَيَّارَةٌ", german: "ein Auto" }, categories: ["ism"] },
-    { arabic: "الْكَعْبَةُ", german: "die Kaaba", categories: ["ism"] },
+    { arabic: "الْكَعْبَةُ", german: "die Kaaba", categories: ["name"] },
     { arabic: "هُنَا", german: "hier", categories: ["ismishara", "mabni", "zarfmakan"] },
     { arabic: "الْخَالُ", german: "der Onkel (Bruder der Mutter)", plural: "الْأَخْوَالُ", alt: { arabic: "خَالٌ", german: "ein Onkel (Bruder der Mutter)" }, categories: ["ism"] },
     { arabic: "هُنَاكَ", german: "dort", categories: ["ismishara", "mabni", "zarfmakan"] },
-    { arabic: "مُغْلَق", german: "verschlossen, geschlossen", categories: ["ism"] },
+    { arabic: "مُغْلَقٌ", german: "geschlossen, verschlossen", categories: ["adjektiv"] },
     { arabic: "الْبِنْتُ", german: "die Tochter, das Mädchen", categories: ["ism"] },
     { arabic: "الِاسْمُ", german: "der Name", categories: ["ism"] },
     { arabic: "الطَّبِيبُ", german: "der Arzt", categories: ["ism"] },
@@ -141,14 +141,14 @@ const LESSONS = {
     { arabic: "الْأَبُ", german: "der Vater", categories: ["ism"] },
     { arabic: "الرِّجْلُ", german: "das Bein", categories: ["ism"] },
     { arabic: "الثَّلَّاجَةُ", german: "der Kühlschrank", alt: { arabic: "ثَلَّاجَةٌ", german: "ein Kühlschrank" }, categories: ["ism"] },
-    { arabic: "سَرِيعٌ", german: "schnell", categories: ["ism"] },
+    { arabic: "سَرِيعٌ", german: "schnell", categories: ["adjektiv"] },
     { arabic: "الشَّايُ", german: "der Tee", categories: ["ism"] },
     { arabic: "النَّافِذَةُ", german: "das Fenster", alt: { arabic: "نَافِذَةٌ", german: "ein Fenster" }, categories: ["ism"] },
     { arabic: "الْمَغْرِبُ", german: "der Westen", categories: ["ism"] },
     { arabic: "الشَّرْقُ", german: "der Osten", categories: ["ism"] },
     { arabic: "الْقَهْوَةُ", german: "der Kaffee", categories: ["ism"] },
-    { arabic: "أَيْضاً", german: "auch", categories: ["ism"] },
-    { arabic: "جِدّاً", german: "sehr", categories: ["ism"] },
+    { arabic: "أَيْضاً", german: "auch", categories: ["adverb"] },
+    { arabic: "جِدّاً", german: "sehr", categories: ["adverb"] },
     { arabic: "لِمَنْ", german: "wessen oder wem gehört", categories: ["ismistifham", "mabni"] },
     { arabic: "لِـ", german: "gehören, besitzen, für", categories: ["praeposition", "harf", "mabni"] },
     { arabic: "شَمْسٌ ", german: "eine Sonne", alt: { arabic: "الشَّمْسُ", german: "die Sonne" }, categories: ["ism"] },
@@ -166,16 +166,16 @@ const LESSONS = {
     ],
 
   8: [
-    { arabic: "أَمْرِيكَا", german: "Amerika", categories: ["ism"] },
+    { arabic: "أَمْرِيكَا", german: "Amerika", categories: ["name"] },
     { arabic: "السِّكِّينُ", german: "das Messer", alt: { arabic: "سِكِّينٌ", german: "ein Messer" }, categories: ["ism"] },
-    { arabic: "مُغْلَقٌ", german: "geschlossen, verschlossen", categories: ["ism"] },
-    { arabic: "أَلْمَانِيَا", german: "Deutschland", categories: ["ism"] },
-    { arabic: "العِرَاقُ", german: "der Irak", categories: ["ism"] },
-    { arabic: "إِنْكِلْتِرَا", german: "England", categories: ["ism"] },
-    { arabic: "سُوِيسرَا", german: "Schweiz", categories: ["ism"] },
+    { arabic: "مُغْلَقٌ", german: "geschlossen, verschlossen", categories: ["adjektiv"] },
+    { arabic: "أَلْمَانِيَا", german: "Deutschland", categories: ["name"] },
+    { arabic: "العِرَاقُ", german: "der Irak", categories: ["name"] },
+    { arabic: "إِنْكِلْتِرَا", german: "England", categories: ["name"] },
+    { arabic: "سُوِيسْرَا", german: "Schweiz", categories: ["name"] },
     { arabic: "المُسْتَشْفَى", german: "das Krankenhaus", alt: { arabic: "مُسْتَشْفًى", german: "ein Krankenhaus" }, categories: ["ism"] },
-    { arabic: "خَلْفَ", german: "hinter", categories: ["ism", "mudaf", "zarfmakan"] },
-    { arabic: "أَمَامَ", german: "vor", categories: ["ism", "mudaf", "zarfmakan"] },
+    { arabic: "خَلْفَ", german: "hinter", categories: ["mudaf", "zarfmakan"] },
+    { arabic: "أَمَامَ", german: "vor", categories: ["mudaf", "zarfmakan"] },
     { arabic: "جَلَسَ", german: "er saß", categories: ["fiil", "mabni"] }
     ],
 
@@ -183,41 +183,41 @@ const LESSONS = {
     { arabic: "الفَاكِهَةُ", german: "das Obst", categories: ["ism"] },
     { arabic: "الإِنْكِلِيزِيَّةُ", german: "Englisch", categories: ["ism"] },
     { arabic: "العُصْفُورُ", german: "der Spatz (kleiner Vogel)", alt: { arabic: "عُصْفُورٌ", german: "ein Spatz (kleiner Vogel)" }, categories: ["ism"] },
-    { arabic: "صَعْبٌ", german: "schwierig", categories: ["ism"] },
+    { arabic: "صَعْبٌ", german: "schwierig", categories: ["adjektiv"] },
     { arabic: "الطَّائِرُ", german: "der Vogel (allgemein)", alt: { arabic: "طَائِرٌ", german: "ein Vogel (allgemein)" }, categories: ["ism"] },
     { arabic: "المَدِينَةُ", german: "die Stadt", alt: { arabic: "مَدِينَةٌ", german: "eine Stadt" }, categories: ["ism"] },
     { arabic: "العَرَبِيَّةُ", german: "Arabisch", categories: ["ism"] },
-    { arabic: "القَاهِرَةُ", german: "Kairo", categories: ["ism"] },
+    { arabic: "القَاهِرَةُ", german: "Kairo", categories: ["name"] },
     { arabic: "اللُّغَةُ", german: "die Sprache", alt: { arabic: "لُغَةٌ", german: "eine Sprache" }, categories: ["ism"] },
-    { arabic: "اليَوْمَ", german: "heute", categories: ["ism"] },
-    { arabic: "سَهْلٌ", german: "leicht (im Sinne der Komplextität)", categories: ["ism"] },
+    { arabic: "اليَوْمَ", german: "heute", categories: ["adverb"] },
+    { arabic: "سَهْلٌ", german: "leicht (im Sinne der Komplextität)", categories: ["adjektiv"] },
     { arabic: "لِمَاذَا", german: "warum", categories: ["ismistifham", "mabni"] },
-    { arabic: "مُجْتَهِدٌ", german: "fleißig", plural: "مُجْتَهِدُونَ", categories: ["ism"] },
+    { arabic: "مُجْتَهِدٌ", german: "fleißig", plural: "مُجْتَهِدُونَ", categories: ["adjektiv"] },
     { arabic: "الكُوبُ", german: "die Tasse, der Becher", alt: { arabic: "كُوبٌ", german: "eine Tasse, ein Becher" }, categories: ["ism"] },
-    { arabic: "شَهِيرٌ", german: "berühmt", categories: ["ism"] },
+    { arabic: "شَهِيرٌ", german: "berühmt", categories: ["adjektiv"] },
     { arabic: "الْمَكْتَبَةُ", german: "die Bücherei, der Buchladen", alt: { arabic: "مَكْتَبَةٌ", german: "eine Bücherei, ein Buchladen" }, categories: ["ism"] },
     { arabic: "الثَّانَوِيَّةُ", german: "die Oberstufe, Oberschule", alt: { arabic: "ثَانَوِيَّةٌ", german: "eine Oberstufe, Oberschule" }, categories: ["ism"] },
-    { arabic: "الآنَ", german: "jetzt", categories: ["ism", "mabni", "zarfzaman"] },
+    { arabic: "الآنَ", german: "jetzt", categories: ["mabni", "zarfzaman"] },
     { arabic: "الْوَزِيرُ", german: "der Minister", categories: ["ism"] },
     { arabic: "هُنَاكَ", german: "dort (hinten)", categories: ["ismishara", "mabni", "zarfmakan"] },
-    { arabic: "حَادٌّ", german: "scharf (bei Klingen u. ä.)", categories: ["ism"] },
+    { arabic: "حَادٌّ", german: "scharf (bei Klingen u. ä.)", categories: ["adjektiv"] },
     { arabic: "الْمُسْتَوْصَفُ", german: "die Klinik, das kleine Krankenhaus", alt: { arabic: "مُسْتَوْصَفٌ", german: "eine Klinik, ein kleines Krankenhaus" }, categories: ["ism"] },
     { arabic: "السُّوقُ", german: "der Markt", categories: ["ism"] },
     { arabic: "الْمِرْوَحَةُ", german: "der Ventilator", alt: { arabic: "مِرْوَحَةٌ", german: "ein Ventilator" }, categories: ["ism"] },
-    { arabic: "إِنْدُونِيسِيَا", german: "Indonesien", categories: ["ism"] },
-    { arabic: "الْكُوَيْتُ", german: "Kuwait", categories: ["ism"] },
+    { arabic: "إِنْدُونِيسِيَا", german: "Indonesien", categories: ["name"] },
+    { arabic: "الْكُوَيْتُ", german: "Kuwait", categories: ["name"] },
     { arabic: "الشَّارِعُ", german: "die Straße", categories: ["ism"] },
-    { arabic: "عِنْدَ", german: "mit, bei", categories: ["ism", "mudaf", "zarfmakan"] },
+    { arabic: "عِنْدَ", german: "mit, bei", categories: ["mudaf", "zarfmakan"] },
     { arabic: "الَّذِي", german: "der, welcher", categories: ["ismmawsul", "mabni"] },
-    { arabic: "فَرَنْسَا", german: "Frankreich", categories: ["ism"] },
+    { arabic: "فَرَنْسَا", german: "Frankreich", categories: ["name"] },
     { arabic: "السَّبُّورَةُ", german: "die Tafel", alt: { arabic: "سَبُّورَةٌ", german: "eine Tafel" }, categories: ["ism"] },
     { arabic: "الْمِحْرَابُ", german: "die Mihrab (Gebetsnische)", alt: { arabic: "مِحْرَابٌ", german: "eine Mihrab (Gebetsnische)" }, categories: ["ism"] },
     { arabic: "الْيَوْمُ", german: "der Tag", alt: { arabic: "يَوْمٌ", german: "ein Tag" }, categories: ["ism"] },
-    { arabic: "كَسْلَانُ", german: "faul", categories: ["ism"] },
-    { arabic: "جَوْعَانُ", german: "hungrig", categories: ["ism"] },
-    { arabic: "عَطْشَانُ", german: "durstig", categories: ["ism"] },
-    { arabic: "غَضْبَانُ", german: "ärgerlich", categories: ["ism"] },
-    { arabic: "مَلآنُ", german: "voll", categories: ["ism"] }
+    { arabic: "كَسْلَانُ", german: "faul", categories: ["adjektiv"] },
+    { arabic: "جَوْعَانُ", german: "hungrig", categories: ["adjektiv"] },
+    { arabic: "عَطْشَانُ", german: "durstig", categories: ["adjektiv"] },
+    { arabic: "غَضْبَانُ", german: "ärgerlich", categories: ["adjektiv"] },
+    { arabic: "مَلآنُ", german: "voll", categories: ["adjektiv"] }
     ],
 
     10: [
@@ -235,13 +235,13 @@ const LESSONS = {
       { arabic: "لِي", german: "gehört mir", categories: ["praeposition", "pronomen", "mabni"] },
       { arabic: "ذَهَبْتُ", german: "ich ging", plural: "ذَهَبْنَا", pluralType: "pronomen", pluralBook: true, categories: ["fiil", "mabni"] },
       { arabic: "ذَهَبْتَ", german: "du gingst (m.)", plural: "ذَهَبْتُمْ", pluralType: "pronomen", pluralBook: true, categories: ["fiil", "mabni"] },
-      { arabic: "مَعَ", german: "mit", categories: ["ism", "mudaf"] },
+      { arabic: "مَعَ", german: "mit", categories: ["mudaf"] },
       { arabic: "بِ", german: "an, in", categories: ["praeposition", "harf", "mabni"] },
       { arabic: "بِالْجَامِعَةِ", german: "an der Universität", categories: ["praeposition", "ism"] },
       { arabic: "الزَّمِيلُ", german: "der Kollege, der Mitschüler", categories: ["ism"] },
       { arabic: "الفَتَى", german: "der junge Mann", categories: ["ism"] },
       { arabic: "الزَّوْجُ", german: "der Ehegatte", categories: ["ism"] },
-      { arabic: "وَاحِدٌ", german: "eins", categories: ["ism"] },
+      { arabic: "وَاحِدٌ", german: "eins", categories: ["zahl"] },
       { arabic: "الطِفْلُ", german: "das Kind", alt: { arabic: "طِفْلٌ", german: "ein Kind" }, categories: ["ism"] },
       { arabic: "مَا", german: "was, keine/nicht (als Verneinung)", categories: ["harf", "ismistifham", "mabni"] },
     ],
@@ -260,7 +260,7 @@ const LESSONS = {
       { arabic: "الْعَمُّ", german: "der Onkel (väterlicherseits)", plural: "الْأَعْمَامُ", categories: ["ism"] },
       { arabic: "الشَّجَرَةُ", german: "der Baum", plural: "الْأَشْجَارُ", alt: { arabic: "شَجَرَةٌ", german: "ein Baum" }, categories: ["ism"] },
       { arabic: "الْعَمَّةُ", german: "die Tante (väterlicherseits)", plural: "الْعَمَّاتُ", categories: ["ism"] },
-      { arabic: "سُورِيَا", german: "Syrien", categories: ["ism"] },
+      { arabic: "سُورِيَا", german: "Syrien", categories: ["name"] },
       { arabic: "الْخَالُ", german: "der Onkel (mütterlicherseits)", plural: "الْأَخْوَالُ", categories: ["ism"] },
       { arabic: "الْمَدْرَسَةُ الِابْتِدَائِيَّةُ", german: "die Grundschule, die Unterstufe", categories: ["ism"] },
       { arabic: "الْمَدْرَسَةُ الْمُتَوَسِّطَةُ", german: "die Mittelschule, die Mittelstufe", categories: ["ism"] },
@@ -269,27 +269,27 @@ const LESSONS = {
       { arabic: "الْمُفَتِّشُ", german: "der Inspektor", plural: "الْمُفَتِّشُونَ", alt: { arabic: "مُفَتِّشٌ", german: "ein Inspektor" }, categories: ["ism"] },
       { arabic: "مُسْتَشْفَى الْوِلَادَةِ", german: "das Entbindungsheim", categories: ["ism"] },
       { arabic: "الْفَتَاةُ", german: "die junge Frau", plural: "الْفَتَيَاتُ", categories: ["ism"] },
-      { arabic: "يَا سَيِّدِي", german: "mein Herr!"},
+      { arabic: "يَا سَيِّدِي", german: "mein Herr!", categories: ["redewendung"] },
       { arabic: "الدَّفْتَرُ", german: "das Heft", plural: "الدَّفَاتِرُ", alt: { arabic: "دَفْتَرٌ", german: "ein Heft" }, categories: ["ism"] },
-      { arabic: "يَا سَيِّدَتِي", german: "meine Dame!"},
-      { arabic: "مَالِيزِيَا", german: "Malaysia", categories: ["ism"] },
-      { arabic: "كَيْفَ حَالُكَ؟", german: "Wie geht es dir? / Wie geht es Ihnen?"},
-      { arabic: "أَنَا بِخَيْرٍ", german: "Mir geht es gut."},
+      { arabic: "يَا سَيِّدَتِي", german: "meine Dame!", categories: ["redewendung"] },
+      { arabic: "مَالِيزِيَا", german: "Malaysia", categories: ["name"] },
+      { arabic: "كَيْفَ حَالُكَ؟", german: "Wie geht es dir? / Wie geht es Ihnen?", categories: ["redewendung"] },
+      { arabic: "أَنَا بِخَيْرٍ", german: "Mir geht es gut.", categories: ["redewendung"] },
       /* Singularformen zu den Pluralen aus dem Buch (Lektion 12) — für den Plural-Trainer */
       { arabic: "أُمٌّ", german: "eine Mutter", plural: "أُمَّهَاتٌ", categories: ["ism"] },
       { arabic: "أَبٌ", german: "ein Vater", plural: "آبَاءٌ", categories: ["ism"] },
       { arabic: "وَزِيرٌ", german: "ein Minister", plural: "وُزَرَاءُ", categories: ["ism"] },
       { arabic: "عَالِمٌ", german: "ein Gelehrter", plural: "عُلَمَاءُ", alt: { arabic: "الْعَالِمُ", german: "der Gelehrte" }, categories: ["ism"] },
-      { arabic: "قَوِيٌّ", german: "stark", plural: "أَقْوِيَاءُ", categories: ["ism"] },
-      { arabic: "ضَعِيفٌ", german: "schwach", plural: "ضِعَافٌ", categories: ["ism"] },
+      { arabic: "قَوِيٌّ", german: "stark", plural: "أَقْوِيَاءُ", categories: ["adjektiv"] },
+      { arabic: "ضَعِيفٌ", german: "schwach", plural: "ضِعَافٌ", categories: ["adjektiv"] },
       { arabic: "أُمَّهَاتٌ", german: "Mütter (Plural von أُمٌّ)", categories: ["ism"] },
       { arabic: "آبَاءٌ", german: "Väter (Plural von أَبٌ)", categories: ["ism"] },
       { arabic: "وُزَرَاءُ", german: "Minister (Plural von وَزِيرٌ)", categories: ["ism"] },
       { arabic: "عُلَمَاءُ", german: "Gelehrte (Plural von عَالِمٌ)", categories: ["ism"] },
-      { arabic: "أَقْوِيَاءُ", german: "Starke (Plural von قَوِيٌّ)", categories: ["ism"] },
-      { arabic: "ضِعَافٌ", german: "Schwache (Plural von ضَعِيفٌ)", categories: ["ism"] },
-      { arabic: "بَعْدَ", german: "nach (zeitlich; immer Mudâf, das folgende Substantiv steht im Genitiv: بَعْدَ الدَّرْسِ)", categories: ["ism", "mudaf", "zarfzaman"] },
-      { arabic: "الْمَمْلَكَةُ الْعَرَبِيَّةُ السُّعُودِيَّةُ", german: "das Königreich Saudi-Arabien", categories: ["ism"] },
+      { arabic: "أَقْوِيَاءُ", german: "Starke (Plural von قَوِيٌّ)", categories: ["adjektiv"] },
+      { arabic: "ضِعَافٌ", german: "Schwache (Plural von ضَعِيفٌ)", categories: ["adjektiv"] },
+      { arabic: "بَعْدَ", german: "nach (zeitlich; immer Mudâf, das folgende Substantiv steht im Genitiv: بَعْدَ الدَّرْسِ)", categories: ["mudaf", "zarfzaman"] },
+      { arabic: "الْمَمْلَكَةُ الْعَرَبِيَّةُ السُّعُودِيَّةُ", german: "das Königreich Saudi-Arabien", categories: ["name"] },
     ],
     /* Lektion 13 = Teil A + Teil B + Teil C */
     "13": [
@@ -317,13 +317,13 @@ const LESSONS = {
       { arabic: "إِخْوَةٌ", german: "Brüder (Plural von أَخٌ) — vor allem für leibliche Brüder (Blutsverwandte)", categories: ["ism"] },
       { arabic: "إِخْوَانٌ", german: "Brüder (Plural von أَخٌ) — im allgemeinen Gebrauch, z. B. als Anrede an Fremde: يَا إِخْوَانُ (Brüder!); für leibliche Brüder (Blutsverwandte) إِخْوَةٌ", categories: ["ism"] },
       { arabic: "فِتْيَةٌ", german: "Jungen, junge Männer (Plural von فَتًى)", categories: ["ism"] },
-      { arabic: "أَسْمَاءُ", german: "Namen (Plural von اسْمٌ)", categories: ["ism"] },
-      { arabic: "طِوَالٌ", german: "groß, lang (Plural von طَوِيلٌ)", categories: ["ism"] },
+      { arabic: "أَسْمَاءٌ", german: "Namen (Plural von اسْمٌ)", categories: ["ism"] },
+      { arabic: "طِوَالٌ", german: "groß, lang (Plural von طَوِيلٌ)", categories: ["adjektiv"] },
       { arabic: "رِجَالٌ", german: "Männer (Plural von رَجُلٌ)", categories: ["ism"] },
       { arabic: "طُلَّابٌ", german: "Studenten (Plural von طَالِبٌ)", categories: ["ism"] },
       { arabic: "النَّاسُ", german: "die Leute, die Menschen", categories: ["ism"] },
-      { arabic: "جُدُدٌ", german: "neu (Plural von جَدِيدٌ)", categories: ["ism"] },
-      { arabic: "قِصَارٌ", german: "kurz, klein (Plural von قَصِيرٌ)", categories: ["ism"] },
+      { arabic: "جُدُدٌ", german: "neu (Plural von جَدِيدٌ)", categories: ["adjektiv"] },
+      { arabic: "قِصَارٌ", german: "kurz, klein (Plural von قَصِيرٌ)", categories: ["adjektiv"] },
       { arabic: "ضَيْفٌ", german: "Gast", plural: "ضُيُوفٌ", alt: { arabic: "الضَّيْفُ", german: "der Gast" }, categories: ["ism"] },
       { arabic: "ضُيُوفٌ", german: "Gäste (Plural von ضَيْفٌ)", categories: ["ism"] },
       { arabic: "حَاجٌّ", german: "Pilger", plural: "حُجَّاجٌ", alt: { arabic: "الْحَاجُّ", german: "der Pilger" }, categories: ["ism"] },
@@ -338,8 +338,8 @@ const LESSONS = {
       { arabic: "زُمَلَاءُ", german: "Kollegen (Plural von زَمِيلٌ)", categories: ["ism"] },
       { arabic: "ابْنٌ", german: "Sohn", plural: "أَبْنَاءٌ", categories: ["ism"] },
       { arabic: "أَبْنَاءٌ", german: "Söhne (Plural von ابْنٌ)", categories: ["ism"] },
-      { arabic: "مُجْتَهِدٌ", german: "fleißig", plural: "مُجْتَهِدُونَ", categories: ["ism"] },
-      { arabic: "مُجْتَهِدُونَ", german: "fleißig (gesunder Plural von مُجْتَهِدٌ)", categories: ["ism"] },
+      { arabic: "مُجْتَهِدٌ", german: "fleißig", plural: "مُجْتَهِدُونَ", categories: ["adjektiv"] },
+      { arabic: "مُجْتَهِدُونَ", german: "fleißig (gesunder Plural von مُجْتَهِدٌ)", categories: ["adjektiv"] },
       { arabic: "شَيْخٌ", german: "alter Mann, Gelehrter", plural: "شُيُوخٌ", alt: { arabic: "الشَّيْخُ", german: "der alte Mann, der Gelehrte" }, categories: ["ism"] },
       { arabic: "شُيُوخٌ", german: "alte Männer, Gelehrte (Plural von شَيْخٌ)", categories: ["ism"] },
 
@@ -354,7 +354,7 @@ const LESSONS = {
       { arabic: "جَبَلٌ", german: "ein Berg", plural: "جِبَالٌ", alt: { arabic: "الْجَبَلُ", german: "der Berg" }, categories: ["ism"] },
       { arabic: "أَخٌ", german: "ein Bruder", plural: "إِخْوَةٌ", alt: { arabic: "الْأَخُ", german: "der Bruder" }, categories: ["ism"] },
       { arabic: "فَتًى", german: "ein junger Mann", plural: "فِتْيَةٌ", categories: ["ism"] },
-      { arabic: "اسْمٌ", german: "ein Name", plural: "أَسْمَاءُ", categories: ["ism"] },
+      { arabic: "اسْمٌ", german: "ein Name", plural: "أَسْمَاءٌ", categories: ["ism"] },
       { arabic: "عَمٌّ", german: "ein Onkel (väterlicherseits)", plural: "أَعْمَامٌ", categories: ["ism"] },
       { arabic: "فَلَّاحٌ", german: "ein Bauer", plural: "فَلَّاحُونَ", categories: ["ism"] },
 
@@ -395,8 +395,8 @@ const LESSONS = {
       { arabic: "ذَهَبْتُمْ", german: "ihr gingt (m. Pl.; Plural von ذَهَبْتَ „du gingst“, m. s.)", categories: ["fiil", "mabni"] },
       { arabic: "ذَهَبْنَا", german: "wir gingen (dhahabnâ — das „a“ am Ende ist lang; bei ذَهَبْنَ „sie gingen“, f. Pl., ist es kurz)", categories: ["fiil", "mabni"] },
       { arabic: "أَيُّ", german: "welcher, welche, welches (wird als Mudâf verwendet; nach einer Präposition im Genitiv: مِنْ أَيِّ بَلَدٍ؟)", categories: ["ismistifham", "mudaf"] },
-      { arabic: "أَهْلًا وَسَهْلًا وَمَرْحَبًا", german: "Herzlich willkommen!", categories: ["ism"] },
-      { arabic: "شَفَاهُ اللَّهُ", german: "Möge Allah ihm Gesundheit geben!", categories: ["fiil"] },
+      { arabic: "أَهْلًا وَسَهْلًا وَمَرْحَبًا", german: "Herzlich willkommen!", categories: ["redewendung"] },
+      { arabic: "شَفَاهُ اللَّهُ", german: "Möge Allah ihm Gesundheit geben!", categories: ["redewendung"] },
 
       /* ---- Wörter ---- */
       { arabic: "الدُّسْتُورُ", german: "die Verfassung", alt: { arabic: "دُسْتُورٌ", german: "eine Verfassung" }, categories: ["ism"] },
@@ -414,10 +414,10 @@ const LESSONS = {
       { arabic: "يَوْمُ السَّبْتِ", german: "der Samstag", categories: ["ism", "mudaf"] },
       { arabic: "كُلِّيَّةُ الشَّرِيعَةِ", german: "die Fakultät für islamisches Recht", categories: ["ism", "mudaf"] },
       { arabic: "الشَّهْرُ", german: "der Monat", alt: { arabic: "شَهْرٌ", german: "ein Monat" }, categories: ["ism"] },
-      { arabic: "نَصْرَانِيٌّ", german: "christlich (ein Christ)", plural: "نَصَارَى", pluralType: "gebrochen", pluralBook: true, categories: ["ism"] },
-      { arabic: "رَجَبٌ", german: "Rajab (islamischer Monat)", categories: ["ism"] },
+      { arabic: "نَصْرَانِيٌّ", german: "christlich (ein Christ)", plural: "نَصَارَى", pluralType: "gebrochen", pluralBook: true, categories: ["adjektiv"] },
+      { arabic: "رَجَبٌ", german: "Rajab (islamischer Monat)", categories: ["name"] },
       { arabic: "النَّبِيُّ", german: "der Prophet", alt: { arabic: "نَبِيٌّ", german: "ein Prophet" }, categories: ["ism"] },
-      { arabic: "الْيُونَانُ", german: "Griechenland", categories: ["ism"] },
+      { arabic: "الْيُونَانُ", german: "Griechenland", categories: ["name"] },
       { arabic: "الدِّينُ", german: "die Religion", alt: { arabic: "دِينٌ", german: "eine Religion" }, categories: ["ism"] },
       { arabic: "إِخْوَةٌ", german: "Brüder (Plural von أَخٌ) — vor allem für leibliche Brüder (Blutsverwandte)", categories: ["ism"] },
       { arabic: "إِخْوَانٌ", german: "Brüder (Plural von أَخٌ) — im allgemeinen Gebrauch, z. B. als Anrede an Fremde: يَا إِخْوَانُ (Brüder!); für leibliche Brüder (Blutsverwandte) إِخْوَةٌ", categories: ["ism"] },
@@ -434,12 +434,12 @@ const LESSONS = {
       { arabic: "ذَهَبْتُنَّ", german: "ihr gingt, ihr seid gegangen (f. Pl.; Plural von ذَهَبْتِ „du gingst“, f. s.)", categories: ["fiil", "mabni"] },
 
       /* ---- Wörter ---- */
-      { arabic: "قَبْلَ", german: "vor (zeitlich; immer Mudâf, das folgende Substantiv steht im Genitiv: قَبْلَ الصَّلَاةِ)", categories: ["ism", "mudaf", "zarfzaman"] },
-      { arabic: "بَعْدَ", german: "nach (zeitlich; immer Mudâf, das folgende Substantiv steht im Genitiv: بَعْدَ الدَّرْسِ)", categories: ["ism", "mudaf", "zarfzaman"] },
+      { arabic: "قَبْلَ", german: "vor (zeitlich; immer Mudâf, das folgende Substantiv steht im Genitiv: قَبْلَ الصَّلَاةِ)", categories: ["mudaf", "zarfzaman"] },
+      { arabic: "بَعْدَ", german: "nach (zeitlich; immer Mudâf, das folgende Substantiv steht im Genitiv: بَعْدَ الدَّرْسِ)", categories: ["mudaf", "zarfzaman"] },
       { arabic: "الْأُسْبُوعُ", german: "die Woche", alt: { arabic: "أُسْبُوعٌ", german: "eine Woche" }, categories: ["ism"] },
       { arabic: "رَجَعَ", german: "er kehrte zurück", categories: ["fiil", "mabni"] },
-      { arabic: "القَاهِرَةُ", german: "Kairo", categories: ["ism"] },
-      { arabic: "الآنَ", german: "jetzt", categories: ["ism", "mabni", "zarfzaman"] },
+      { arabic: "القَاهِرَةُ", german: "Kairo", categories: ["name"] },
+      { arabic: "الآنَ", german: "jetzt", categories: ["mabni", "zarfzaman"] },
       { arabic: "مَتَى", german: "wann", categories: ["ismistifham", "mabni"] },
       { arabic: "كَيْفَ", german: "wie", categories: ["ismistifham", "mabni"] },
       { arabic: "الشَّهْرُ", german: "der Monat", alt: { arabic: "شَهْرٌ", german: "ein Monat" }, categories: ["ism"] },
@@ -451,8 +451,8 @@ const LESSONS = {
 
     "16": [
       /* ---- Grammatik: vernunftbegabt / nicht vernunftbegabt ---- */
-      { arabic: "عَاقِلٌ", german: "vernunftbegabt, rational (Menschen, auch Engel u. Ä.) — ihr Plural wird als Plural behandelt: هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ.", categories: ["ism"] },
-      { arabic: "غَيْرُ عَاقِلٍ", german: "nicht vernunftbegabt, irrational (Sachen, Tiere, Begriffe) — ihr Plural wird wie weiblicher Singular behandelt: هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ.", categories: ["ism"] },
+      { arabic: "عَاقِلٌ", german: "vernunftbegabt, rational (Menschen, auch Engel u. Ä.) — ihr Plural wird als Plural behandelt: هَؤُلَاءِ طُلَّابٌ جُدُدٌ. هُمْ صِغَارٌ.", categories: ["adjektiv"] },
+      { arabic: "غَيْرُ عَاقِلٍ", german: "nicht vernunftbegabt, irrational (Sachen, Tiere, Begriffe) — ihr Plural wird wie weiblicher Singular behandelt: هَذِهِ كُتُبٌ جَدِيدَةٌ. هِيَ صَغِيرَةٌ.", categories: ["adjektiv"] },
       { arabic: "خَرَجَ", german: "Er ist hinaus gegangen", plural: "خَرَجُوا", pluralBook: true, pluralType: "pronomen", categories: ["fiil", "mabni"] },
       { arabic: "خَرَجُوا", german: "sie gingen hinaus (m. Pl., vernunftbegabt: الطُّلَّابُ خَرَجُوا — die Studenten gingen hinaus)", categories: ["fiil", "mabni"] },
       { arabic: "خَرَجَتْ", german: "sie ging hinaus (f. s.; auch für den Plural von Nicht-Vernunftbegabtem: الْكِلَابُ خَرَجَتْ — die Hunde gingen hinaus)", categories: ["fiil", "mabni"] },
@@ -478,7 +478,7 @@ const LESSONS = {
       { arabic: "كِتَابٌ", german: "ein Buch", plural: "كُتُبٌ", pluralBook: true, alt: { arabic: "الْكِتَابُ", german: "das Buch" }, categories: ["ism"] },
       { arabic: "حِمَارٌ", german: "ein Esel", plural: "حُمُرٌ", pluralBook: true, alt: { arabic: "الْحِمَارُ", german: "der Esel" }, categories: ["ism"] },
       { arabic: "سَرِيرٌ", german: "ein Bett", plural: "سُرُرٌ", pluralBook: true, alt: { arabic: "السَّرِيرُ", german: "das Bett" }, categories: ["ism"] },
-      { arabic: "مَكْتَبٌ", german: "ein Schreibtisch, ein Burö (nach Lektion 7)", plural: "مَكَاتِبُ", pluralBook: true, alt: { arabic: "الْمَكْتَبُ", german: "der Schreibtisch, das Büro" }, categories: ["ism"] },
+      { arabic: "مَكْتَبٌ", german: "ein Schreibtisch, ein Büro (nach Lektion 7)", plural: "مَكَاتِبُ", pluralBook: true, alt: { arabic: "الْمَكْتَبُ", german: "der Schreibtisch, das Büro" }, categories: ["ism"] },
       { arabic: "سَاعَةٌ ", german: "eine Uhr", plural: "سَاعَاتٌ", pluralBook: true, alt: { arabic: "السَّاعَةُ", german: "die Uhr" }, categories: ["ism"] },
       { arabic: "السَّيَّارَةُ", german: "das Auto", plural: "السَّيَّارَاتُ", pluralBook: true, alt: { arabic: "سَيَّارَةٌ", german: "ein Auto" }, categories: ["ism"] },
     ],
@@ -492,11 +492,11 @@ const LESSONS = {
       /* ---- Wörter ---- */
       { arabic: "الشَّرِكَةُ", german: "die Firma", plural: "الشَّرِكَاتُ", pluralBook: true, alt: { arabic: "شَرِكَةٌ", german: "eine Firma" }, categories: ["ism"] },
       { arabic: "مُدِيرُ الشَّرِكَةِ", german: "der Direktor der Firma", categories: ["ism"] },
-      { arabic: "رَخِيصٌ", german: "billig", categories: ["ism"] },
-      { arabic: "يَابَانِيَّةٌ", german: "japanisch (f.; z. B. السَّاعَةُ الْيَابَانِيَّةُ – die japanische Uhr)", categories: ["ism"] },
+      { arabic: "رَخِيصٌ", german: "billig", categories: ["adjektiv"] },
+      { arabic: "يَابَانِيَّةٌ", german: "japanisch (f.; z. B. السَّاعَةُ الْيَابَانِيَّةُ – die japanische Uhr)", categories: ["adjektiv"] },
       { arabic: "الْقَمِيصُ", german: "das Hemd", plural: "الْقُمْصَانُ", pluralBook: true, alt: { arabic: "قَمِيصٌ", german: "ein Hemd" }, categories: ["ism"] },
       { arabic: "اللُّغَةُ", german: "die Sprache", plural: "اللُّغَاتُ", pluralBook: true, alt: { arabic: "لُغَةٌ", german: "eine Sprache" }, categories: ["ism"] },
-      { arabic: "كَثِيرَةٌ", german: "viele (f.; z. B. لُغَاتٌ كَثِيرَةٌ – viele Sprachen)", categories: ["ism"] },
+      { arabic: "كَثِيرَةٌ", german: "viele (f.; z. B. لُغَاتٌ كَثِيرَةٌ – viele Sprachen)", categories: ["adjektiv"] },
 
       /* ---- Plurale aus Übung 4 (هَاتِ جَمْعَ الْكَلِمَاتِ الْآتِيَةِ) ----
          gleiche Einträge wie in den früheren Lektionen, damit sie auch hier in der Wortliste stehen */
@@ -594,7 +594,11 @@ const LESSONS = {
    ar = arabischer Fachbegriff, de = deutsche Bezeichnung fürs Glossar).
    Die Reihenfolge hier bestimmt die Reihenfolge im Glossar.
 */
+/* Wortarten. Im Arabischen zählen Nomen, Adjektive und Namen alle als Ism – hier sind sie
+   zum Lernen getrennt: ism = Nomen (Sachen, Menschen, Tiere, Begriffe). */
 const CATEGORIES = {
+  ism:            { ar: "اسْم",            de: "Nomen" },
+  adjektiv:       { ar: "نَعْت",            de: "Adjektiv" },
   fiil:           { ar: "فِعْل",            de: "Verb" },
   praeposition:   { ar: "حَرْفُ جَرّ",       de: "Präposition" },
   harf:           { ar: "حَرْف",            de: "Partikel" },
@@ -602,11 +606,14 @@ const CATEGORIES = {
   ismishara:      { ar: "اسْمُ إِشَارَة",      de: "Demonstrativpronomen" },
   ismmawsul:      { ar: "اِسْمٌ مَوْصُولٌ",     de: "Relativpronomen" },
   ismistifham:    { ar: "اِسْمُ اسْتِفْهَام",   de: "Fragewort" },
+  adverb:         { ar: "",               de: "Adverb" },
+  zahl:           { ar: "عَدَد",            de: "Zahlwort" },
+  name:           { ar: "عَلَم",            de: "Name" },
+  redewendung:    { ar: "",               de: "Redewendung" },
   mudaf:          { ar: "مُضَاف",           de: "Mudâf (steht immer als Mudâf)" },
   zarfmakan:      { ar: "ظَرْفُ مَكَانٍ",     de: "Zarf des Ortes (Ortsangabe)" },
   zarfzaman:      { ar: "ظَرْفُ زَمَانٍ",     de: "Zarf der Zeit (Zeitangabe)" },
   mabni:          { ar: "مَبْنِي",           de: "Mabnī (indeklinabel)" },
-  ism:            { ar: "اسْم",            de: "Nomen (inkl. Adjektive und Namen)" },
 };
 
 const LESSON_LABELS = {
@@ -817,7 +824,7 @@ const DUAL_FORMEN = [
   { s: "مِنْدِيلٌ", d: "مِنْدِيلَانِ", p: "مَنَادِيلُ", pErg: true, art: "nomen", regel: "an", de: "ein Tuch", deDual: "zwei Tücher" },
   { s: "مَسْجِدٌ", d: "مَسْجِدَانِ", p: "مَسَاجِدُ", art: "nomen", regel: "an", de: "eine Moschee", deDual: "zwei Moscheen" },
   { s: "عِيدٌ", d: "عِيدَانِ", p: "أَعْيَادٌ", pErg: true, art: "nomen", regel: "an", de: "ein Fest", deDual: "zwei Feste" },
-  { s: "اسْمٌ", d: "اسْمَانِ", p: "أَسْمَاءُ", art: "nomen", regel: "an", de: "ein Name", deDual: "zwei Namen" },
+  { s: "اسْمٌ", d: "اسْمَانِ", p: "أَسْمَاءٌ", art: "nomen", regel: "an", de: "ein Name", deDual: "zwei Namen" },
   { s: "كَلْبٌ", d: "كَلْبَانِ", p: "كِلَابٌ", art: "nomen", regel: "an", de: "ein Hund", deDual: "zwei Hunde" },
   { s: "وَلَدٌ", d: "وَلَدَانِ", p: "أَوْلَادٌ", art: "nomen", regel: "an", de: "ein Junge", deDual: "zwei Jungen" },
   { s: "رَجُلٌ", d: "رَجُلَانِ", p: "رِجَالٌ", art: "nomen", regel: "an", de: "ein Mann", deDual: "zwei Männer" },
@@ -842,14 +849,14 @@ const DUAL_FORMEN = [
   { s: "غُرْفَةٌ", d: "غُرْفَتَانِ", p: "غُرَفٌ", pErg: true, art: "nomen", regel: "ta", de: "ein Zimmer", deDual: "zwei Zimmer" },
   { s: "مَدْرَسَةٌ", d: "مَدْرَسَتَانِ", p: "مَدَارِسُ", pErg: true, art: "nomen", regel: "ta", de: "eine Schule", deDual: "zwei Schulen" },
   { s: "رَكْعَةٌ", d: "رَكْعَتَانِ", p: "رَكَعَاتٌ", art: "nomen", regel: "ta", de: "eine Raka", deDual: "zwei Raka" },
-  { s: "بَقَرَةٌ", d: "بَقَرَتَانِ", p: "بَقَرَاتٌ", pErg: true, art: "nomen", regel: "ta", de: "eine Kuh", deDual: "zwei Kühe" },
+  { s: "بَقَرَةٌ", d: "بَقَرَتَانِ", p: "بَقَرَاتٌ", art: "nomen", regel: "ta", de: "eine Kuh", deDual: "zwei Kühe" },
   { s: "طَالِبَةٌ", d: "طَالِبَتَانِ", p: "طَالِبَاتٌ", art: "nomen", regel: "ta", de: "eine Studentin", deDual: "zwei Studentinnen" },
   { s: "طَبِيبَةٌ", d: "طَبِيبَتَانِ", p: "طَبِيبَاتٌ", art: "nomen", regel: "ta", de: "eine Ärztin", deDual: "zwei Ärztinnen" },
   { s: "امْرَأَةٌ", d: "امْرَأَتَانِ", p: "نِسَاءٌ", art: "nomen", regel: "ta", de: "eine Frau", deDual: "zwei Frauen" },
   { s: "جَدِيدٌ", d: "جَدِيدَانِ", p: "جُدُدٌ", art: "adjektiv", regel: "an", de: "neu (m.)", deDual: "neu (zwei, m.)" },
   { s: "صَغِيرٌ", d: "صَغِيرَانِ", p: "صِغَارٌ", art: "adjektiv", regel: "an", de: "klein (m.)", deDual: "klein (zwei, m.)" },
-  { s: "كَبِيرَةٌ", d: "كَبِيرَتَانِ", p: "كَبِيرَاتٌ", pErg: true, art: "adjektiv", regel: "ta", de: "groß (f.)", deDual: "groß (zwei, f.)" },
-  { s: "صَغِيرَةٌ", d: "صَغِيرَتَانِ", p: "صَغِيرَاتٌ", pErg: true, art: "adjektiv", regel: "ta", de: "klein (f.)", deDual: "klein (zwei, f.)" },
+  { s: "كَبِيرَةٌ", d: "كَبِيرَتَانِ", p: "كَبِيرَاتٌ", art: "adjektiv", regel: "ta", de: "groß (f.)", deDual: "groß (zwei, f.)" },
+  { s: "صَغِيرَةٌ", d: "صَغِيرَتَانِ", p: "صَغِيرَاتٌ", art: "adjektiv", regel: "ta", de: "klein (f.)", deDual: "klein (zwei, f.)" },
   { s: "هَذَا", d: "هَذَانِ", p: "هَؤُلَاءِ", art: "pronomen", regel: "eigen", de: "dieser (m.)", deDual: "diese beiden (m.)", falsch: ["هَاتَانِ", "هَؤُلَاءِ", "هُمَا"] },
   { s: "هَذِهِ", d: "هَاتَانِ", p: "هَؤُلَاءِ", art: "pronomen", regel: "eigen", de: "diese (f.)", deDual: "diese beiden (f.)", falsch: ["هَذَانِ", "هَؤُلَاءِ", "هُمَا"] },
   { s: "هُوَ", d: "هُمَا", p: "هُمْ", art: "pronomen", regel: "eigen", de: "er", deDual: "sie beide (m.)", falsch: ["هُمْ", "هُنَّ", "هَذَانِ"] },
@@ -865,7 +872,7 @@ const DUAL_REGELN = {
 function dualKey(t){
   let x = String(t || "").replace(/\u0640/g, "").trim().normalize("NFC");
   if(/^\u0627\u0644\u0652?/.test(x)) x = x.replace(/^\u0627\u0644\u0652?/, "").replace(/^(.[\u064b-\u0650]*)\u0651/, "$1");
-  return x.replace(/[\u064b-\u0652]+$/, "").replace(/\u0652/g, "");
+  return x.replace(/^\u0650?\u0627\u0644\u0650\u0627|^\u0650\u0627/, "\u0627").replace(/[\u064b-\u0652]+$/, "").replace(/\u0652/g, "");
 }
 /* Dual-Eintrag zu einem Vokabelwort (oder null); Pronomen/Hinweiswörter sind eigene Vokabeln */
 function dualFor(w){
@@ -873,12 +880,169 @@ function dualFor(w){
   const keys = [w.arabic, w.alt && w.alt.arabic].filter(Boolean).map(dualKey);
   return DUAL_FORMEN.find(x => x.art !== "pronomen" && keys.includes(dualKey(x.s))) || null;
 }
-/* ergänzte Mehrzahl zu einem Vokabelwort, das im Buch keine hat (oder null) */
-function extraPlural(w){ const x = w && !w.plural ? dualFor(w) : null; return x && x.pErg ? x.p : null; }
-/* Dual einer Personenform: طَالِبٌ → طَالِبَانِ, طَالِبَةٌ → طَالِبَتَانِ */
+/* ---------- Alle Formen eines Worts (Glossar und Wortliste) ----------
+   Schlüssel = Einzahl ohne ال. p = Mehrzahl, d = Dual (nur wenn unregelmäßig), f = weibliche Form (nur
+   wenn unregelmäßig). Steht die Mehrzahl nicht bei der Vokabel (plural), gilt sie als „ergänzt“.
+   Neue zählbare Nomen ohne plural hier eintragen – Dual und Form mit ال entstehen automatisch. */
+const FORMEN_PLUS = {
+  "فَتَى": { s: "فَتًى", p: "فِتْيَةٌ", d: "فَتَيَانِ" },
+  "كُرْسِيٌّ": { p: "كَرَاسِيُّ" },
+  "قِطٌّ": { p: "قِطَطٌ" },
+  "حِصَانٌ": { p: "أَحْصِنَةٌ" },
+  "جَمَلٌ": { p: "جِمَالٌ" },
+  "دِيكٌ": { p: "دُيُوكٌ" },
+  "إِمَامٌ": { p: "أَئِمَّةٌ" },
+  "حَجَرٌ": { p: "أَحْجَارٌ" },
+  "دُكَّانٌ": { p: "دَكَاكِينُ" },
+  "تُفَّاحَةٌ": { p: "تُفَّاحَاتٌ" },
+  "سَمَاءٌ": { p: "سَمَاوَاتٌ" },
+  "حَمَّامٌ": { p: "حَمَّامَاتٌ" },
+  "فَصْلٌ": { p: "فُصُولٌ" },
+  "مَطْبَخٌ": { p: "مَطَابِخُ" },
+  "مِرْحَاضٌ": { p: "مَرَاحِيضُ" },
+  "سُوقٌ": { p: "أَسْوَاقٌ" },
+  "جَامِعَةٌ": { p: "جَامِعَاتٌ" },
+  "مُدِيرٌ": { p: "مُدِيرُونَ" },
+  "رَسُولٌ": { p: "رُسُلٌ" },
+  "عَمٌّ": { p: "أَعْمَامٌ" },
+  "خَالٌ": { p: "أَخْوَالٌ" },
+  "ابْنٌ": { p: "أَبْنَاءٌ" },
+  "شَارِعٌ": { p: "شَوَارِعُ" },
+  "سَيَّارَةٌ": { p: "سَيَّارَاتٌ" },
+  "بِنْتٌ": { p: "بَنَاتٌ" },
+  "اسْمٌ": { p: "أَسْمَاءٌ" },
+  "طَبِيبٌ": { p: "أَطِبَّاءُ" },
+  "حَقِيبَةٌ": { p: "حَقَائِبُ" },
+  "رَأْسٌ": { p: "رُؤُوسٌ" },
+  "أَنْفٌ": { p: "أُنُوفٌ" },
+  "فَمٌ": { p: "أَفْوَاهٌ" },
+  "وَجْهٌ": { p: "وُجُوهٌ" },
+  "مِكْوَاةٌ": { p: "مَكَاوٍ" },
+  "دَرَّاجَةٌ": { p: "دَرَّاجَاتٌ" },
+  "قِدْرٌ": { p: "قُدُورٌ" },
+  "فَلَّاحٌ": { p: "فَلَّاحُونَ" },
+  "أُمٌّ": { p: "أُمَّهَاتٌ" },
+  "أَبٌ": { p: "آبَاءٌ", d: "أَبَوَانِ" },
+  "ثَلَّاجَةٌ": { p: "ثَلَّاجَاتٌ" },
+  "شَمْسٌ": { p: "شُمُوسٌ" },
+  "نَاقَةٌ": { p: "نُوقٌ" },
+  "بَيْضَةٌ": { p: "بَيْضَاتٌ" },
+  "بَطَّةٌ": { p: "بَطَّاتٌ" },
+  "دَجَاجَةٌ": { p: "دَجَاجَاتٌ" },
+  "مُؤَذِّنٌ": { p: "مُؤَذِّنُونَ" },
+  "مُمَرِّضَةٌ": { p: "مُمَرِّضَاتٌ" },
+  "سِكِّينٌ": { p: "سَكَاكِينُ" },
+  "مُسْتَشْفًى": { p: "مُسْتَشْفَيَاتٌ", d: "مُسْتَشْفَيَانِ" },
+  "فَاكِهَةٌ": { p: "فَوَاكِهُ" },
+  "عُصْفُورٌ": { p: "عَصَافِيرُ" },
+  "طَائِرٌ": { p: "طُيُورٌ" },
+  "مَدِينَةٌ": { p: "مُدُنٌ" },
+  "لُغَةٌ": { p: "لُغَاتٌ" },
+  "كُوبٌ": { p: "أَكْوَابٌ" },
+  "مَكْتَبَةٌ": { p: "مَكْتَبَاتٌ" },
+  "ثَانَوِيَّةٌ": { p: "ثَانَوِيَّاتٌ" },
+  "وَزِيرٌ": { p: "وُزَرَاءُ" },
+  "مُسْتَوْصَفٌ": { p: "مُسْتَوْصَفَاتٌ" },
+  "مِرْوَحَةٌ": { p: "مَرَاوِحُ" },
+  "سَبُّورَةٌ": { p: "سَبُّورَاتٌ" },
+  "مِحْرَابٌ": { p: "مَحَارِيبُ" },
+  "يَوْمٌ": { p: "أَيَّامٌ" },
+  "زَمِيلٌ": { p: "زُمَلَاءُ" },
+  "فَتًى": { p: "فِتْيَةٌ", d: "فَتَيَانِ" },
+  "زَوْجٌ": { p: "أَزْوَاجٌ" },
+  "طِفْلٌ": { p: "أَطْفَالٌ" },
+  "شَجَرَةٌ": { p: "أَشْجَارٌ" },
+  "عَمَّةٌ": { p: "عَمَّاتٌ" },
+  "خَالَةٌ": { p: "خَالَاتٌ" },
+  "مَلْعَبٌ": { p: "مَلَاعِبُ" },
+  "مُفَتِّشٌ": { p: "مُفَتِّشُونَ" },
+  "فَتَاةٌ": { p: "فَتَيَاتٌ" },
+  "دَفْتَرٌ": { p: "دَفَاتِرُ" },
+  "مَطْعَمٌ": { p: "مَطَاعِمُ" },
+  "مُهَنْدِسٌ": { p: "مُهَنْدِسُونَ" },
+  "امْرَأَةٌ": { p: "نِسَاءٌ" },
+  "دُسْتُورٌ": { p: "دَسَاتِيرُ" },
+  "طِفْلَةٌ": { p: "طِفْلَاتٌ" },
+  "مَطَارٌ": { p: "مَطَارَاتٌ" },
+  "مَحْكَمَةٌ": { p: "مَحَاكِمُ" },
+  "كُلِّيَّةٌ": { p: "كُلِّيَّاتٌ" },
+  "حَدِيقَةٌ": { p: "حَدَائِقُ" },
+  "شَهْرٌ": { p: "شُهُورٌ" },
+  "نَبِيٌّ": { p: "أَنْبِيَاءُ" },
+  "دِينٌ": { p: "أَدْيَانٌ" },
+  "أُسْبُوعٌ": { p: "أَسَابِيعُ" },
+  "صَلَاةٌ": { p: "صَلَوَاتٌ" },
+  "اخْتِبَارٌ": { p: "اخْتِبَارَاتٌ" },
+  "دَرْسٌ": { p: "دُرُوسٌ" },
+  "شَرِكَةٌ": { p: "شَرِكَاتٌ" },
+  "قَمِيصٌ": { p: "قُمْصَانٌ" },
+  "سَنَةٌ": { p: "سَنَوَاتٌ" },
+  "عَجَلَةٌ": { p: "عَجَلَاتٌ" },
+  "مِسْطَرَةٌ": { p: "مَسَاطِرُ" },
+  "رِيَالٌ": { p: "رِيَالَاتٌ" },
+  "حَيٌّ": { p: "أَحْيَاءٌ" },
+  "رَكْعَةٌ": { p: "رَكَعَاتٌ" },
+  "كَسْلَانُ": { p: "كُسَالَى", d: "كَسْلَانَانِ", f: "كَسْلَى" },
+  "جَوْعَانُ": { p: "جِيَاعٌ", d: "جَوْعَانَانِ", f: "جَوْعَى" },
+  "عَطْشَانُ": { p: "عِطَاشٌ", d: "عَطْشَانَانِ", f: "عَطْشَى" },
+  "غَضْبَانُ": { p: "غِضَابٌ", d: "غَضْبَانَانِ", f: "غَضْبَى" },
+  "مَلآنُ": { p: "مِلَاءٌ", d: "مَلْآنَانِ", f: "مَلْأَى" },
+  "مَرِيضٌ": { p: "مَرْضَى" },
+};
+/* Dual: طَالِبٌ → طَالِبَانِ, طَالِبَةٌ → طَالِبَتَانِ */
 function dualOf(s){
-  const n = s.normalize("NFC");
-  return /\u0629\u064c$/.test(n) ? n.replace(/\u0629\u064c$/, "تَانِ") : n.replace(/\u064c$/, "َانِ");
+  return s.trim().normalize("NFC").replace(/\u0629\u064c$/, "\u062a\u064c").replace(/\u064c(\u0651?)$/, "$1\u064e\u0627\u0646\u0650").normalize("NFC");
+}
+/* weibliche Form eines Adjektivs: كَبِيرٌ → كَبِيرَةٌ */
+function femOf(s){ return s.trim().normalize("NFC").replace(/\u064c(\u0651?)$/, "$1\u064e\u0629\u064c").normalize("NFC"); }
+/* mit ال: بَيْتٌ → الْبَيْتُ, شَمْسٌ → الشَّمْسُ */
+function defOf(s){
+  let x = s.trim().normalize("NFC").replace(/\u064c/, "\u064f").replace(/\u064b\u0649$/, "\u064e\u0649");
+  if(/^\u0627[^\u064b-\u0652]/.test(x)) return x.startsWith("\u0627\u0645\u0652\u0631") ? "\u0627\u0644\u0652\u0645\u064e" + x.slice(3) : "\u0627\u0644\u0650" + x;   /* ابْنٌ → الِابْنُ, امْرَأَةٌ → الْمَرْأَةُ */
+  return (/^[\u062a\u062b\u062f-\u0638\u0644\u0646]/.test(x) ? "\u0627\u0644" + x[0] + "\u0651" : "\u0627\u0644\u0652" + x[0]) + x.slice(1);
+}
+const _plusByKey = new Map(Object.entries(FORMEN_PLUS).map(([k, v]) => [dualKey(k), { s: k, ...v }]));
+/* Liefert { art, zweit, zweitDe, d, p, pErg, e } – nur was es gibt. art: "nomen" | "adjektiv" | "sonst" */
+function wortFormen(w){
+  const cats = w.categories || [], a = w.arabic.trim();
+  const is = k => cats.includes(k);
+  if(is("pronomen") || is("ismishara")){
+    const x = DUAL_FORMEN.find(y => y.art === "pronomen" && y.s === a);
+    return { art: "sonst", d: x ? x.d : null, p: w.plural || null };
+  }
+  if(!is("ism") && !is("adjektiv")) return { art: "sonst", p: w.plural || null };
+  /* Das Wort ist selbst eine Mehrzahl → Einzahl zeigen */
+  if(/Plural von/.test(w._de || w.german) || /^ال?نِّسَاءُ$/.test(a)){
+    const de = (w._de || w.german).match(/Plural von ([\u0600-\u06ff]+)/);
+    return { art: "sonst", e: de ? de[1] : null };
+  }
+  const dual = dualFor(w), isDef = /^\u0627\u0644/.test(a) && !/\u064c/.test(a);
+  const plus = [a, w.alt && w.alt.arabic].filter(Boolean).map(t => _plusByKey.get(dualKey(t))).find(Boolean);
+  const indef = !isDef ? a : (w.alt ? w.alt.arabic : dual ? dual.s : plus ? plus.s : null);
+  const bookP = w.plural && !/^\u0627\u0644/.test(w.plural) ? w.plural : null;
+  const p = bookP || (plus && plus.p) || (dual && dual.p) || w.plural || null;
+  const pErg = !regelPlural(indef || a, p) && !w.plural && !(dual && dual.p && !dual.pErg) && !_bookPlurals().has(p);
+  if(is("adjektiv")){
+    if(!/\u064c|\u064f$/.test(a) || /\u0629/.test(a) || / /.test(a)) return { art: "adjektiv" };
+    const f = (plus && plus.f) || femOf(a);
+    return { art: "adjektiv", f, d: (plus && plus.d) || dualOf(a), p, pErg, pSache: p ? null : f };
+  }
+  if(!p || !indef) return { art: "nomen", zweit: w.alt ? w.alt.arabic : null, zweitDe: w.alt ? w.alt.german : null, isDef };
+  return { art: "nomen", isDef, zweit: isDef ? indef : (w.alt ? w.alt.arabic : defOf(a)), zweitDe: w.alt ? w.alt.german : null,
+    d: (dual && dual.d) || (plus && plus.d) || dualOf(indef), p, pErg };
+}
+/* Ergibt sich die Mehrzahl aus der Regel des Buchs? بَقَرَةٌ → بَقَرَاتٌ, مُدِيرٌ → مُدِيرُونَ – dann keine Markierung */
+function regelPlural(s, p){
+  if(!s || !p) return false;
+  const n = t => t.trim().normalize("NFC");
+  return n(p) === n(n(s).replace(/\u0629\u064c$/, "\u0627\u062a\u064c")) || n(p) === n(n(s).replace(/\u064c(\u0651?)$/, "$1\u064f\u0648\u0646\u064e"));
+}
+/* Steht die Mehrzahl im Buch oder ergibt sie sich aus der Regel? */
+function pluralBekannt(w){ return isBookPlural(w) || regelPlural(w.arabic, w.plural) || !!(w.alt && regelPlural(w.alt.arabic, w.plural)) || !!(w.alt && regelPlural(w.alt.arabic, (_plusByKey.get(dualKey(w.arabic)) || {}).p)); }
+/* alle Mehrzahlformen, die in den Vokabeln der Lektionen stehen */
+let _bp = null;
+function _bookPlurals(){
+  return _bp || (_bp = new Set(Object.values(LESSONS).flat().filter(x => x.plural).flatMap(x => [x.plural, (_plusByKey.get(dualKey(x.arabic)) || {}).p]).filter(Boolean)));
 }
 /* Arabisch in einem Satz als eigenen RTL-Abschnitt auszeichnen */
 function dualInline(text){

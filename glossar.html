@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=8"></script>
+<script src="lang-mode.js?v=9"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=27">
+<link rel="stylesheet" href="theme.css?v=28">
 <script src="vocab.js"></script>
 <script src="i18n-data.js?v=7"></script>
 </head>
@@ -70,27 +70,24 @@ const HARAKAT_REGEX = /[ً-ْٖ-ٰٟۖ-ۭ]/g;
 function stripHarakat(text){ return String(text || "").replace(HARAKAT_REGEX, ""); }
 /* Im Glossar immer mit Haraket (kein Schalter). stripHarakat bleibt für die Suche. */
 function displayArabic(text){ return text; }
-function pluralHtml(w){
-  const ex = extraPlural(w);
-  if(ex) return `<span class="plural-line not-book"><span>Plural</span> <small class="not-book-tag" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>: <bdi class="ar" dir="rtl">${displayArabic(ex)}</bdi></span>`;
-  if(!w || !w.plural) return "";
-  /* Plurale, die nicht im Buch stehen (Ergänzungen, v. a. Lektion 1–11), deutlich markieren */
-  const extra = typeof isBookPlural === "function" && !isBookPlural(w);
-  return `<span class="plural-line${extra ? " not-book" : ""}">Plural${extra ? ' <small class="not-book-tag" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>' : ""}: <bdi class="ar" dir="rtl">${displayArabic(w.plural)}</bdi></span>`;
+/* Eine Form mit Beschriftung. Spalte 1 = mit/ohne ال bzw. weiblich bzw. Einzahl, 2 = Dual, 3 = Plural */
+function formCell(col, label, arabic, note){
+  return `<span class="gf gf-${col}"><span class="gf-l">${label}</span><bdi class="ar" dir="rtl">${displayArabic(arabic)}</bdi>${note || ""}</span>`;
 }
-/* Dual (genau zwei), wenn er in Lektion 18 vorkommt */
-function dualHtml(w){
-  const x = dualFor(w);
-  return x ? `<span class="plural-line"><span>Dual:</span> <bdi class="ar" dir="rtl">${displayArabic(x.d)}</bdi></span>` : "";
+function formsHtml(w){
+  const f = wortFormen(w), c = [];
+  if(f.zweit) c.push(formCell(1, f.isDef || (w.alt && /^ال/.test(stripHarakat(w.arabic))) ? "ohne ال" : "mit ال", f.zweit));
+  if(f.f) c.push(formCell(1, "Weiblich", f.f));
+  if(f.e) c.push(formCell(1, "Einzahl", f.e));
+  if(f.d) c.push(formCell(2, "Dual", f.d));
+  if(f.p) c.push(formCell(3, "Plural", f.p, f.pErg ? `<small class="gf-nb" title="Diese Pluralform steht nicht im Buch">nicht aus dem Buch</small>` : ""));
+  else if(f.pSache) c.push(formCell(3, "Plural (Sachen)", f.pSache));
+  return c.length ? `<div class="gl-forms">${c.join("")}</div>` : "";
 }
-function dualGroupHtml(){
-  const list = DUAL_FORMEN.filter(x => !glossaryQuery || [x.s, x.d, x.p, x.de, x.deDual, "Dual"].some(v => v && glossaryNorm(v).includes(glossaryQuery)));
-  if(!list.length) return "";
-  return `<section class="glossary-group">
-    <h2 class="glossary-group-title"><span>Dual – genau zwei</span> <span class="ar">الْمُثَنَّى</span><span class="count">${list.length}</span></h2>
-    <p class="formen-note">Alle Dual-Formen aus Lektion 18</p>
-    ${list.map(x => `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(x.d)}</span><span class="de"><span>${x.deDual}</span><span class="plural-line"><span>Einzahl</span>: <bdi class="ar" dir="rtl">${x.s}</bdi></span>${x.p ? `<span class="plural-line"><span>Mehrzahl</span>: <bdi class="ar" dir="rtl">${x.p}</bdi>${x.pErg ? ` <small class="fg-tag">ergänzt</small>` : ""}</span>` : ""}</span></div>`).join("")}
-  </section>`;
+/* Übersetzung: langer Zusatz in Klammern oder nach dem Strich kleiner darunter */
+function germanHtml(text){
+  const m = String(text).match(/^(.*?\S)\s+(\(.*\)|\(.*\)\s*—.*|—\s.*)$/);
+  return m ? `<span class="gl-de">${m[1]}</span><span class="gl-note">${m[2].replace(/^\((.*)\)$/, "$1").replace(/^—\s*/, "")}</span>` : `<span class="gl-de">${text}</span>`;
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
 
@@ -126,8 +123,7 @@ function matchesQuery(w){
   if(!glossaryQuery) return true;
   return glossaryNorm(w.arabic).includes(glossaryQuery)
       || glossaryNorm(w.german).includes(glossaryQuery)
-      || (w.plural && glossaryNorm(w.plural).includes(glossaryQuery))
-      || (dualFor(w) && glossaryNorm(dualFor(w).d).includes(glossaryQuery))
+      || Object.entries(wortFormen(w)).some(([k, f]) => ["zweit", "f", "d", "p", "e"].includes(k) && f && glossaryNorm(f).includes(glossaryQuery))
       || (w.alt && (glossaryNorm(w.alt.arabic).includes(glossaryQuery) || glossaryNorm(w.alt.german).includes(glossaryQuery)));
 }
 function wordsOf(key){
@@ -139,11 +135,10 @@ function wordsOf(key){
 function catTags(w){
   const cats = (w.categories || []).filter(c => CATEGORIES[c]);
   if(!cats.length) return "";
-  return `<span class="cat-tags">${cats.map(c => `<span class="cat-tag">${CATEGORIES[c].de.replace(/\s*\(.*\)$/, "")}</span>`).join("")}</span>`;
+  return `<span class="gl-cats">${cats.map(c => `<span>${CATEGORIES[c].de.replace(/\s*\(.*\)$/, "")}</span>`).join("<i>·</i>")}</span>`;
 }
-function rowHtml(w, withTags){
-  const alt = w.alt ? `<span class="alt-line"><bdi>${/^ال/.test(stripHarakat(w.alt.arabic)) ? "mit ال" : "ohne ال"}</bdi>: <bdi class="ar" dir="rtl">${displayArabic(w.alt.arabic)}</bdi> – ${w.alt.german}</span>` : "";
-  return `<div class="glossary-word-row"><span class="ar" lang="ar">${displayArabic(w.arabic)}</span><span class="de">${w.german}${alt}${dualHtml(w)}${pluralHtml(w)}${withTags ? catTags(w) : ""}</span></div>`;
+function rowHtml(w){
+  return `<article class="gl-row"><span class="gl-ar ar" lang="ar" dir="rtl">${displayArabic(w.arabic)}</span><div class="gl-main">${germanHtml(w.german)}${catTags(w)}</div>${formsHtml(w)}</article>`;
 }
 /* Personen: männlich & weiblich (PERSONEN_FORMEN in vocab.js) – eigener Block im Glossar */
 function formenMatches(p){
@@ -225,9 +220,10 @@ function render(){
     const words = allVocabWords().filter(matchesQuery);
     html = words.length ? `<section class="glossary-group">
       <h2 class="glossary-group-title">Alle Vokabeln<span class="count">${words.length}</span></h2>
-      ${words.map(w => rowHtml(w, true)).join("")}
+      ${glossaryQuery ? "" : `<p class="formen-note">Namen, Stoffe (z. B. Wasser) und kleine Wörter wie „in“ haben keinen Dual und keinen Plural.</p>`}
+      ${words.map(w => rowHtml(w)).join("")}
     </section>` : "";
-    html += grammatikGroupHtml() + formenGroupHtml() + dualGroupHtml() + verbGroupHtml();
+    html += grammatikGroupHtml() + formenGroupHtml() + verbGroupHtml();
   } else {
     html = groupHtml(glossaryFilter, CATEGORIES[glossaryFilter].de, CATEGORIES[glossaryFilter].ar);
   }
