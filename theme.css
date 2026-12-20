@@ -1356,3 +1356,12 @@ html .cols > main > .focus-line { float: right; margin: 0 0 0.5rem 0.8rem; paddi
   html .brand-text { display: none; }
   html .brand { flex: none; }
 }
+
+/* Übungsseiten am PC: Karte wächst mit der Bildschirmhöhe, der übrige Platz kommt je zur Hälfte nach oben.
+   Feste Werte statt echter Zentrierung, damit beim Umdrehen/Antworten nichts springt. */
+@media (min-width: 1100px) {
+  .mittig { --karte: clamp(360px, calc(100vh - 470px), 540px); }
+  .mittig:has(.round-bar), .mittig:has(.side) { --karte: clamp(360px, calc(100vh - 495px), 540px); }   /* Grammatik, Plural: mehr Zeilen über der Karte */
+  .mittig .card { min-height: var(--karte); }
+  html body.bb-trainer.cols.mittig > header { padding-top: calc(1.3rem + max(0px, (100vh - 960px) / 2)); }
+}
