@@ -10,7 +10,7 @@
    - localhost (Entwicklung): zuerst aus dem Netz, damit Änderungen sofort sichtbar sind.
      Zum Testen des Speichers 127.0.0.1 statt localhost aufrufen.
    - Google Fonts: aus eigenem Speicher, der Updates überlebt (ändern sich nie). */
-const CACHE = "arabisch-trainer-v63";
+const CACHE = "arabisch-trainer-v64";
 const FONTS = "arabisch-trainer-fonts-v1";
 const DEV = self.location.hostname === "localhost";
 const checked = new Map();   // Adresse -> wann zuletzt im Hintergrund nachgefragt

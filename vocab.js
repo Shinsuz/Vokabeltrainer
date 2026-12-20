@@ -838,7 +838,7 @@ const DUAL_FORMEN = [
   { s: "مِلْعَقَةٌ", d: "مِلْعَقَتَانِ", p: "مِلْعَقَاتٌ", art: "nomen", regel: "ta", de: "ein Löffel", deDual: "zwei Löffel" },
   { s: "مِسْطَرَةٌ", d: "مِسْطَرَتَانِ", p: "مَسَاطِرُ", art: "nomen", regel: "ta", de: "ein Lineal", deDual: "zwei Lineale" },
   { s: "عَجَلَةٌ", d: "عَجَلَتَانِ", p: "عَجَلَاتٌ", art: "nomen", regel: "ta", de: "ein Rad", deDual: "zwei Räder" },
-  { s: "نَافِذَةٌ", d: "نَافِذَتَانِ", p: "نَوَافِذُ", pErg: true, art: "nomen", regel: "ta", de: "ein Fenster", deDual: "zwei Fenster" },
+  { s: "نَافِذَةٌ", d: "نَافِذَتَانِ", p: "نَافِذَاتٌ", art: "nomen", regel: "ta", de: "ein Fenster", deDual: "zwei Fenster" },
   { s: "غُرْفَةٌ", d: "غُرْفَتَانِ", p: "غُرْفَاتٌ", art: "nomen", regel: "ta", de: "ein Zimmer", deDual: "zwei Zimmer" },
   { s: "مَدْرَسَةٌ", d: "مَدْرَسَتَانِ", p: "مَدْرَسَاتٌ", art: "nomen", regel: "ta", de: "eine Schule", deDual: "zwei Schulen" },
   { s: "رَكْعَةٌ", d: "رَكْعَتَانِ", p: "رَكَعَاتٌ", art: "nomen", regel: "ta", de: "eine Raka", deDual: "zwei Raka" },
@@ -905,12 +905,12 @@ const FORMEN_PLUS = {
   "بِنْتٌ": { p: "بَنَاتٌ" },
   "اسْمٌ": { p: "أَسْمَاءٌ" },
   "طَبِيبٌ": { p: "أَطِبَّاءُ" },
-  "حَقِيبَةٌ": { p: "حَقَائِبُ" },
+  "حَقِيبَةٌ": { p: "حَقِيبَاتٌ" },
   "رَأْسٌ": { p: "رُؤُوسٌ" },
   "أَنْفٌ": { p: "أُنُوفٌ" },
   "فَمٌ": { p: "أَفْوَاهٌ" },
   "وَجْهٌ": { p: "وُجُوهٌ" },
-  "مِكْوَاةٌ": { p: "مَكَاوٍ" },
+  "مِكْوَاةٌ": { p: "مِكْوَيَاتٌ" },
   "دَرَّاجَةٌ": { p: "دَرَّاجَاتٌ" },
   "قِدْرٌ": { p: "قُدُورٌ" },
   "فَلَّاحٌ": { p: "فَلَّاحُونَ" },
@@ -926,10 +926,10 @@ const FORMEN_PLUS = {
   "مُمَرِّضَةٌ": { p: "مُمَرِّضَاتٌ" },
   "سِكِّينٌ": { p: "سَكَاكِينُ" },
   "مُسْتَشْفًى": { p: "مُسْتَشْفَيَاتٌ", d: "مُسْتَشْفَيَانِ" },
-  "فَاكِهَةٌ": { p: "فَوَاكِهُ" },
+  "فَاكِهَةٌ": { p: "فَاكِهَاتٌ" },
   "عُصْفُورٌ": { p: "عَصَافِيرُ" },
   "طَائِرٌ": { p: "طُيُورٌ" },
-  "مَدِينَةٌ": { p: "مُدُنٌ" },
+  "مَدِينَةٌ": { p: "مَدِينَاتٌ" },
   "لُغَةٌ": { p: "لُغَاتٌ" },
   "كُوبٌ": { p: "أَكْوَابٌ" },
   "مَكْتَبَةٌ": { p: "مَكْتَبَاتٌ" },
@@ -957,9 +957,9 @@ const FORMEN_PLUS = {
   "دُسْتُورٌ": { p: "دَسَاتِيرُ" },
   "طِفْلَةٌ": { p: "طِفْلَاتٌ" },
   "مَطَارٌ": { p: "مَطَارَاتٌ" },
-  "مَحْكَمَةٌ": { p: "مَحَاكِمُ" },
+  "مَحْكَمَةٌ": { p: "مَحْكَمَاتٌ" },
   "كُلِّيَّةٌ": { p: "كُلِّيَّاتٌ" },
-  "حَدِيقَةٌ": { p: "حَدَائِقُ" },
+  "حَدِيقَةٌ": { p: "حَدِيقَاتٌ" },
   "شَهْرٌ": { p: "شُهُورٌ" },
   "نَبِيٌّ": { p: "أَنْبِيَاءُ" },
   "دِينٌ": { p: "أَدْيَانٌ" },
@@ -1002,8 +1002,11 @@ const ZWEI_PLURALE = {
   "أَخٌ": { p2: "إِخْوَانٌ", n1: "leibliche Brüder", n2: "allgemein, als Anrede" }
 };
 /* Weibliche Wörter, bei denen wir die Regel aus dem Buch (ة → ـَاتٌ) nehmen und „nach der Regel“ dazuschreiben
-   (laut Wörterbuch gibt es daneben auch einen gebrochenen Plural) */
-const REGEL_PLURALE = new Set(["مَدْرَسَةٌ", "غُرْفَةٌ", "مِلْعَقَةٌ", "مِرْوَحَةٌ", "نَاقَةٌ"].map(dualKey));
+   (Entscheidung des Nutzers: bei ة immer die Regel, Sonderformen nur, wenn sie im Buch stehen oder er sie einträgt).
+   Laut Wörterbuch üblich sind: مَدَارِسُ، غُرَفٌ، مَلَاعِقُ، مَرَاوِحُ، نُوقٌ، حَقَائِبُ، نَوَافِذُ، فَوَاكِهُ، مُدُنٌ، مَحَاكِمُ، حَدَائِقُ، مَكَاوٍ.
+   مِكْوَاةٌ wie فَتَاةٌ ← فَتَيَاتٌ: langes â vor ة wird zu ي */
+const REGEL_PLURALE = new Set(["مَدْرَسَةٌ", "غُرْفَةٌ", "مِلْعَقَةٌ", "مِرْوَحَةٌ", "نَاقَةٌ",
+  "حَقِيبَةٌ", "نَافِذَةٌ", "فَاكِهَةٌ", "مَدِينَةٌ", "مَحْكَمَةٌ", "حَدِيقَةٌ", "مِكْوَاةٌ"].map(dualKey));
 const _zweiByKey = new Map(Object.entries(ZWEI_PLURALE).map(([k, v]) => [dualKey(k), v]));
 function zweiterPlural(w){ return (w && w.plural && _zweiByKey.get(dualKey(w.arabic))) || null; }
 /* Mehrzahl zum Anzeigen: beide Formen mit „/“, wenn es zwei gibt */
@@ -1036,7 +1039,7 @@ function wortFormen(w){
   }
   if(!p || !indef) return { art: "nomen", zweit: w.alt ? w.alt.arabic : null, zweitDe: w.alt ? w.alt.german : null, isDef };
   return { art: "nomen", isDef, zweit: isDef ? indef : (w.alt ? w.alt.arabic : defOf(a)), zweitDe: w.alt ? w.alt.german : null,
-    d: (dual && dual.d) || (plus && plus.d) || dualOf(indef), p, pErg, pRegel: REGEL_PLURALE.has(dualKey(indef)), ...(_zweiByKey.get(dualKey(indef)) || {}) };
+    d: (dual && dual.d) || (plus && plus.d) || dualOf(indef), p, pErg: pErg && !REGEL_PLURALE.has(dualKey(indef)), pRegel: REGEL_PLURALE.has(dualKey(indef)), ...(_zweiByKey.get(dualKey(indef)) || {}) };
 }
 /* Ergibt sich die Mehrzahl aus der Regel des Buchs? بَقَرَةٌ → بَقَرَاتٌ, مُدِيرٌ → مُدِيرُونَ – dann keine Markierung */
 function regelPlural(s, p){
