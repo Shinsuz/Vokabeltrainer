@@ -1,6 +1,6 @@
 # Madina Book 1 – Trainer
 
-🌐 **Deutsch** · [English](#english)
+🌐 **Deutsch** · [English](#english) · [Türkçe](#türkçe)
 
 Ein Lern-Trainer für **Madina Book 1** (Arabisch).
 
@@ -22,7 +22,7 @@ Ein Lern-Trainer für **Madina Book 1** (Arabisch).
 
 ## Verfügbare Lektionen
 
-Stand: November 2026 – wird mit dem Kursfortschritt erweitert.
+Stand: Dezember 2026 – wird mit dem Kursfortschritt erweitert.
 
 **Aktuell verfügbar: Lektion 1–18** · weitere folgen mit dem Kurs
 
@@ -76,7 +76,7 @@ A study trainer for **Madina Book 1** (Arabic).
 
 ### Available lessons
 
-As of November 2026 – extended as the course progresses.
+As of December 2026 – extended as the course progresses.
 
 **Currently available: Lessons 1–18** · more will follow with the course
 
@@ -105,3 +105,57 @@ The vocabulary trainer may be used and shared freely – please pass it on to an
 When learning and sharing, please make the intention (niyyah) that the hasanat (reward) also reach me and all other Muslims – so that the reward keeps on growing.
 
 And please don't forget to make dua for me, my family and my teacher. 🤲
+
+---
+
+## Türkçe
+
+**Madina Book 1** (Arapça) için bir alıştırma uygulaması.
+
+> **Erişim:** Uygulama internette ücretsizdir ve herkes tarafından kullanılabilir.
+
+> 🚧 **Durum: hazırlanıyor.** Kurs hâlâ devam ettiği için kelimeler ve dersler henüz tam değil. Uygulama, kurs ilerledikçe sürekli genişletilir.
+
+### İçerik
+
+#### 📚 Kelime alıştırması
+- Derslerin kelimeleri, ders ders düzenlenmiş
+- Dil bilgisi terimleri, kelime bölümünde ayrı bir ders olarak (kısmen kitaptan, kısmen öğretmenden)
+
+#### ✏️ Dil bilgisi alıştırması
+- Aynı şekilde derslere göre düzenlenmiş
+
+#### 🔤 Çoğul alıştırması
+- Çoğul şekilleriyle ilgili alıştırmalar: kurallı (sağlam) çoğul, kırık çoğul ve diğerleri
+
+### Mevcut dersler
+
+Güncelleme: Aralık 2026 – kurs ilerledikçe genişletilir.
+
+**Şu an mevcut: Ders 1–18** · devamı kursla birlikte gelecek
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+| 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+| 15 | 16 | 17 | 18 | | | |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| ✅ | ✅ | ✅ | ✅ | | | |
+
+### Kaynak
+
+Bütün içerikler **kitaba (Madina Book 1)** ve **öğretmenin ders içeriklerine** dayanır.
+
+### Lisans ve kullanım
+
+Kelime alıştırması serbestçe kullanılabilir ve paylaşılabilir – öğrenmesine yardımcı olacağı herkese iletebilirsiniz.
+
+**İzin verilmeyen:** Uygulamayı veya fikirlerini olduğu gibi kopyalayıp kendi projeniz olarak kullanmak – örneğin dil bilgisi alıştırmasını, çoğul alıştırmasını, sözlüğü, genel bakışı veya alıştırmaların yapısını. Bunlardan bir şey kullanmak isteyen lütfen önce sorsun.
+
+Öğrenirken ve paylaşırken lütfen hasenatın (sevabın) bana ve diğer bütün Müslümanlara da ulaşmasına niyet edin – böylece sevap hep devam etsin.
+
+Ve lütfen bana, aileme ve öğretmenime dua etmeyi unutmayın. 🤲
