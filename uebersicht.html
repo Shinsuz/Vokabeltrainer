@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=2"></script>
-<script src="lang-mode.js?v=7"></script>
+<script src="lang-mode.js?v=8"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css?v=26">
+<link rel="stylesheet" href="theme.css?v=27">
 <script src="vocab.js"></script>
 <script src="main.js"></script>
 <script src="i18n-data.js?v=7"></script>
@@ -326,8 +326,8 @@ html.push(sec("dual", "Dual – genau zwei", "الْمُثَنَّى",
     <div class="ov-card"><h3>Nach كَمْ kein Dual</h3><p>${arInline(T("Nach كَمْ (wie viele?) steht die Einzahl im Akkusativ. Der Dual kommt erst in der Antwort: كَمْ قَلَمًا عِنْدَكَ؟ عِنْدِي قَلَمَانِ."))}</p></div>
   </div>
   <div class="ov-sub">Alle Dual-Formen aus Lektion 18</div>
-  <div class="ov-scroll"><table class="ov-table ov-dual"><thead><tr><th></th><th>Einzahl</th><th>Dual</th><th>Mehrzahl</th></tr></thead><tbody>${DUAL_FORMEN.map(x => `<tr><td class="p">${esc(x.deDual)}</td><td>${ar(x.s)}</td><td>${hlAr(x.d)}</td><td>${x.p ? ar(x.p) : "–"}</td></tr>`).join("")}</tbody></table></div>
-  <p class="ov-lead" style="margin:.7rem 0 0"><a href="plural-uebung.html#dual" style="color:var(--gold-bright)">Dual jetzt üben</a></p>`));
+  <div class="ov-scroll"><table class="ov-table ov-dual"><thead><tr><th></th><th>Einzahl</th><th>Dual</th><th>Mehrzahl</th></tr></thead><tbody>${DUAL_FORMEN.map(x => `<tr><td class="p">${esc(x.deDual)}</td><td>${ar(x.s)}</td><td>${hlAr(x.d)}</td><td>${ar(x.p)}${x.pErg ? `<small class="fg-tag" style="display:block">ergänzt</small>` : ""}</td></tr>`).join("")}</tbody></table></div>
+  <p class="ov-lead" style="margin:.7rem 0 0"><span>Plurale mit „ergänzt“ stehen nicht in der Wörterliste des Buchs.</span> <a href="plural-uebung.html#dual" style="color:var(--gold-bright)">Dual jetzt üben</a></p>`));
 
 /* ---------- 8. Alle Regeln nach Lektion ---------- */
 const keys = Object.keys(SATZANALYSE).sort((a, b) => {

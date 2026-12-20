@@ -800,7 +800,8 @@ function verbTableHtml(v, markKey){
    Alle Dual-Formen, die in Lektion 18 vorkommen (Erklärungen und Übungen 1–6).
    Benutzt vom Plural-Trainer (Bereich „Dual“), der Übersicht, dem Glossar und der Wortliste.
    Neues Wort: einfach eine Zeile ergänzen.
-     s = Einzahl, d = Dual, p = Mehrzahl (nur, wenn sie im Trainer schon vorkommt)
+     s = Einzahl, d = Dual, p = Mehrzahl
+     pErg: true = Mehrzahl ergänzt (steht nicht in der Wörterliste des Buchs, auf Wunsch am 20.12.2026 eingetragen)
      art: nomen | adjektiv | pronomen
      regel: "an" (nur ـَانِ) | "ta" (ة wird ت) | "sonder" (unregelmäßig) | "eigen" (eigene Form)
      falsch: eigene falsche Antworten (sonst werden sie automatisch gebildet) */
@@ -810,12 +811,12 @@ const DUAL_FORMEN = [
   { s: "قَلَمٌ", d: "قَلَمَانِ", p: "أَقْلَامٌ", art: "nomen", regel: "an", de: "ein Stift", deDual: "zwei Stifte" },
   { s: "دَفْتَرٌ", d: "دَفْتَرَانِ", p: "دَفَاتِرُ", art: "nomen", regel: "an", de: "ein Heft", deDual: "zwei Hefte" },
   { s: "بَابٌ", d: "بَابَانِ", p: "أَبْوَابٌ", art: "nomen", regel: "an", de: "eine Tür", deDual: "zwei Türen" },
-  { s: "مِفْتَاحٌ", d: "مِفْتَاحَانِ", art: "nomen", regel: "an", de: "ein Schlüssel", deDual: "zwei Schlüssel" },
+  { s: "مِفْتَاحٌ", d: "مِفْتَاحَانِ", p: "مَفَاتِيحُ", pErg: true, art: "nomen", regel: "an", de: "ein Schlüssel", deDual: "zwei Schlüssel" },
   { s: "مَكْتَبٌ", d: "مَكْتَبَانِ", p: "مَكَاتِبُ", art: "nomen", regel: "an", de: "ein Schreibtisch", deDual: "zwei Schreibtische" },
   { s: "قَمِيصٌ", d: "قَمِيصَانِ", p: "قُمْصَانٌ", art: "nomen", regel: "an", de: "ein Hemd", deDual: "zwei Hemden" },
-  { s: "مِنْدِيلٌ", d: "مِنْدِيلَانِ", art: "nomen", regel: "an", de: "ein Tuch", deDual: "zwei Tücher" },
+  { s: "مِنْدِيلٌ", d: "مِنْدِيلَانِ", p: "مَنَادِيلُ", pErg: true, art: "nomen", regel: "an", de: "ein Tuch", deDual: "zwei Tücher" },
   { s: "مَسْجِدٌ", d: "مَسْجِدَانِ", p: "مَسَاجِدُ", art: "nomen", regel: "an", de: "eine Moschee", deDual: "zwei Moscheen" },
-  { s: "عِيدٌ", d: "عِيدَانِ", art: "nomen", regel: "an", de: "ein Fest", deDual: "zwei Feste" },
+  { s: "عِيدٌ", d: "عِيدَانِ", p: "أَعْيَادٌ", pErg: true, art: "nomen", regel: "an", de: "ein Fest", deDual: "zwei Feste" },
   { s: "اسْمٌ", d: "اسْمَانِ", p: "أَسْمَاءُ", art: "nomen", regel: "an", de: "ein Name", deDual: "zwei Namen" },
   { s: "كَلْبٌ", d: "كَلْبَانِ", p: "كِلَابٌ", art: "nomen", regel: "an", de: "ein Hund", deDual: "zwei Hunde" },
   { s: "وَلَدٌ", d: "وَلَدَانِ", p: "أَوْلَادٌ", art: "nomen", regel: "an", de: "ein Junge", deDual: "zwei Jungen" },
@@ -827,28 +828,28 @@ const DUAL_FORMEN = [
   { s: "تَاجِرٌ", d: "تَاجِرَانِ", p: "تُجَّارٌ", art: "nomen", regel: "an", de: "ein Händler", deDual: "zwei Händler" },
   { s: "أُخْتٌ", d: "أُخْتَانِ", p: "أَخَوَاتٌ", art: "nomen", regel: "an", de: "eine Schwester", deDual: "zwei Schwestern", falsch: ["أَخَوَاتٌ", "أَخَوَانِ", "أُخْتُونَ"] },
   { s: "أَخٌ", d: "أَخَوَانِ", p: "إِخْوَةٌ", art: "nomen", regel: "sonder", de: "ein Bruder", deDual: "zwei Brüder", falsch: ["أَخَانِ", "إِخْوَةٌ", "أُخْتَانِ"] },
-  { s: "يَدٌ", d: "يَدَانِ", art: "nomen", regel: "an", de: "eine Hand", deDual: "zwei Hände" },
-  { s: "عَيْنٌ", d: "عَيْنَانِ", art: "nomen", regel: "an", de: "ein Auge", deDual: "zwei Augen" },
-  { s: "أُذُنٌ", d: "أُذُنَانِ", art: "nomen", regel: "an", de: "ein Ohr", deDual: "zwei Ohren" },
-  { s: "رِجْلٌ", d: "رِجْلَانِ", art: "nomen", regel: "an", de: "ein Bein", deDual: "zwei Beine" },
+  { s: "يَدٌ", d: "يَدَانِ", p: "أَيْدٍ", pErg: true, art: "nomen", regel: "an", de: "eine Hand", deDual: "zwei Hände" },
+  { s: "عَيْنٌ", d: "عَيْنَانِ", p: "عُيُونٌ", pErg: true, art: "nomen", regel: "an", de: "ein Auge", deDual: "zwei Augen" },
+  { s: "أُذُنٌ", d: "أُذُنَانِ", p: "آذَانٌ", pErg: true, art: "nomen", regel: "an", de: "ein Ohr", deDual: "zwei Ohren" },
+  { s: "رِجْلٌ", d: "رِجْلَانِ", p: "أَرْجُلٌ", pErg: true, art: "nomen", regel: "an", de: "ein Bein", deDual: "zwei Beine" },
   { s: "سَيَّارَةٌ", d: "سَيَّارَتَانِ", p: "سَيَّارَاتٌ", art: "nomen", regel: "ta", de: "ein Auto", deDual: "zwei Autos" },
   { s: "سَاعَةٌ", d: "سَاعَتَانِ", p: "سَاعَاتٌ", art: "nomen", regel: "ta", de: "eine Uhr", deDual: "zwei Uhren" },
   { s: "لُغَةٌ", d: "لُغَتَانِ", p: "لُغَاتٌ", art: "nomen", regel: "ta", de: "eine Sprache", deDual: "zwei Sprachen" },
-  { s: "مِلْعَقَةٌ", d: "مِلْعَقَتَانِ", art: "nomen", regel: "ta", de: "ein Löffel", deDual: "zwei Löffel" },
+  { s: "مِلْعَقَةٌ", d: "مِلْعَقَتَانِ", p: "مَلَاعِقُ", pErg: true, art: "nomen", regel: "ta", de: "ein Löffel", deDual: "zwei Löffel" },
   { s: "مِسْطَرَةٌ", d: "مِسْطَرَتَانِ", p: "مَسَاطِرُ", art: "nomen", regel: "ta", de: "ein Lineal", deDual: "zwei Lineale" },
   { s: "عَجَلَةٌ", d: "عَجَلَتَانِ", p: "عَجَلَاتٌ", art: "nomen", regel: "ta", de: "ein Rad", deDual: "zwei Räder" },
-  { s: "نَافِذَةٌ", d: "نَافِذَتَانِ", art: "nomen", regel: "ta", de: "ein Fenster", deDual: "zwei Fenster" },
-  { s: "غُرْفَةٌ", d: "غُرْفَتَانِ", art: "nomen", regel: "ta", de: "ein Zimmer", deDual: "zwei Zimmer" },
-  { s: "مَدْرَسَةٌ", d: "مَدْرَسَتَانِ", art: "nomen", regel: "ta", de: "eine Schule", deDual: "zwei Schulen" },
+  { s: "نَافِذَةٌ", d: "نَافِذَتَانِ", p: "نَوَافِذُ", pErg: true, art: "nomen", regel: "ta", de: "ein Fenster", deDual: "zwei Fenster" },
+  { s: "غُرْفَةٌ", d: "غُرْفَتَانِ", p: "غُرَفٌ", pErg: true, art: "nomen", regel: "ta", de: "ein Zimmer", deDual: "zwei Zimmer" },
+  { s: "مَدْرَسَةٌ", d: "مَدْرَسَتَانِ", p: "مَدَارِسُ", pErg: true, art: "nomen", regel: "ta", de: "eine Schule", deDual: "zwei Schulen" },
   { s: "رَكْعَةٌ", d: "رَكْعَتَانِ", p: "رَكَعَاتٌ", art: "nomen", regel: "ta", de: "eine Raka", deDual: "zwei Raka" },
-  { s: "بَقَرَةٌ", d: "بَقَرَتَانِ", art: "nomen", regel: "ta", de: "eine Kuh", deDual: "zwei Kühe" },
+  { s: "بَقَرَةٌ", d: "بَقَرَتَانِ", p: "بَقَرَاتٌ", pErg: true, art: "nomen", regel: "ta", de: "eine Kuh", deDual: "zwei Kühe" },
   { s: "طَالِبَةٌ", d: "طَالِبَتَانِ", p: "طَالِبَاتٌ", art: "nomen", regel: "ta", de: "eine Studentin", deDual: "zwei Studentinnen" },
   { s: "طَبِيبَةٌ", d: "طَبِيبَتَانِ", p: "طَبِيبَاتٌ", art: "nomen", regel: "ta", de: "eine Ärztin", deDual: "zwei Ärztinnen" },
   { s: "امْرَأَةٌ", d: "امْرَأَتَانِ", p: "نِسَاءٌ", art: "nomen", regel: "ta", de: "eine Frau", deDual: "zwei Frauen" },
   { s: "جَدِيدٌ", d: "جَدِيدَانِ", p: "جُدُدٌ", art: "adjektiv", regel: "an", de: "neu (m.)", deDual: "neu (zwei, m.)" },
   { s: "صَغِيرٌ", d: "صَغِيرَانِ", p: "صِغَارٌ", art: "adjektiv", regel: "an", de: "klein (m.)", deDual: "klein (zwei, m.)" },
-  { s: "كَبِيرَةٌ", d: "كَبِيرَتَانِ", art: "adjektiv", regel: "ta", de: "groß (f.)", deDual: "groß (zwei, f.)" },
-  { s: "صَغِيرَةٌ", d: "صَغِيرَتَانِ", art: "adjektiv", regel: "ta", de: "klein (f.)", deDual: "klein (zwei, f.)" },
+  { s: "كَبِيرَةٌ", d: "كَبِيرَتَانِ", p: "كَبِيرَاتٌ", pErg: true, art: "adjektiv", regel: "ta", de: "groß (f.)", deDual: "groß (zwei, f.)" },
+  { s: "صَغِيرَةٌ", d: "صَغِيرَتَانِ", p: "صَغِيرَاتٌ", pErg: true, art: "adjektiv", regel: "ta", de: "klein (f.)", deDual: "klein (zwei, f.)" },
   { s: "هَذَا", d: "هَذَانِ", p: "هَؤُلَاءِ", art: "pronomen", regel: "eigen", de: "dieser (m.)", deDual: "diese beiden (m.)", falsch: ["هَاتَانِ", "هَؤُلَاءِ", "هُمَا"] },
   { s: "هَذِهِ", d: "هَاتَانِ", p: "هَؤُلَاءِ", art: "pronomen", regel: "eigen", de: "diese (f.)", deDual: "diese beiden (f.)", falsch: ["هَذَانِ", "هَؤُلَاءِ", "هُمَا"] },
   { s: "هُوَ", d: "هُمَا", p: "هُمْ", art: "pronomen", regel: "eigen", de: "er", deDual: "sie beide (m.)", falsch: ["هُمْ", "هُنَّ", "هَذَانِ"] },
@@ -872,6 +873,13 @@ function dualFor(w){
   const keys = [w.arabic, w.alt && w.alt.arabic].filter(Boolean).map(dualKey);
   return DUAL_FORMEN.find(x => x.art !== "pronomen" && keys.includes(dualKey(x.s))) || null;
 }
+/* ergänzte Mehrzahl zu einem Vokabelwort, das im Buch keine hat (oder null) */
+function extraPlural(w){ const x = w && !w.plural ? dualFor(w) : null; return x && x.pErg ? x.p : null; }
+/* Dual einer Personenform: طَالِبٌ → طَالِبَانِ, طَالِبَةٌ → طَالِبَتَانِ */
+function dualOf(s){
+  const n = s.normalize("NFC");
+  return /\u0629\u064c$/.test(n) ? n.replace(/\u0629\u064c$/, "تَانِ") : n.replace(/\u064c$/, "َانِ");
+}
 /* Arabisch in einem Satz als eigenen RTL-Abschnitt auszeichnen */
 function dualInline(text){
   return String(text).replace(/[\u0600-\u06ff]+(?:[\s\u2190!]+[\u0600-\u06ff]+)*/g, m => `<bdi class="ar" dir="rtl">${m}</bdi>`);
@@ -879,7 +887,7 @@ function dualInline(text){
 function dualRegelHtml(x){ const r = DUAL_REGELN[x.regel]; return dualInline(window.t ? window.t(r) : r); }
 /* Einzahl | Dual | Mehrzahl nebeneinander (rechts beginnt die Einzahl) */
 function dualTrioHtml(x){
-  const c = (label, a, de, mark) => `<div class="fg-cell${mark ? " vt-mark" : ""}"><span class="fg-label">${label}</span>`
-    + (a ? `<bdi class="fg-ar ar" dir="rtl">${a}</bdi>` : `<span class="fg-ar">–</span>`) + `<span class="fg-de">${de}</span></div>`;
-  return `<div class="dual-trio">${c("Einzahl", x.s, x.de)}${c("Dual", x.d, x.deDual, true)}${c("Mehrzahl", x.p, "ab drei")}</div>`;
+  const c = (label, a, de, mark, erg) => `<div class="fg-cell${mark ? " vt-mark" : ""}${erg ? " fg-extra" : ""}"><span class="fg-label">${label}</span>`
+    + `<bdi class="fg-ar ar" dir="rtl">${a}</bdi><span class="fg-de">${de}</span>${erg ? `<span class="fg-tag">ergänzt</span>` : ""}</div>`;
+  return `<div class="dual-trio">${c("Einzahl", x.s, x.de)}${c("Dual", x.d, x.deDual, true)}${c("Mehrzahl", x.p, "ab drei", false, x.pErg)}</div>`;
 }

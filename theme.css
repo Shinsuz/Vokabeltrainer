@@ -1164,6 +1164,10 @@ body.has-overlay { overflow: hidden; }
 .dual-rule { text-align: center; font-size: 0.9rem; color: var(--text); margin: 0 0 0.8rem; }
 .dual-rule .ar, .dual-box li .ar { font-family: var(--font-arabic); font-size: 1.2em; color: var(--gold-bright); }
 .dual-box li .ar { display: inline-block; white-space: nowrap; }
+/* Plural-Seite: oberste Ebene Plural | Dual */
+.num-tabs .lesson-pill { display: flex; flex-direction: column; align-items: center; gap: 0.05rem; padding-top: 0.55rem; padding-bottom: 0.55rem; }
+.num-tabs .lesson-pill b { font-size: 1.15rem; }
+.num-tabs .lesson-pill small { font-size: 0.75rem; opacity: 0.8; font-weight: 500; }
 .dual-filter { justify-content: center; flex-wrap: wrap; gap: 0.4rem; }
 .dual-box { margin: 0.9rem 0 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 0.2rem 1rem; }
 .dual-box summary { cursor: pointer; font-weight: 700; color: var(--gold-bright); padding: 0.7rem 0; }
