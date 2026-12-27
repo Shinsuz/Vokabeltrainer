@@ -24,7 +24,7 @@ Ein Lern-Trainer für **Madina Book 1** (Arabisch).
 
 Stand: Dezember 2026 – wird mit dem Kursfortschritt erweitert.
 
-**Aktuell verfügbar: Lektion 1–18** · weitere folgen mit dem Kurs
+**Aktuell verfügbar: Lektion 1–19** · weitere folgen mit dem Kurs
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -34,9 +34,9 @@ Stand: Dezember 2026 – wird mit dem Kursfortschritt erweitert.
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-| 15 | 16 | 17 | 18 | | | |
+| 15 | 16 | 17 | 18 | 19 | | |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| ✅ | ✅ | ✅ | ✅ | | | |
+| ✅ | ✅ | ✅ | ✅ | ✅ | | |
 
 ## Inhaltliche Grundlage
 
@@ -78,7 +78,7 @@ A study trainer for **Madina Book 1** (Arabic).
 
 As of December 2026 – extended as the course progresses.
 
-**Currently available: Lessons 1–18** · more will follow with the course
+**Currently available: Lessons 1–19** · more will follow with the course
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -88,9 +88,9 @@ As of December 2026 – extended as the course progresses.
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-| 15 | 16 | 17 | 18 | | | |
+| 15 | 16 | 17 | 18 | 19 | | |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| ✅ | ✅ | ✅ | ✅ | | | |
+| ✅ | ✅ | ✅ | ✅ | ✅ | | |
 
 ### Source material
 
@@ -132,7 +132,7 @@ And please don't forget to make dua for me, my family and my teacher. 🤲
 
 Güncelleme: Aralık 2026 – kurs ilerledikçe genişletilir.
 
-**Şu an mevcut: Ders 1–18** · devamı kursla birlikte gelecek
+**Şu an mevcut: Ders 1–19** · devamı kursla birlikte gelecek
 
 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -142,9 +142,9 @@ Güncelleme: Aralık 2026 – kurs ilerledikçe genişletilir.
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-| 15 | 16 | 17 | 18 | | | |
+| 15 | 16 | 17 | 18 | 19 | | |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| ✅ | ✅ | ✅ | ✅ | | | |
+| ✅ | ✅ | ✅ | ✅ | ✅ | | |
 
 ### Kaynak
 

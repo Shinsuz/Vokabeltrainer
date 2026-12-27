@@ -2005,6 +2005,119 @@ const SATZANALYSE = {
       { words: [{text:"فِي", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"قَرْيَتِي", tags:{1:"Khabar",2:"Majrur"}}, {text:"مَسْجِدَانِ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"صَغِيرَانِ", tags:{1:"Mubtada",2:"Na't"}, blank:{options:["صَغِيرٌ","صَغِيرَانِ","صِغَارٌ"]}}], translation: "In meinem Dorf gibt es zwei kleine Moscheen." }
     ]
   }
+  ,
+  "19": {
+    concepts: [
+      {
+        term: "Eins und zwei: وَاحِدٌ und اثْنَانِ",
+        explanation: "Das Wort für „eins“ ist وَاحِدٌ und steht als Adjektiv nach dem Substantiv: كِتَابٌ وَاحِدٌ (ein Buch). Das Wort für „zwei“ ist اثْنَانِ und steht auch als Adjektiv nach dem Substantiv: كِتَابَانِ اثْنَانِ (zwei Bücher). Normalerweise wird اثْنَانِ aber ausgelassen, weil die Dual-Form schon ausreicht, um „zwei“ zu vermitteln. Zur Verstärkung wird اثْنَانِ eingesetzt.",
+        quelle: "Lektion 19, S. 64"
+      },
+      {
+        term: "Die Zahlen 3–10 als Mudâf",
+        explanation: "Die Zahlen von drei bis zehn werden als Mudâf verwendet, das Gezählte folgt als Mudâf ilaihi: ثَلَاثَةُ كُتُبٍ (drei Bücher), أَرْبَعَةُ بُيُوتٍ (vier Häuser), خَمْسَةُ أَقْلَامٍ (fünf Stifte), عَشَرَةُ رِجَالٍ (zehn Männer). Das gilt hier für männliche Substantive.",
+        quelle: "Lektion 19, S. 64"
+      },
+      {
+        term: "Ma'dûd (الْمَعْدُودُ) – das Gezählte",
+        explanation: "Das Substantiv, das die Sache bezeichnet, die gezählt wird (der grammatikalische Ausdruck), heißt Ma'dûd (مَعْدُودٌ). Beachte: Das Ma'dûd steht im Plural, und weil es Mudâf ilaihi ist, im Genitiv: ثَلَاثَةُ كُتُبٍ، أَرْبَعَةُ بُيُوتٍ.",
+        quelle: "Lektion 19, S. 64–65"
+      },
+      {
+        term: "Die Zahl selbst steht in jedem der drei Fälle",
+        explanation: "Das Zahlwort kann im Nominativ, Genitiv oder Akkusativ stehen, das Ma'dûd bleibt im Genitiv: خَرَجَ ثَلَاثَةُ طُلَّابٍ (Drei Studenten gingen hinaus), فِي أَرْبَعَةِ بُيُوتٍ (In vier Häusern), رَأَيْتُ خَمْسَةَ رِجَالٍ (Ich sah fünf Männer).",
+        quelle: "Lektion 19, S. 65"
+      },
+      {
+        term: "Auslassung: كَمْ ثَمَنُ هَذَا؟",
+        explanation: "In كَمْ ثَمَنُ هَذَا؟ (Was ist der Preis hierfür?) gibt es eine Auslassung: Das ausgelassene Wort ist رِيَالًا oder irgendein Wort für eine Geldeinheit.",
+        quelle: "Lektion 19, S. 65"
+      },
+      {
+        term: "كُلٌّ – alle",
+        explanation: "كُلٌّ bedeutet „alle, jeder“. Mit Endungen: كُلُّهُمْ (alle von ihnen), كُلُّكُمْ (alle von euch, ihr alle), كُلُّنَا (alle von uns, wir alle). Dazu مِنْهُمْ (von ihnen): مِنْهُمْ ثَلَاثَةُ طُلَّابٍ (Von ihnen sind drei Studenten).",
+        quelle: "Lektion 19, S. 66 (Wörter)"
+      },
+      {
+        term: "Pluralformen aus Lektion 19",
+        explanation: "Aus der Wortliste: الْبَلَدُ ← بِلَادٌ (Länder), الْيَوْمُ ← أَيَّامٌ (Tage), الْقِرْشُ ← قُرُوشٌ (Qirsh), الرَّاكِبُ ← رُكَّابٌ (Passagiere), قَدِيمٌ ← قُدَامَى (alt, Plural).",
+        quelle: "Lektion 19, S. 66 (Wörter)"
+      }
+    ],
+    questions: [
+      { type: "mc", question: "„Drei Bücher“ heißt:",
+        choices: ["<span class='ar'>ثَلَاثَةُ كُتُبٍ</span>", "<span class='ar'>ثَلَاثَةُ كِتَابٍ</span>", "<span class='ar'>ثَلَاثَةٌ كُتُبٌ</span>", "<span class='ar'>كُتُبُ ثَلَاثَةٍ</span>"],
+        correct: "<span class='ar'>ثَلَاثَةُ كُتُبٍ</span>" },
+      { type: "mc", question: "„Vier Häuser“ heißt:",
+        choices: ["<span class='ar'>أَرْبَعَةُ بُيُوتٍ</span>", "<span class='ar'>أَرْبَعَةُ بَيْتٍ</span>", "<span class='ar'>أَرْبَعَةٌ بُيُوتٌ</span>", "<span class='ar'>بَيْتَانِ أَرْبَعَةٌ</span>"],
+        correct: "<span class='ar'>أَرْبَعَةُ بُيُوتٍ</span>" },
+      { type: "mc", question: "„Fünf Stifte“ heißt:",
+        choices: ["<span class='ar'>خَمْسَةُ أَقْلَامٍ</span>", "<span class='ar'>خَمْسَةُ قَلَمٍ</span>", "<span class='ar'>خَمْسَةٌ أَقْلَامٌ</span>", "<span class='ar'>أَقْلَامُ خَمْسَةٍ</span>"],
+        correct: "<span class='ar'>خَمْسَةُ أَقْلَامٍ</span>" },
+      { type: "mc", question: "„Zehn Männer“ heißt:",
+        choices: ["<span class='ar'>عَشَرَةُ رِجَالٍ</span>", "<span class='ar'>عَشَرَةُ رَجُلٍ</span>", "<span class='ar'>عَشَرَةٌ رِجَالٌ</span>", "<span class='ar'>رِجَالُ عَشَرَةٍ</span>"],
+        correct: "<span class='ar'>عَشَرَةُ رِجَالٍ</span>" },
+      { type: "mc", question: "„Ein Buch“ heißt:",
+        choices: ["<span class='ar'>كِتَابٌ وَاحِدٌ</span>", "<span class='ar'>وَاحِدُ كِتَابٍ</span>", "<span class='ar'>وَاحِدٌ كُتُبٌ</span>", "<span class='ar'>كِتَابَانِ</span>"],
+        correct: "<span class='ar'>كِتَابٌ وَاحِدٌ</span>" },
+      { type: "mc", question: "In welchem Fall steht das Ma'dûd nach den Zahlen 3–10?",
+        choices: ["Genitiv (Mudâf ilaihi)", "Nominativ", "Akkusativ", "in jedem der drei Fälle"],
+        correct: "Genitiv (Mudâf ilaihi)" },
+      { type: "mc", question: "In welcher Zahl (Numerus) steht das Ma'dûd nach den Zahlen 3–10?",
+        choices: ["Plural", "Singular", "Dual", "es ist frei"],
+        correct: "Plural" },
+      { type: "mc", question: "Drei Studenten gingen hinaus: <span class='ar'>خَرَجَ ثَلَاثَةُ ___</span>",
+        choices: ["<span class='ar'>طُلَّابٍ</span>", "<span class='ar'>طُلَّابٌ</span>", "<span class='ar'>طَالِبٍ</span>", "<span class='ar'>طَالِبَانِ</span>"],
+        correct: "<span class='ar'>طُلَّابٍ</span>" },
+      { type: "mc", question: "In vier Häusern: <span class='ar'>فِي أَرْبَعَةِ ___</span>",
+        choices: ["<span class='ar'>بُيُوتٍ</span>", "<span class='ar'>بُيُوتٌ</span>", "<span class='ar'>بَيْتٍ</span>", "<span class='ar'>بَيْتَانِ</span>"],
+        correct: "<span class='ar'>بُيُوتٍ</span>" },
+      { type: "mc", question: "Welches Wort ist in <span class='ar'>كَمْ ثَمَنُ هَذَا؟</span> (Was ist der Preis hierfür?) ausgelassen?",
+        choices: ["<span class='ar'>رِيَالًا</span> (oder ein anderes Wort für eine Geldeinheit)", "<span class='ar'>كِتَابًا</span>", "<span class='ar'>سَنَةً</span>", "Es ist nichts ausgelassen."],
+        correct: "<span class='ar'>رِيَالًا</span> (oder ein anderes Wort für eine Geldeinheit)" },
+      { type: "mc", question: "Wie heißt „alle von uns, wir alle“?",
+        choices: ["<span class='ar'>كُلُّنَا</span>", "<span class='ar'>كُلُّكُمْ</span>", "<span class='ar'>كُلُّهُمْ</span>", "<span class='ar'>مِنْهُمْ</span>"],
+        correct: "<span class='ar'>كُلُّنَا</span>" },
+      { type: "mc", question: "Wie heißt „alle von euch (ihr alle)“?",
+        choices: ["<span class='ar'>كُلُّكُمْ</span>", "<span class='ar'>كُلُّنَا</span>", "<span class='ar'>كُلُّهُمْ</span>", "<span class='ar'>كُلُّهُنَّ</span>"],
+        correct: "<span class='ar'>كُلُّكُمْ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>الْبَلَدُ</span> (das Land)?",
+        choices: ["<span class='ar'>بِلَادٌ</span>", "<span class='ar'>بَلَدَاتٌ</span>", "<span class='ar'>أَبْلَادٌ</span>", "<span class='ar'>بَلَدَانِ</span>"],
+        correct: "<span class='ar'>بِلَادٌ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>الْيَوْمُ</span> (der Tag)?",
+        choices: ["<span class='ar'>أَيَّامٌ</span>", "<span class='ar'>يَوْمَاتٌ</span>", "<span class='ar'>أَيْوَامٌ</span>", "<span class='ar'>يَوْمَانِ</span>"],
+        correct: "<span class='ar'>أَيَّامٌ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>الرَّاكِبُ</span> (der Passagier)?",
+        choices: ["<span class='ar'>رُكَّابٌ</span>", "<span class='ar'>رَاكِبُونَ</span>", "<span class='ar'>رَكَبَاتٌ</span>", "<span class='ar'>رَاكِبَانِ</span>"],
+        correct: "<span class='ar'>رُكَّابٌ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>الْقِرْشُ</span> (kleine Geldeinheit)?",
+        choices: ["<span class='ar'>قُرُوشٌ</span>", "<span class='ar'>قِرْشَاتٌ</span>", "<span class='ar'>أَقْرَاشٌ</span>", "<span class='ar'>قِرْشَانِ</span>"],
+        correct: "<span class='ar'>قُرُوشٌ</span>" },
+      { type: "mc", question: "Wie heißt der Plural von <span class='ar'>قَدِيمٌ</span> (alt)?",
+        choices: ["<span class='ar'>قُدَامَى</span>", "<span class='ar'>قَدِيمُونَ</span>", "<span class='ar'>قَدَائِمُ</span>", "<span class='ar'>قَدِيمَانِ</span>"],
+        correct: "<span class='ar'>قُدَامَى</span>" },
+      { type: "tf", statement: "Das Ma'dûd nach den Zahlen 3–10 steht im Singular.", correct: false,
+        explanation: "Das Ma'dûd steht im Plural und im Genitiv: ثَلَاثَةُ كُتُبٍ." },
+      { type: "tf", statement: "Das Ma'dûd nach den Zahlen 3–10 steht im Genitiv, weil es Mudâf ilaihi ist.", correct: true },
+      { type: "tf", statement: "Das Zahlwort selbst kann im Nominativ, Genitiv oder Akkusativ stehen.", correct: true },
+      { type: "tf", statement: "<span class='ar'>وَاحِدٌ</span> steht als Adjektiv nach dem Substantiv: <span class='ar'>كِتَابٌ وَاحِدٌ</span>.", correct: true },
+      { type: "tf", statement: "<span class='ar'>اثْنَانِ</span> wird normalerweise immer hinzugefügt: <span class='ar'>كِتَابَانِ اثْنَانِ</span>.", correct: false,
+        explanation: "Normalerweise wird اثْنَانِ ausgelassen, weil der Dual schon „zwei“ bedeutet. Zur Verstärkung wird es eingesetzt." }
+    ],
+    sentences: [
+      { words: [{text:"عِنْدِي", tags:{1:"Khabar"}}, {text:"كِتَابٌ", tags:{1:"Mubtada",2:"Man'ut"}}, {text:"وَاحِدٌ", tags:{1:"Mubtada",2:"Na't"}}], translation: "Ich habe ein Buch." },
+      { words: [{text:"كَمْ", tags:{1:"Mubtada"}}, {text:"كِتَابًا", tags:{1:"Mubtada"}, blank:{options:["كِتَابًا","كِتَابٌ","كِتَابٍ"]}}, {text:"عِنْدَكَ", tags:{1:"Khabar"}}], translation: "Wie viele Bücher hast du?" },
+      { words: [{text:"عِنْدِي", tags:{1:"Khabar"}}, {text:"ثَلَاثَةُ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"كُتُبٍ", tags:{1:"Mubtada",2:"Mudaf ilaihi"}, blank:{options:["كُتُبٍ","كُتُبٌ","كِتَابٍ"]}}], translation: "Ich habe drei Bücher." },
+      { words: [{text:"فِي", tags:{1:"Harful Jarr"}}, {text:"أَرْبَعَةِ", tags:{1:"Majrur",2:"Mudaf"}}, {text:"بُيُوتٍ", tags:{1:"Majrur",2:"Mudaf ilaihi"}, blank:{options:["بُيُوتٍ","بُيُوتٌ","بَيْتٍ"]}}], translation: "In vier Häusern." },
+      { words: [{text:"خَرَجَ", tags:{1:"Fi'l"}}, {text:"ثَلَاثَةُ", tags:{1:"Fa'il",2:"Mudaf"}}, {text:"طُلَّابٍ", tags:{1:"Fa'il",2:"Mudaf ilaihi"}, blank:{options:["طُلَّابٍ","طُلَّابٌ","طَالِبٍ"]}}], translation: "Drei Studenten gingen hinaus." },
+      { words: [{text:"كَمْ", tags:{1:"Khabar"}}, {text:"ثَمَنُ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"هَذَا", tags:{1:"Mubtada",2:"Mudaf ilaihi"}}], translation: "Was ist der Preis hierfür? (wörtlich: Wie viel ist der Preis hiervon?)" },
+      { words: [{text:"فِيهِ", tags:{1:"Khabar"}}, {text:"عَشَرَةُ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"طُلَّابٍ", tags:{1:"Mubtada",2:"Mudaf ilaihi"}}, {text:"جُدُدٍ", tags:{1:"Mubtada",2:"Na't"}}], translation: "Darin sind zehn neue Studenten." },
+      { words: [{text:"هُمْ", tags:{1:"Mubtada"}}, {text:"مِنْ", tags:{1:"Khabar",2:"Harful Jarr"}}, {text:"بِلَادٍ", tags:{1:"Khabar",2:"Majrur"}}, {text:"مُخْتَلِفَةٍ", tags:{1:"Khabar",2:"Na't"}}], translation: "Sie sind aus verschiedenen Ländern." },
+      { words: [{text:"كُلُّهُمْ", tags:{1:"Mubtada"}, blank:{options:["كُلُّهُمْ","كُلُّكُمْ","كُلُّنَا"]}}, {text:"طُلَّابٌ", tags:{1:"Khabar"}}], translation: "Alle von ihnen sind Studenten." },
+      { words: [{text:"كُلُّنَا", tags:{1:"Mubtada"}, blank:{options:["كُلُّهُمْ","كُلُّكُمْ","كُلُّنَا"]}}, {text:"طُلَّابٌ", tags:{1:"Khabar"}}], translation: "Wir alle sind Studenten." },
+      { words: [{text:"مِنْهُمْ", tags:{1:"Khabar"}}, {text:"ثَلَاثَةُ", tags:{1:"Mubtada",2:"Mudaf"}}, {text:"طُلَّابٍ", tags:{1:"Mubtada",2:"Mudaf ilaihi"}}], translation: "Von ihnen sind drei Studenten." }
+    ]
+  }
 
 };
 
@@ -2027,7 +2140,8 @@ const SATZANALYSE_LABELS = {
   "15": "Lektion 15",
   "16": "Lektion 16",
   "17": "Lektion 17",
-  "18": "Lektion 18"
+  "18": "Lektion 18",
+  "19": "Lektion 19"
 };
 /* ==========================================================================
    THEMEN — gezielt EINE Grammatikregel üben (im Grammatik-Trainer neben den
@@ -2054,7 +2168,7 @@ const GRAMMATIK_THEMEN = {
   idafa: {
     label: "Idafa: Mudaf & Mudaf ilaihi",
     roles: ["Mudaf", "Mudaf ilaihi"],
-    concepts: [["5", 0], ["5", 1], ["10", 1], ["14", 7]]
+    concepts: [["5", 0], ["5", 1], ["10", 1], ["14", 7], ["19", 1], ["19", 2]]
   },
   jarr: {
     label: "Harf Jarr & Majrur",

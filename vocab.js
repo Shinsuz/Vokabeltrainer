@@ -205,7 +205,7 @@ const LESSONS = {
     { arabic: "فَرَنْسَا", german: "Frankreich", categories: ["name"] },
     { arabic: "السَّبُّورَةُ", german: "die Tafel", alt: { arabic: "سَبُّورَةٌ", german: "eine Tafel" }, categories: ["ism"] },
     { arabic: "الْمِحْرَابُ", german: "die Mihrab (Gebetsnische)", alt: { arabic: "مِحْرَابٌ", german: "eine Mihrab (Gebetsnische)" }, categories: ["ism"] },
-    { arabic: "الْيَوْمُ", german: "der Tag", alt: { arabic: "يَوْمٌ", german: "ein Tag" }, categories: ["ism"] },
+    { arabic: "الْيَوْمُ", german: "der Tag", plural: "أَيَّامٌ", pluralBook: true, alt: { arabic: "يَوْمٌ", german: "ein Tag" }, categories: ["ism"] },
     { arabic: "كَسْلَانُ", german: "faul", categories: ["adjektiv"] },
     { arabic: "جَوْعَانُ", german: "hungrig", categories: ["adjektiv"] },
     { arabic: "عَطْشَانُ", german: "durstig", categories: ["adjektiv"] },
@@ -529,6 +529,39 @@ const LESSONS = {
       { arabic: "الرَّكْعَةُ", german: "die Raka (Teil des Gebetes) – im Singular hat das ك ein Sukûn, im Plural رَكَعَاتٌ ein Fatha", plural: "الرَّكَعَاتُ", pluralBook: true, alt: { arabic: "رَكْعَةٌ", german: "eine Raka (Teil des Gebetes)" }, categories: ["ism"] },
     ],
 
+    "19": [
+      /* ---- Grammatik: Zahlen 3–10 (Mudâf) und Ma'dûd ---- */
+      { arabic: "اثْنَانِ", german: "zwei (steht als Adjektiv nach dem Substantiv, z. B. كِتَابَانِ اثْنَانِ – wird aber meist weggelassen, weil der Dual schon reicht)", categories: ["zahl"] },
+      { arabic: "ثَلَاثَةٌ", german: "drei (steht als Mudâf vor dem Gezählten, z. B. ثَلَاثَةُ كُتُبٍ)", categories: ["zahl"] },
+      { arabic: "أَرْبَعَةٌ", german: "vier (z. B. أَرْبَعَةُ بُيُوتٍ)", categories: ["zahl"] },
+      { arabic: "خَمْسَةٌ", german: "fünf (z. B. خَمْسَةُ أَقْلَامٍ)", categories: ["zahl"] },
+      { arabic: "سِتَّةٌ", german: "sechs", categories: ["zahl"] },
+      { arabic: "سَبْعَةٌ", german: "sieben", categories: ["zahl"] },
+      { arabic: "ثَمَانِيَةٌ", german: "acht", categories: ["zahl"] },
+      { arabic: "تِسْعَةٌ", german: "neun", categories: ["zahl"] },
+      { arabic: "عَشَرَةٌ", german: "zehn (z. B. عَشَرَةُ رِجَالٍ)", categories: ["zahl"] },
+
+      /* ---- Wörter ---- */
+      { arabic: "كُلٌّ", german: "alle, jeder (steht meist als Mudâf, z. B. كُلُّ طَالِبٍ)", categories: ["ism", "mudaf"] },
+      { arabic: "كُلُّهُمْ", german: "alle von ihnen", categories: ["ism", "pronomen"] },
+      { arabic: "كُلُّكُمْ", german: "alle von euch (ihr alle)", categories: ["ism", "pronomen"] },
+      { arabic: "كُلُّنَا", german: "alle von uns, wir alle", categories: ["ism", "pronomen"] },
+      { arabic: "الْبَلَدُ", german: "das Land", plural: "بِلَادٌ", pluralBook: true, alt: { arabic: "بَلَدٌ", german: "ein Land" }, categories: ["ism"] },
+      { arabic: "مُخْتَلِفٌ", german: "unterschiedlich", categories: ["adjektiv"] },
+      { arabic: "الْحَافِلَةُ", german: "der Bus", alt: { arabic: "حَافِلَةٌ", german: "ein Bus" }, categories: ["ism"] },
+      { arabic: "مِنْهُمْ", german: "von ihnen", categories: ["praeposition", "pronomen", "mabni"] },
+      { arabic: "أُورُبَّا", german: "Europa", categories: ["name"] },
+      { arabic: "يُوغُسْلَافِيَا", german: "Jugoslawien", categories: ["name"] },
+      { arabic: "شُكْرًا", german: "danke", categories: ["redewendung"] },
+      { arabic: "الثَّمَنُ", german: "der Preis", alt: { arabic: "ثَمَنٌ", german: "ein Preis" }, categories: ["ism"] },
+      { arabic: "النِّصْفُ", german: "die Hälfte", alt: { arabic: "نِصْفٌ", german: "eine Hälfte" }, categories: ["ism"] },
+      { arabic: "الْقِرْشُ", german: "der Qirsh (kleine Geldeinheit)", plural: "قُرُوشٌ", pluralBook: true, alt: { arabic: "قِرْشٌ", german: "ein Qirsh" }, categories: ["ism"] },
+      { arabic: "قُدَامَى", german: "alt (Plural von قَدِيمٌ, für Menschen)", categories: ["adjektiv"] },
+      { arabic: "الرَّاكِبُ", german: "der Passagier (unterwegs in Bus oder Flugzeug)", plural: "رُكَّابٌ", pluralBook: true, alt: { arabic: "رَاكِبٌ", german: "ein Passagier" }, categories: ["ism"] },
+      { arabic: "السُّؤَالُ", german: "die Frage", alt: { arabic: "سُؤَالٌ", german: "eine Frage" }, categories: ["ism"] },
+      { arabic: "الْجَيْبُ", german: "die Tasche (in Hose oder Jacke etc.)", alt: { arabic: "جَيْبٌ", german: "eine Tasche (in Hose oder Jacke etc.)" }, categories: ["ism"] },
+    ],
+
   Grammatik: [
     { arabic: "تَنْوِين", german: "die Unbestimmtheit (hinsichtlich der Wortform)"},
     { arabic: "نَكِرَة", german: "unbestimmt (hinsichtlich der Grammatik)"},
@@ -554,6 +587,7 @@ const LESSONS = {
     { arabic: "جُمْلَةُ صِلَةٍ", german: "Relativsatz" },
     { arabic: "مَنْصُوبٌ", german: "Akkusativ" },
     { arabic: "مُثَنًّى", german: "Dual (genau zwei), z. B. كِتَابَانِ – zwei Bücher" },
+    { arabic: "مَعْدُودٌ", german: "das Gezählte (das Substantiv nach der Zahl; nach 3–10 im Plural und Genitiv), z. B. كُتُبٍ in ثَلَاثَةُ كُتُبٍ" },
     { arabic: "حَرْفُ نِدَاءٍ", german: "Vokativpartikel (Anredepartikel), z. B. يَا – ḥarfu nidāʾin" },
   ]
 
@@ -627,7 +661,8 @@ const LESSON_LABELS = {
   15: "Lektion 15",
   16: "Lektion 16",
   17: "Lektion 17",
-  18: "Lektion 18"
+  18: "Lektion 18",
+  19: "Lektion 19"
 };
 
 /* ==========================================================================

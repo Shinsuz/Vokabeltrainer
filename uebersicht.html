@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="screen-scale.js?v=1"></script>
 <script src="theme-mode.js?v=3"></script>
-<script src="lang-mode.js?v=15"></script>
+<script src="lang-mode.js?v=16"></script>
 <meta name="theme-color" content="#0e0a07">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -141,7 +141,7 @@ header .head-row .ov-print{position:absolute;right:0;top:50%;transform:translate
       <span class="ar-sub">الْخُلَاصَةُ</span>
       <button type="button" class="ghost-btn ov-print" onclick="window.print()" title="Übersicht drucken oder als PDF speichern">🖨 Drucken</button>
     </div>
-    <p class="subtitle">Alle Formen und Regeln aus Lektion 1–18 auf einen Blick – mit Beispielen</p>
+    <p class="subtitle">Alle Formen und Regeln aus Lektion 1–19 auf einen Blick – mit Beispielen</p>
   </header>
 
   <main id="ov"></main>
@@ -519,6 +519,28 @@ html.push(sec("kam", T("Wie viele? – Fragen mit {0}", ar("كَمْ")), "",
     ["كَمْ أَخًا لَكَ؟ – لِي أَخَوَانِ", "Wie viele Brüder hast du? – Ich habe zwei Brüder."]])
   + cards([["Nach كَمْ kein Dual", "Nach كَمْ (wie viele?) steht die Einzahl im Akkusativ. Der Dual kommt erst in der Antwort: كَمْ قَلَمًا عِنْدَكَ؟ عِنْدِي قَلَمَانِ."]])));
 
+/* ---------- Zählen 1–10 (Lektion 19) ---------- */
+const zahlen = [
+  ["1", "وَاحِدٌ", "كِتَابٌ وَاحِدٌ", "ein Buch (die Zahl steht nach dem Nomen)"],
+  ["2", "اثْنَانِ", "كِتَابَانِ", "zwei Bücher (Dual; اثْنَانِ meist weggelassen)"],
+  ["3", "ثَلَاثَةٌ", "ثَلَاثَةُ كُتُبٍ", "drei Bücher"],
+  ["4", "أَرْبَعَةٌ", "أَرْبَعَةُ بُيُوتٍ", "vier Häuser"],
+  ["5", "خَمْسَةٌ", "خَمْسَةُ أَقْلَامٍ", "fünf Stifte"],
+  ["6", "سِتَّةٌ", "–", ""],
+  ["7", "سَبْعَةٌ", "–", ""],
+  ["8", "ثَمَانِيَةٌ", "–", ""],
+  ["9", "تِسْعَةٌ", "–", ""],
+  ["10", "عَشَرَةٌ", "عَشَرَةُ رِجَالٍ", "zehn Männer"]
+];
+html.push(sec("zahlen", "Zählen: 1 bis 10", "الْعَدَدُ",
+  "Eins und zwei stehen nach dem Nomen, die Zahlen 3–10 davor als Mudâf. Das Gezählte (Ma'dûd) steht im Plural und im Genitiv. (Lektion 19)",
+  `<div class="ov-scroll"><table class="ov-table"><thead><tr><th>${X("Zahl")}</th><th>${X("Wort")}</th><th>${X("Beispiel")}</th></tr></thead><tbody>${zahlen.map(r => `<tr><td class="p">${r[0]}</td><td>${ar(r[1])}</td><td>${r[2] === "–" ? "–" : ar(r[2]) + `<span class="de"> ${X(r[3])}</span>`}</td></tr>`).join("")}</tbody></table></div>`
+  + cards([
+    ["Drei bis zehn = Mudâf", "Die Zahl ist Mudâf, das Gezählte Mudâf ilaihi: ثَلَاثَةُ كُتُبٍ. Darum steht das Gezählte im Plural und im Genitiv."],
+    ["Die Zahl selbst", "Die Zahl kann in jedem Fall stehen: خَرَجَ ثَلَاثَةُ طُلَّابٍ، فِي أَرْبَعَةِ بُيُوتٍ، رَأَيْتُ خَمْسَةَ رِجَالٍ."],
+    ["Geld: Auslassung", "كَمْ ثَمَنُ هَذَا؟ – ausgelassen ist رِيَالًا oder ein anderes Wort für eine Geldeinheit."],
+    ["Alle: كُلٌّ", "كُلُّهُمْ (alle von ihnen)، كُلُّكُمْ (alle von euch)، كُلُّنَا (alle von uns)."]])));
+
 /* ---------- 8. Alle Regeln nach Lektion ---------- */
 const keys = Object.keys(SATZANALYSE).sort((a, b) => {
   const pa = a.match(/^(\d+)(.*)$/), pb = b.match(/^(\d+)(.*)$/);
@@ -541,7 +563,7 @@ const GRUPPEN = [
   ["Satzbau", [["nominal","Mubtada & Khabar"],["fail","Fi'l & Fâ'il"],["idafa","Idâfa"],["praep","Präpositionen"],["zarf","Zarf"],["adjektiv","Adjektiv"],["relativ","Relativsatz"]]],
   ["Fälle", [["faelle","Fälle & Endungen"],["mabni","Mu'rab & Mabnī"],["mahall","Mahallan"]]],
   ["Person & Verb", [["pronomen","Pronomen & Endungen"],["verben","Verben"]]],
-  ["Ein, zwei, viele", [["plural","m/w & Plural"],["sachen","Vernunftbegabt oder nicht?"],["dual","Dual"],["kam","كَمْ"]]],
+  ["Ein, zwei, viele", [["plural","m/w & Plural"],["sachen","Vernunftbegabt oder nicht?"],["dual","Dual"],["kam","كَمْ"],["zahlen","Zählen 1–10"]]],
   ["Nachschlagen", [["regeln","Alle Regeln"]]]
 ];
 const byId = {};
